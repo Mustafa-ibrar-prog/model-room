@@ -298,6 +298,9 @@ jobs:
           run nba python -m modelroom nba props-monitor
           run nfl python -m modelroom nfl props-monitor
           run nba python -m modelroom nba props-shadow || echo "::warning::NBA shadow report failed; predictions are still recorded"
+          # Live validation (TEST research, 2026-11-28): 0.2.0 vs 0.2.3b vs the shadow hybrid, finished games only →
+          # preview-ledger/reports/nba_live_compare.json (aggregates). Read-only toward ledgers and models.
+          run nba python -m modelroom.nba.props.live_compare || echo "::warning::live comparison not rebuilt"
           # Historical sportsbook analysis (read-only toward models, probabilities, grading and every existing record):
           # matches each stored line to the latest game prediction recorded BEFORE it, appends the comparisons and a
           # detailed report to the private append-only tables odds.comparisons / odds.reports, and writes aggregate
