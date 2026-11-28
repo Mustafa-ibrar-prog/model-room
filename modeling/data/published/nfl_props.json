@@ -2,7 +2,7 @@
   "schema_version": 1,
   "league": "nfl",
   "kind": "player_props",
-  "generated_at": "2026-11-28T15:05:04+00:00",
+  "generated_at": "2026-11-28T19:46:42+00:00",
   "season": 2026,
   "week": 13,
   "model": {
@@ -10,7 +10,7 @@
     "version": "0.1.1",
     "default_version": "0.1.0",
     "params_hash": "5e6e087475f07bab",
-    "inputs_hash": "6fa0281ec64ec24a",
+    "inputs_hash": "02e26d35c6e72e75",
     "status": "test site only: 0.1.0 + the live injury feed (ESPN, nflverse) for availability and starters, and the inexperienced-QB passing factor. 0.1.0 keeps running in the ledger as a shadow; rollback = MODELROOM_NFL_PROPS_VERSION=0.1.0",
     "fitted_at": "2026-11-04T19:00:00+00:00",
     "sims": 10000,
@@ -20,11 +20,11 @@
     },
     "independence": "Uses only player, team and game-engine data. Exchange prices are never an input; they are compared afterwards.",
     "injury_feed": {
-      "generated_at": "2026-11-28T15:03:29.029905+00:00",
+      "generated_at": "2026-11-28T19:45:48.518904+00:00",
       "sources": {
         "espn": {
           "ok": true,
-          "rows": 1102,
+          "rows": 1101,
           "errors": []
         },
         "nflverse": {
@@ -33,7 +33,7 @@
         }
       },
       "filings": [],
-      "conflicts": 27
+      "conflicts": 25
     },
     "shadow_versions": [
       "0.1.0",
@@ -45,7 +45,7 @@
     ]
   },
   "data": {
-    "last_ingest": "2026-11-28T15:03:02+00:00",
+    "last_ingest": "2026-11-28T19:45:27+00:00",
     "results_through": "2026-11-27",
     "markets": [
       {
@@ -6726,7 +6726,7 @@
                 "k0": 0,
                 "step": 1,
                 "p": [
-                  0.999,
+                  0.998,
                   0.96,
                   0.91,
                   0.855,
@@ -11771,21 +11771,6 @@
             "conflict": null
           },
           {
-            "player": "Nick Samac",
-            "player_id": "espn:4428421",
-            "position": "C",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-26T21:28:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Michael Briscoe",
             "player_id": "espn:4688418",
             "position": "WR",
@@ -11796,6 +11781,21 @@
             "report_time": "2026-10-28T23:37:00+00:00",
             "detail": null,
             "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Nick Samac",
+            "player_id": "espn:4428421",
+            "position": "C",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-26T21:28:00+00:00",
+            "detail": null,
+            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -11904,6 +11904,21 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Blake Cashman",
+            "player_id": "00-0035276",
+            "position": "LB",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T18:06:00+00:00",
+            "detail": "Back",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
           }
         ],
         "away": [
@@ -11953,6 +11968,21 @@
             "conflict": null
           },
           {
+            "player": "Michael Jerrell",
+            "player_id": "espn:5209093",
+            "position": "OT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-24T23:44:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "JD Bertrand",
             "player_id": "00-0039370",
             "position": "LB",
@@ -11978,21 +12008,6 @@
             "report_time": "2026-11-28T02:04:00+00:00",
             "detail": "Not Specified Back Not Specified",
             "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Michael Jerrell",
-            "player_id": "espn:5209093",
-            "position": "OT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-24T23:44:00+00:00",
-            "detail": null,
-            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -12028,21 +12043,6 @@
             "conflict": null
           },
           {
-            "player": "Trey Sermon",
-            "player_id": "00-0036984",
-            "position": "RB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-08T20:42:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Da'Shawn Hand",
             "player_id": "00-0034371",
             "position": "DT",
@@ -12058,14 +12058,14 @@
             "conflict": null
           },
           {
-            "player": "Samson Ebukam",
-            "player_id": "00-0033945",
-            "position": "DE",
+            "player": "Trey Sermon",
+            "player_id": "00-0036984",
+            "position": "RB",
             "status": "out",
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-04T00:37:00+00:00",
+            "report_time": "2026-09-08T20:42:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -12103,6 +12103,36 @@
             "conflict": null
           },
           {
+            "player": "Samson Ebukam",
+            "player_id": "00-0033945",
+            "position": "DE",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-04T00:37:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "DeAngelo Malone",
+            "player_id": "00-0037808",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-04T22:34:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Brian Robinson Jr.",
             "player_id": "00-0037746",
             "position": "RB",
@@ -12127,21 +12157,6 @@
             "confirmed": false,
             "report_time": "2026-11-27T17:51:00+00:00",
             "detail": "Not Specified Hamstring Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "DeAngelo Malone",
-            "player_id": "00-0037808",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-04T22:34:00+00:00",
-            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -22746,8 +22761,8 @@
               "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-26T22:10:00+00:00",
-              "comment": "Harrison (hamstring) was a full participant in Thursday's practice. Harrison has missed the Texans' last two contests, but after a limited practice Wednesday, the wideout's full participation Thursday sets the stage for him to return to action Sunday against the Ravens. Given Harrison's modest production over three outings since arriving in a trade with the Cardinals, he profiles as a speculative fantasy lineup option in Week 12, with Nico Collins, Xavier Hutchinson, Tank Dell and possibly Kayshon Boutte (hip, 'DNP' Thursday) also in Houston's WR mix.",
+              "report_time": "2026-11-28T15:08:00+00:00",
+              "comment": "Harrison has the opportunity to operate in an expanded role in the Texans' offense against the Ravens on Sunday due to the absence of Kayshon Boutte (hip), Peter Warren of the Houston Chronicle reports. A hamstring injury prevented Harrison from playing in each of the Texans' last two games, but his full practice Thursday was enough for him to avoid an injury designation ahead of Sunday's contest. He saw his snap count jump to 45 percent in his third game with Houston -- Week 9 against the Chargers -- prior to his injury, and he told reporters after Friday's practice that he's used the missed time to get more acclimated to Houston's offense. Boutte's absence paves the way for Harrison to see more work in Week 12, although he'll still be competing against Nico Collins, Xavier Hutchinson and Tank Dell for targets from quarterback C.J. Stroud. Harrison has six catches (on 11 targets) for 60 yards and a touchdown across his first three outings with the Texans.",
               "conflict": null,
               "notes": []
             },
@@ -26907,21 +26922,6 @@
             "conflict": null
           },
           {
-            "player": "Solomon Byrd",
-            "player_id": "00-0039427",
-            "position": "DE",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-01T01:08:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "British Brooks",
             "player_id": "00-0039603",
             "position": "RB",
@@ -26930,6 +26930,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-10-03T00:35:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Solomon Byrd",
+            "player_id": "00-0039427",
+            "position": "DE",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-01T01:08:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -26997,6 +27012,21 @@
             "conflict": null
           },
           {
+            "player": "Sam Hagen",
+            "player_id": "espn:4879242",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-02T00:13:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Keylan Rutledge",
             "player_id": "espn:4839498",
             "position": "G",
@@ -27052,21 +27082,6 @@
             "report_time": "2026-11-28T00:42:00+00:00",
             "detail": "Not Specified Finger Not Specified",
             "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Sam Hagen",
-            "player_id": "espn:4879242",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-02T00:13:00+00:00",
-            "detail": null,
-            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -27329,6 +27344,21 @@
             "conflict": null
           },
           {
+            "player": "Durham Smythe",
+            "player_id": "00-0034798",
+            "position": "TE",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-07T23:18:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Lamar Jackson",
             "player_id": "00-0034796",
             "position": "QB",
@@ -27344,14 +27374,14 @@
             "conflict": null
           },
           {
-            "player": "Durham Smythe",
-            "player_id": "00-0034798",
-            "position": "TE",
+            "player": "Tyler Huntley",
+            "player_id": "00-0035993",
+            "position": "QB",
             "status": "out",
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-10-07T23:18:00+00:00",
+            "report_time": "2026-11-05T21:20:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -27384,21 +27414,6 @@
             "report_time": "2026-11-28T00:01:00+00:00",
             "detail": "Not Specified Hamstring Not Specified",
             "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tyler Huntley",
-            "player_id": "00-0035993",
-            "position": "QB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-05T21:20:00+00:00",
-            "detail": null,
-            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -42064,6 +42079,21 @@
             "conflict": null
           },
           {
+            "player": "Oren Burks",
+            "player_id": "00-0034754",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-21T19:53:00+00:00",
+            "detail": "Not Specified Groin Not Specified",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Jalen Davis",
             "player_id": "00-0034446",
             "position": "CB",
@@ -42088,21 +42118,6 @@
             "confirmed": false,
             "report_time": "2026-10-19T23:18:00+00:00",
             "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Oren Burks",
-            "player_id": "00-0034754",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-21T19:53:00+00:00",
-            "detail": "Not Specified Groin Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -54188,7 +54203,7 @@
           "opp": "IND",
           "position": "WR",
           "game_id": "2026_12_NYG_IND",
-          "injury_status": "Available",
+          "injury_status": null,
           "markets": {
             "rushing_yards": {
               "label": "Rushing yards",
@@ -54889,18 +54904,9 @@
             "qb_note": null,
             "team_pass_attempts": 32.1,
             "team_carries": 29.1,
-            "injury_status": "Available",
+            "injury_status": null,
             "snap_share_recent": 0.782,
-            "availability": {
-              "status": "available",
-              "raw_status": "Active",
-              "source": "espn",
-              "confirmed": false,
-              "report_time": "2026-11-23T02:10:00+00:00",
-              "comment": "Nabers brought in seven of 12 targets for 55 yards and a touchdown in the Giants' 23-18 win over the Jaguars on Sunday. Nabers was in the familiar position of leading the Giants across the board in receptions, receiving yards and targets, and the third-year star also snapped a four-game touchdown drought with an eight-yard grab in the second quarter. Nabers has at least five catches in eight straight contests and three double-digit target tallies within that span, and the 2024 first-round pick should continue to be the subject of plenty of J.J. McCarthy's attention in a Week 12 road matchup against the Colts next Sunday.",
-              "conflict": null,
-              "notes": []
-            },
+            "availability": null,
             "teammates_out_detail": [
               {
                 "name": "Braxton Berrios",
@@ -56132,6 +56138,21 @@
             "conflict": null
           },
           {
+            "player": "Jalen Travis",
+            "player_id": "espn:4892240",
+            "position": "OT",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T02:00:00+00:00",
+            "detail": "Not Specified Knee Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Carson Towt",
             "player_id": "espn:4702120",
             "position": "TE",
@@ -56140,6 +56161,36 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-09-08T20:42:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "D.J. Montgomery",
+            "player_id": "00-0035045",
+            "position": "WR",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-31T17:16:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Akeem Davis-Gaither",
+            "player_id": "00-0036298",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-14T17:34:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -56177,36 +56228,6 @@
             "conflict": null
           },
           {
-            "player": "D.J. Montgomery",
-            "player_id": "00-0035045",
-            "position": "WR",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-31T17:16:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Akeem Davis-Gaither",
-            "player_id": "00-0036298",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-14T17:34:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Cameron Mitchell",
             "player_id": "00-0038585",
             "position": "CB",
@@ -56216,6 +56237,21 @@
             "confirmed": false,
             "report_time": "2026-08-19T12:07:00+00:00",
             "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Alec Pierce",
+            "player_id": "00-0037664",
+            "position": "WR",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-25T18:36:00+00:00",
+            "detail": "Left Heel Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -56237,46 +56273,16 @@
             "conflict": null
           },
           {
-            "player": "Cam Taylor-Britt",
-            "player_id": "00-0037753",
-            "position": "CB",
+            "player": "Mo Alie-Cox",
+            "player_id": "00-0033217",
+            "position": "TE",
             "status": "out",
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-28T00:40:00+00:00",
-            "detail": "Not Specified Groin Not Specified",
+            "report_time": "2026-11-14T17:24:00+00:00",
+            "detail": null,
             "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": "espn: Injured Reserve (Nov 28 00:40 UTC)"
-          },
-          {
-            "player": "Alec Pierce",
-            "player_id": "00-0037664",
-            "position": "WR",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-25T18:36:00+00:00",
-            "detail": "Left Heel Not Specified",
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jalen Travis",
-            "player_id": "espn:4892240",
-            "position": "OT",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T02:00:00+00:00",
-            "detail": "Not Specified Knee Not Specified",
-            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -56297,16 +56303,16 @@
             "conflict": null
           },
           {
-            "player": "Mo Alie-Cox",
-            "player_id": "00-0033217",
-            "position": "TE",
-            "status": "out",
-            "raw_status": "Injured Reserve",
+            "player": "Cam Taylor-Britt",
+            "player_id": "00-0037753",
+            "position": "CB",
+            "status": "questionable",
+            "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-14T17:24:00+00:00",
-            "detail": null,
-            "long_term": true,
+            "report_time": "2026-11-28T00:40:00+00:00",
+            "detail": "Not Specified Groin Not Specified",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -56404,6 +56410,21 @@
             "conflict": null
           },
           {
+            "player": "Elijah Campbell",
+            "player_id": "00-0034248",
+            "position": "S",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T19:16:00+00:00",
+            "detail": "Hamstring",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Chauncey Golston",
             "player_id": "00-0036982",
             "position": "DE",
@@ -56427,21 +56448,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-10-14T21:17:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tremaine Edmunds",
-            "player_id": "00-0034673",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-24T23:28:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -56494,6 +56500,21 @@
             "conflict": null
           },
           {
+            "player": "Tremaine Edmunds",
+            "player_id": "00-0034673",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-24T23:28:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Roy Robertson-Harris",
             "player_id": "00-0032667",
             "position": "DT",
@@ -56502,21 +56523,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-09-08T20:42:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jarrick Bernard-Converse",
-            "player_id": "00-0038401",
-            "position": "CB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-19T12:07:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -56549,6 +56555,36 @@
             "report_time": "2026-08-27T22:48:00+00:00",
             "detail": null,
             "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Jarrick Bernard-Converse",
+            "player_id": "00-0038401",
+            "position": "CB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-19T12:07:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Dru Phillips",
+            "player_id": "00-0039821",
+            "position": "CB",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T00:55:00+00:00",
+            "detail": "Neck",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -68648,21 +68684,6 @@
             "conflict": null
           },
           {
-            "player": "Zach Sieler",
-            "player_id": "00-0034285",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-11T00:23:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Rene Konga",
             "player_id": "espn:4698109",
             "position": "DT",
@@ -68701,6 +68722,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-08-27T23:35:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Zach Sieler",
+            "player_id": "00-0034285",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-11T00:23:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -68860,19 +68896,19 @@
             "conflict": null
           },
           {
-            "player": "T'Vondre Sweat",
-            "player_id": "00-0039886",
-            "position": "DT",
+            "player": "Max Mitchell",
+            "player_id": "espn:4373656",
+            "position": "OT",
             "status": "out",
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-28T00:37:00+00:00",
-            "detail": "Not Specified Knee Not Specified",
+            "report_time": "2026-11-04T01:56:00+00:00",
+            "detail": null,
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": "espn: Injured Reserve (Nov 28 00:37 UTC)"
+            "conflict": null
           },
           {
             "player": "Anez Cooper",
@@ -68883,21 +68919,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-08-31T01:38:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Max Mitchell",
-            "player_id": "espn:4373656",
-            "position": "OT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-04T01:56:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -68927,27 +68948,12 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-28T02:11:00+00:00",
+            "report_time": "2026-11-28T15:13:00+00:00",
             "detail": "Not Specified Abdomen Surgery",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": "espn: Injured Reserve (Nov 28 02:11 UTC)"
-          },
-          {
-            "player": "Marcelino McCrary-Ball",
-            "player_id": "00-0037526",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-23T00:35:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Nov 28 15:13 UTC)"
           },
           {
             "player": "Kingsley Jonathan",
@@ -68965,6 +68971,21 @@
             "conflict": null
           },
           {
+            "player": "Marcelino McCrary-Ball",
+            "player_id": "00-0037526",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-23T00:35:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Harrison Phillips",
             "player_id": "00-0034782",
             "position": "DT",
@@ -68974,6 +68995,21 @@
             "confirmed": false,
             "report_time": "2026-11-28T02:08:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "T'Vondre Sweat",
+            "player_id": "00-0039886",
+            "position": "DT",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T00:37:00+00:00",
+            "detail": "Not Specified Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -81718,21 +81754,6 @@
             "conflict": null
           },
           {
-            "player": "Fernando Carmona",
-            "player_id": "00-0040881",
-            "position": null,
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "nflverse",
-            "confirmed": true,
-            "report_time": null,
-            "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Dan Moore Jr.",
             "player_id": "espn:4240920",
             "position": "OT",
@@ -81750,6 +81771,21 @@
           {
             "player": "Dan Moore Jr.",
             "player_id": "00-0036869",
+            "position": null,
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nflverse",
+            "confirmed": true,
+            "report_time": null,
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Fernando Carmona",
+            "player_id": "00-0040881",
             "position": null,
             "status": "questionable",
             "raw_status": "Questionable",
@@ -97508,6 +97544,21 @@
             "conflict": null
           },
           {
+            "player": "Isaiah World",
+            "player_id": "espn:5084965",
+            "position": "OT",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-08T20:42:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Trevor Penning",
             "player_id": "espn:4248627",
             "position": "G",
@@ -97553,6 +97604,21 @@
             "conflict": null
           },
           {
+            "player": "Justin Herbert",
+            "player_id": "00-0036355",
+            "position": "QB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T22:24:00+00:00",
+            "detail": "Not Specified Concussion Concussion",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Trey Lance",
             "player_id": "00-0037012",
             "position": "QB",
@@ -97561,21 +97627,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-10-11T00:57:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Derwin James Jr.",
-            "player_id": "00-0034790",
-            "position": "S",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-01T00:11:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -97598,31 +97649,16 @@
             "conflict": null
           },
           {
-            "player": "Isaiah World",
-            "player_id": "espn:5084965",
-            "position": "OT",
+            "player": "Derwin James Jr.",
+            "player_id": "00-0034790",
+            "position": "S",
             "status": "out",
-            "raw_status": "Out",
+            "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-09-08T20:42:00+00:00",
+            "report_time": "2026-11-01T00:11:00+00:00",
             "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Justin Herbert",
-            "player_id": "00-0036355",
-            "position": "QB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T22:24:00+00:00",
-            "detail": "Not Specified Concussion Concussion",
-            "long_term": false,
+            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -97673,21 +97709,6 @@
             "conflict": null
           },
           {
-            "player": "Brenen Thompson",
-            "player_id": "00-0041550",
-            "position": "WR",
-            "status": "doubtful",
-            "raw_status": "Doubtful",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T01:24:00+00:00",
-            "detail": "Not Specified Hamstring",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Akheem Mesidor",
             "player_id": "00-0041544",
             "position": "LB",
@@ -97703,15 +97724,15 @@
             "conflict": null
           },
           {
-            "player": "David Njoku",
-            "player_id": "00-0033885",
-            "position": "TE",
-            "status": "questionable",
-            "raw_status": "Questionable",
+            "player": "Brenen Thompson",
+            "player_id": "00-0041550",
+            "position": "WR",
+            "status": "doubtful",
+            "raw_status": "Doubtful",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-27T22:23:00+00:00",
-            "detail": "Not Specified Shoulder Not Specified",
+            "report_time": "2026-11-28T01:24:00+00:00",
+            "detail": "Not Specified Hamstring",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -97727,6 +97748,21 @@
             "confirmed": false,
             "report_time": "2026-11-26T02:19:00+00:00",
             "detail": "Knee",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "David Njoku",
+            "player_id": "00-0033885",
+            "position": "TE",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T22:23:00+00:00",
+            "detail": "Not Specified Shoulder Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -97855,21 +97891,6 @@
             "conflict": null
           },
           {
-            "player": "Harold Landry III",
-            "player_id": "00-0034828",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-31T18:30:00+00:00",
-            "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Quintayvious Hutchins",
             "player_id": "00-0041402",
             "position": "LB",
@@ -97915,21 +97936,6 @@
             "conflict": null
           },
           {
-            "player": "A.J. Brown",
-            "player_id": "00-0035676",
-            "position": "WR",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T18:18:00+00:00",
-            "detail": "Not Specified Hamstring Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Carlton Davis III",
             "player_id": "00-0034778",
             "position": "CB",
@@ -97939,6 +97945,36 @@
             "confirmed": false,
             "report_time": "2026-11-27T23:29:00+00:00",
             "detail": "Not Specified Knee Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Harold Landry III",
+            "player_id": "00-0034828",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-31T18:30:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "A.J. Brown",
+            "player_id": "00-0035676",
+            "position": "WR",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T18:18:00+00:00",
+            "detail": "Not Specified Hamstring Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -97970,21 +98006,6 @@
             "report_time": "2026-11-27T19:43:00+00:00",
             "detail": "Not Specified Shoulder Not Specified",
             "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Walter Rouse",
-            "player_id": "espn:4428394",
-            "position": "OL",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T02:29:00+00:00",
-            "detail": "Not Specified Concussion Concussion",
-            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -98029,6 +98050,21 @@
             "confirmed": false,
             "report_time": "2026-11-28T00:46:00+00:00",
             "detail": "Knee",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Walter Rouse",
+            "player_id": "espn:4428394",
+            "position": "OL",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T02:29:00+00:00",
+            "detail": "Not Specified Concussion Concussion",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -112922,21 +112958,6 @@
             "conflict": null
           },
           {
-            "player": "Sam Okuayinonu",
-            "player_id": "00-0037602",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-25T23:01:00+00:00",
-            "detail": "Not Specified Foot Surgery",
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Brock Purdy",
             "player_id": "00-0037834",
             "position": "QB",
@@ -112947,6 +112968,21 @@
             "report_time": "2026-11-27T22:25:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Sam Okuayinonu",
+            "player_id": "00-0037602",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-25T23:01:00+00:00",
+            "detail": "Not Specified Foot Surgery",
+            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -126039,6 +126075,21 @@
             "conflict": null
           },
           {
+            "player": "Paris Johnson Jr.",
+            "player_id": "espn:4428991",
+            "position": "OT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-07T00:29:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Jon Gaines II",
             "player_id": "espn:4367199",
             "position": "G",
@@ -126062,36 +126113,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-08-19T12:07:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Paris Johnson Jr.",
-            "player_id": "espn:4428991",
-            "position": "OT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-07T00:29:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "James Conner",
-            "player_id": "00-0033553",
-            "position": "RB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-18T21:40:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -126159,21 +126180,6 @@
             "conflict": null
           },
           {
-            "player": "Gardner Minshew II",
-            "player_id": "00-0035289",
-            "position": "QB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-18T04:40:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Andrew Wingard",
             "player_id": "00-0035378",
             "position": "S",
@@ -126182,6 +126188,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-11-18T01:19:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Gardner Minshew II",
+            "player_id": "00-0035289",
+            "position": "QB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-18T04:40:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -126243,6 +126264,21 @@
             "confirmed": false,
             "report_time": "2026-11-28T02:25:00+00:00",
             "detail": "Not Specified Knee Not Specified",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "James Conner",
+            "player_id": "00-0033553",
+            "position": "RB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-18T21:40:00+00:00",
+            "detail": null,
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -126371,16 +126407,16 @@
             "conflict": null
           },
           {
-            "player": "Jeremy McNichols",
-            "player_id": "00-0033955",
-            "position": "RB",
+            "player": "Amik Robertson",
+            "player_id": "00-0036375",
+            "position": "CB",
             "status": "out",
-            "raw_status": "Injured Reserve",
+            "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-04T17:09:00+00:00",
-            "detail": null,
-            "long_term": true,
+            "report_time": "2026-11-27T23:50:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -126416,21 +126452,6 @@
             "conflict": null
           },
           {
-            "player": "Amik Robertson",
-            "player_id": "00-0036375",
-            "position": "CB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T23:50:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Javon Kinlaw",
             "player_id": "00-0036260",
             "position": "DT",
@@ -126439,6 +126460,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-11-04T16:10:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Jeremy McNichols",
+            "player_id": "00-0033955",
+            "position": "RB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-04T17:09:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -127333,13 +127369,6 @@
               {
                 "name": "Michael Burton",
                 "position": "FB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
-                "name": "Raheim Sanders",
-                "position": "RB",
                 "status": "out",
                 "source": "espn",
                 "long_term": true
@@ -128417,13 +128446,6 @@
                 "long_term": true
               },
               {
-                "name": "Raheim Sanders",
-                "position": "RB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
                 "name": "Joe Royer",
                 "position": "TE",
                 "status": "out",
@@ -128685,7 +128707,7 @@
           "opp": "LV",
           "position": "RB",
           "game_id": "2026_12_LV_CLE",
-          "injury_status": null,
+          "injury_status": "Available",
           "markets": {
             "rushing_yards": {
               "label": "Rushing yards",
@@ -129413,20 +129435,22 @@
             "qb_note": null,
             "team_pass_attempts": 31.0,
             "team_carries": 28.6,
-            "injury_status": null,
+            "injury_status": "Available",
             "snap_share_recent": 0.462,
-            "availability": null,
+            "availability": {
+              "status": "available",
+              "raw_status": "Active",
+              "source": "espn",
+              "confirmed": false,
+              "report_time": "2026-11-15T23:37:00+00:00",
+              "comment": "Judkins rushed 10 times for 38 yards and a touchdown and brought in three of five targets for 33 yards in the Browns' 27-24 win over the Texans on Sunday. Judkins' rushing volume was at a season-low level, but the second-year back managed to record his fourth rushing touchdown of the campaign on a five-yard run with just under a minute remaining. That proved to be the game-winning score, and Judkins also mustered his second-highest receiving yardage tally of the campaign. The 2025 first-round pick is averaging just 3.4 yards per carry, however, so he remains far from efficient heading into a Week 11 bye ahead of a Week 12 home matchup against the Raiders on Sunday, Nov. 29.",
+              "conflict": null,
+              "notes": []
+            },
             "teammates_out_detail": [
               {
                 "name": "Michael Burton",
                 "position": "FB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
-                "name": "Raheim Sanders",
-                "position": "RB",
                 "status": "out",
                 "source": "espn",
                 "long_term": true
@@ -130360,13 +130384,6 @@
                 "long_term": true
               },
               {
-                "name": "Raheim Sanders",
-                "position": "RB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
                 "name": "Joe Royer",
                 "position": "TE",
                 "status": "out",
@@ -131251,13 +131268,6 @@
               {
                 "name": "Michael Burton",
                 "position": "FB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
-                "name": "Raheim Sanders",
-                "position": "RB",
                 "status": "out",
                 "source": "espn",
                 "long_term": true
@@ -132214,13 +132224,6 @@
                 "long_term": true
               },
               {
-                "name": "Raheim Sanders",
-                "position": "RB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
                 "name": "Joe Royer",
                 "position": "TE",
                 "status": "out",
@@ -133099,13 +133102,6 @@
               {
                 "name": "Michael Burton",
                 "position": "FB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
-                "name": "Raheim Sanders",
-                "position": "RB",
                 "status": "out",
                 "source": "espn",
                 "long_term": true
@@ -140434,21 +140430,6 @@
       "injuries": {
         "home": [
           {
-            "player": "Raheim Sanders",
-            "player_id": "00-0040466",
-            "position": "RB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T18:31:00+00:00",
-            "detail": "Not Specified Hip Not Specified",
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": "espn: Injured Reserve (Nov 27 18:31 UTC)"
-          },
-          {
             "player": "Joe Royer",
             "player_id": "00-0041087",
             "position": "TE",
@@ -140554,6 +140535,21 @@
             "conflict": null
           },
           {
+            "player": "Kalia Davis",
+            "player_id": "00-0037832",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-28T00:26:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Derek Barnett",
             "player_id": "00-0033876",
             "position": "DE",
@@ -140577,21 +140573,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-08-19T12:07:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Kalia Davis",
-            "player_id": "00-0037832",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-28T00:26:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -143953,7 +143934,7 @@
           "opp": "TB",
           "position": "WR",
           "game_id": "2026_12_CAR_TB",
-          "injury_status": "Questionable",
+          "injury_status": "Available",
           "markets": {
             "rushing_yards": {
               "label": "Rushing yards",
@@ -144631,15 +144612,15 @@
             "qb_note": null,
             "team_pass_attempts": 33.4,
             "team_carries": 24.9,
-            "injury_status": "Questionable",
+            "injury_status": "Available",
             "snap_share_recent": 0.815,
             "availability": {
-              "status": "questionable",
-              "raw_status": "Questionable",
+              "status": "available",
+              "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-27T18:33:00+00:00",
-              "comment": "McMillan (foot) was not in uniform for the team stretch portion of Friday's practice, but he did suit up afterward, Joe Person of The Athletic reports. Mike Kaye of ESPN.com reported earlier Friday that McMillan was in a helmet and pads, and although he ditched them while stretching he put them back on shortly afterward. Ultimately, Friday's injury report will include McMillan's activity level, if any, after he was listed as a non-participant on Thursday's practice estimate due to a sore foot.",
+              "report_time": "2026-11-28T17:32:00+00:00",
+              "comment": "McMillan (foot) doesn't have an injury designation for Monday's game against Tampa Bay, Joe Person of The Athletic reports. McMillan's practice reps during Week 12 prep were limited due to a foot injury that cropped up following the Panthers' 35-33 win over the Ravens in Week 11. The lack of an injury tag puts the second-year wide receiver on track to play in Monday's NFC South tilt against a Buccaneers defense that will be without starting safety Antoine Winfield (ankle) and rotational defensive back Benjamin Morrison (hamstring). McMillan has a 29-346-2 receiving line on 48 targets over his last six outings since the Panthers' Week 5 bye.",
               "conflict": null,
               "notes": []
             },
@@ -144900,7 +144881,7 @@
           "opp": "TB",
           "position": "TE",
           "game_id": "2026_12_CAR_TB",
-          "injury_status": "Questionable",
+          "injury_status": "Available",
           "markets": {
             "receiving_yards": {
               "label": "Receiving yards",
@@ -145483,15 +145464,15 @@
             "qb_note": null,
             "team_pass_attempts": 33.4,
             "team_carries": 24.9,
-            "injury_status": "Questionable",
+            "injury_status": "Available",
             "snap_share_recent": 0.521,
             "availability": {
-              "status": "questionable",
-              "raw_status": "Questionable",
+              "status": "available",
+              "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-27T20:26:00+00:00",
-              "comment": "Waller (knee) practiced in a limited fashion Friday. Waller was among four Panthers tight ends to have a capped session Friday, the others being Tommy Tremble (knee), Mitchell Evans (Achilles) and Feleipe Franks (wrist). Waller was able to play through his knee injury this past Sunday against the Ravens, when he handled a 46 percent snap share en route to three catches (on three targets) for 42 yards.",
+              "report_time": "2026-11-28T18:54:00+00:00",
+              "comment": "Waller (knee) does not carry an injury designation into Monday's game against the Buccaneers, Darin Gantt of the Panthers' official site reports. Waller's practice reps were limited all week due to a knee injury, but the veteran tight end has been cleared by medical staff to play in Monday's NFC South tilt, along with fellow tight ends Mitchell Evans (Achilles) and Tommy Tremble (knee). Waller has caught 28 passes on 42 targets for 365 yards and four touchdowns across 10 regular-season games.",
               "conflict": null,
               "notes": []
             },
@@ -145739,7 +145720,7 @@
           "opp": "TB",
           "position": "TE",
           "game_id": "2026_12_CAR_TB",
-          "injury_status": "Questionable",
+          "injury_status": "Available",
           "markets": {
             "receiving_yards": {
               "label": "Receiving yards",
@@ -146285,15 +146266,15 @@
             "qb_note": null,
             "team_pass_attempts": 33.4,
             "team_carries": 24.9,
-            "injury_status": "Questionable",
+            "injury_status": "Available",
             "snap_share_recent": 0.687,
             "availability": {
-              "status": "questionable",
-              "raw_status": "Questionable",
+              "status": "available",
+              "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-27T20:51:00+00:00",
-              "comment": "Tremble (knee) remained a limited participant at practice Friday. Tremble was limited again Friday after being listed a limited participant on Thursday's practice estimate. He has one more opportunity to upgrade to full participation Saturday, which could help Tremble avoid an injury designation for Monday's game against the Buccaneers.",
+              "report_time": "2026-11-28T18:56:00+00:00",
+              "comment": "Tremble (knee) does not have an injury designation ahead of Monday's game against the Buccaneers, Darin Gantt of the Panthers' official site reports. Tremble, Darren Waller (knee) and Mitchell Evans (Achilles) have all been cleared to play Monday, while Feleipe Franks (wrist) is listed as questionable for Week 13. Tremble has a 15-163-3 receiving line on 21 targets in six games since the Panthers' Week 5 bye.",
               "conflict": null,
               "notes": []
             },
@@ -154120,6 +154101,21 @@
       "injuries": {
         "home": [
           {
+            "player": "Benjamin Morrison",
+            "player_id": "00-0040747",
+            "position": "CB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T17:13:00+00:00",
+            "detail": "Not Specified Hamstring Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Mohamed Kamara",
             "player_id": "00-0039877",
             "position": "LB",
@@ -154142,9 +154138,24 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-27T20:51:00+00:00",
+            "report_time": "2026-11-28T18:09:00+00:00",
             "detail": "Left Knee - PCL Sprain",
             "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Antoine Winfield Jr.",
+            "player_id": "00-0036411",
+            "position": "S",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T17:13:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -154175,21 +154186,6 @@
             "report_time": "2026-11-21T01:19:00+00:00",
             "detail": null,
             "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Benjamin Morrison",
-            "player_id": "00-0040747",
-            "position": "CB",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T00:38:00+00:00",
-            "detail": "Not Specified Hamstring Not Specified",
-            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -154234,21 +154230,6 @@
             "confirmed": false,
             "report_time": "2026-11-27T20:42:00+00:00",
             "detail": "Not Specified Back Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Antoine Winfield Jr.",
-            "player_id": "00-0036411",
-            "position": "S",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T00:34:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -154309,7 +154290,7 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-27T20:49:00+00:00",
+            "report_time": "2026-11-28T17:43:00+00:00",
             "detail": "Not Specified Groin Surgery",
             "long_term": true,
             "late_scratch": false,
@@ -154392,6 +154373,36 @@
             "conflict": null
           },
           {
+            "player": "Patrick Jones II",
+            "player_id": "00-0037007",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T17:37:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Bobby Okereke",
+            "player_id": "00-0035687",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T00:11:00+00:00",
+            "detail": "Not Specified Foot Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Claudin Cherelus",
             "player_id": "00-0038493",
             "position": "LB",
@@ -154437,51 +154448,6 @@
             "conflict": null
           },
           {
-            "player": "Darren Waller",
-            "player_id": "00-0031610",
-            "position": "TE",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T20:26:00+00:00",
-            "detail": "Not Specified Knee Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Mitchell Evans",
-            "player_id": "00-0040187",
-            "position": "TE",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T20:57:00+00:00",
-            "detail": "Not Specified Achilles Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tetairoa McMillan",
-            "player_id": "00-0040124",
-            "position": "WR",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T18:33:00+00:00",
-            "detail": "Not Specified Foot Soreness",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Feleipe Franks",
             "player_id": "00-0036825",
             "position": "TE",
@@ -154497,36 +154463,6 @@
             "conflict": null
           },
           {
-            "player": "Bobby Okereke",
-            "player_id": "00-0035687",
-            "position": "LB",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T00:11:00+00:00",
-            "detail": "Not Specified Foot Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jaelan Phillips",
-            "player_id": "00-0036934",
-            "position": "LB",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T21:36:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jackson Kuwatch",
             "player_id": "00-0041119",
             "position": "LB",
@@ -154536,36 +154472,6 @@
             "confirmed": false,
             "report_time": "2026-11-26T21:35:00+00:00",
             "detail": "Not Specified Illness Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tommy Tremble",
-            "player_id": "00-0037005",
-            "position": "TE",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T20:51:00+00:00",
-            "detail": "Not Specified Knee Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Patrick Jones II",
-            "player_id": "00-0037007",
-            "position": "LB",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T21:35:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -162311,9 +162217,9 @@
               {
                 "name": "Davis Allen",
                 "position": "TE",
-                "status": "doubtful",
+                "status": "out",
                 "source": "espn",
-                "long_term": false
+                "long_term": true
               },
               {
                 "name": "Puka Nacua",
@@ -163462,9 +163368,9 @@
               {
                 "name": "Davis Allen",
                 "position": "TE",
-                "status": "doubtful",
+                "status": "out",
                 "source": "espn",
-                "long_term": false
+                "long_term": true
               },
               {
                 "name": "Puka Nacua",
@@ -164585,9 +164491,9 @@
               {
                 "name": "Davis Allen",
                 "position": "TE",
-                "status": "doubtful",
+                "status": "out",
                 "source": "espn",
-                "long_term": false
+                "long_term": true
               },
               {
                 "name": "Puka Nacua",
@@ -165548,9 +165454,9 @@
               {
                 "name": "Davis Allen",
                 "position": "TE",
-                "status": "doubtful",
+                "status": "out",
                 "source": "espn",
-                "long_term": false
+                "long_term": true
               },
               {
                 "name": "Puka Nacua",
@@ -166427,9 +166333,9 @@
               {
                 "name": "Davis Allen",
                 "position": "TE",
-                "status": "doubtful",
+                "status": "out",
                 "source": "espn",
-                "long_term": false
+                "long_term": true
               },
               {
                 "name": "Puka Nacua",
@@ -167297,8 +167203,8 @@
               "raw_status": "Questionable",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-27T19:53:00+00:00",
-              "comment": "Higbee (chest) is considered week-to-week, though it's too early to tell if he may be available Thursday, Dec. 3, against the Chiefs, Adam Schefter of ESPN reports Friday. Higbee and Davis Allen (ankle) were both injured during Wednesday's win over the Packers. Allen likely is facing a multi-week absence due to a high-ankle sprain, but Higbee still has a chance to avoid missing additional action. Colby Parkinson and Max Klare are the only healthy TE options remaining the Rams' active roster.",
+              "report_time": "2026-11-28T16:48:00+00:00",
+              "comment": "Higbee has been diagnosed with a pulmonary contusion that he sustained in the Rams' 26-13 win over the Packers in Week 12, and his status for Week 13 against the Chiefs on Thursday, Dec. 3 won't be known until Wednesday, Adam Grosbard of The Orange County Register reports. Higbee is considered week-to-week, and his status for Thursday's game won't be known until the Rams resume practicing during Week 13 prep. The Rams are already expected to be without Davis Allen (ankle) for multiple weeks, and the absence of Higbee would leave Colby Parkinson and Max Klare as the team's top options at tight end against Kansas City.",
               "conflict": null,
               "notes": []
             },
@@ -167313,9 +167219,9 @@
               {
                 "name": "Davis Allen",
                 "position": "TE",
-                "status": "doubtful",
+                "status": "out",
                 "source": "espn",
-                "long_term": false
+                "long_term": true
               },
               {
                 "name": "Puka Nacua",
@@ -167615,21 +167521,6 @@
             "conflict": null
           },
           {
-            "player": "Matthew Caldwell",
-            "player_id": "espn:4877717",
-            "position": "QB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-29T22:20:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Dylan McMahon",
             "player_id": "espn:4430155",
             "position": "C",
@@ -167638,6 +167529,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-11-17T00:48:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Matthew Caldwell",
+            "player_id": "espn:4877717",
+            "position": "QB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-29T22:20:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -167840,6 +167746,21 @@
             "conflict": null
           },
           {
+            "player": "Davis Allen",
+            "player_id": "00-0039074",
+            "position": "TE",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T16:58:00+00:00",
+            "detail": "Not Specified Ankle Sprain",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Desjuan Johnson",
             "player_id": "00-0039061",
             "position": "DE",
@@ -167862,8 +167783,8 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-22T14:32:00+00:00",
-            "detail": null,
+            "report_time": "2026-11-28T16:40:00+00:00",
+            "detail": "Left Hamstring Surgery",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -167900,21 +167821,6 @@
             "conflict": null
           },
           {
-            "player": "Davis Allen",
-            "player_id": "00-0039074",
-            "position": "TE",
-            "status": "doubtful",
-            "raw_status": "Doubtful",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T20:01:00+00:00",
-            "detail": "Not Specified Ankle Sprain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Tyler Higbee",
             "player_id": "00-0033110",
             "position": "TE",
@@ -167922,7 +167828,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-27T19:53:00+00:00",
+            "report_time": "2026-11-28T16:48:00+00:00",
             "detail": "Not Specified Chest Bruise",
             "long_term": false,
             "late_scratch": false,
@@ -176022,13 +175928,6 @@
                 "long_term": true
               },
               {
-                "name": "Raheim Sanders",
-                "position": "RB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
                 "name": "Joe Royer",
                 "position": "TE",
                 "status": "out",
@@ -177096,13 +176995,6 @@
                 "long_term": true
               },
               {
-                "name": "Raheim Sanders",
-                "position": "RB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
                 "name": "Joe Royer",
                 "position": "TE",
                 "status": "out",
@@ -178086,18 +177978,20 @@
             "team_carries": 25.6,
             "injury_status": null,
             "snap_share_recent": 0.462,
-            "availability": null,
+            "availability": {
+              "status": "available",
+              "raw_status": "Active",
+              "source": "espn",
+              "confirmed": false,
+              "report_time": "2026-11-15T23:37:00+00:00",
+              "comment": "Judkins rushed 10 times for 38 yards and a touchdown and brought in three of five targets for 33 yards in the Browns' 27-24 win over the Texans on Sunday. Judkins' rushing volume was at a season-low level, but the second-year back managed to record his fourth rushing touchdown of the campaign on a five-yard run with just under a minute remaining. That proved to be the game-winning score, and Judkins also mustered his second-highest receiving yardage tally of the campaign. The 2025 first-round pick is averaging just 3.4 yards per carry, however, so he remains far from efficient heading into a Week 11 bye ahead of a Week 12 home matchup against the Raiders on Sunday, Nov. 29.",
+              "conflict": null,
+              "notes": []
+            },
             "teammates_out_detail": [
               {
                 "name": "Michael Burton",
                 "position": "FB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
-                "name": "Raheim Sanders",
-                "position": "RB",
                 "status": "out",
                 "source": "espn",
                 "long_term": true
@@ -179036,13 +178930,6 @@
                 "long_term": true
               },
               {
-                "name": "Raheim Sanders",
-                "position": "RB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
                 "name": "Joe Royer",
                 "position": "TE",
                 "status": "out",
@@ -179935,13 +179822,6 @@
               {
                 "name": "Michael Burton",
                 "position": "FB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
-                "name": "Raheim Sanders",
-                "position": "RB",
                 "status": "out",
                 "source": "espn",
                 "long_term": true
@@ -180900,13 +180780,6 @@
                 "long_term": true
               },
               {
-                "name": "Raheim Sanders",
-                "position": "RB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
                 "name": "Joe Royer",
                 "position": "TE",
                 "status": "out",
@@ -181807,13 +181680,6 @@
                 "long_term": true
               },
               {
-                "name": "Raheim Sanders",
-                "position": "RB",
-                "status": "out",
-                "source": "espn",
-                "long_term": true
-              },
-              {
                 "name": "Joe Royer",
                 "position": "TE",
                 "status": "out",
@@ -182046,21 +181912,6 @@
       "injuries": {
         "home": [
           {
-            "player": "Raheim Sanders",
-            "player_id": "00-0040466",
-            "position": "RB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T18:31:00+00:00",
-            "detail": "Not Specified Hip Not Specified",
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": "espn: Injured Reserve (Nov 27 18:31 UTC)"
-          },
-          {
             "player": "Joe Royer",
             "player_id": "00-0041087",
             "position": "TE",
@@ -182166,6 +182017,21 @@
             "conflict": null
           },
           {
+            "player": "Kalia Davis",
+            "player_id": "00-0037832",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-28T00:26:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Derek Barnett",
             "player_id": "00-0033876",
             "position": "DE",
@@ -182189,21 +182055,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-08-19T12:07:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Kalia Davis",
-            "player_id": "00-0037832",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-28T00:26:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -182303,6 +182154,21 @@
             "conflict": null
           },
           {
+            "player": "Oren Burks",
+            "player_id": "00-0034754",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-21T19:53:00+00:00",
+            "detail": "Not Specified Groin Not Specified",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Jalen Davis",
             "player_id": "00-0034446",
             "position": "CB",
@@ -182327,21 +182193,6 @@
             "confirmed": false,
             "report_time": "2026-10-19T23:18:00+00:00",
             "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Oren Burks",
-            "player_id": "00-0034754",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-21T19:53:00+00:00",
-            "detail": "Not Specified Groin Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -194380,6 +194231,21 @@
             "conflict": null
           },
           {
+            "player": "Michael Jerrell",
+            "player_id": "espn:5209093",
+            "position": "OT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-24T23:44:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "JD Bertrand",
             "player_id": "00-0039370",
             "position": "LB",
@@ -194405,21 +194271,6 @@
             "report_time": "2026-11-28T02:04:00+00:00",
             "detail": "Not Specified Back Not Specified",
             "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Michael Jerrell",
-            "player_id": "espn:5209093",
-            "position": "OT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-24T23:44:00+00:00",
-            "detail": null,
-            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -194455,21 +194306,6 @@
             "conflict": null
           },
           {
-            "player": "Trey Sermon",
-            "player_id": "00-0036984",
-            "position": "RB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-08T20:42:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Da'Shawn Hand",
             "player_id": "00-0034371",
             "position": "DT",
@@ -194485,14 +194321,14 @@
             "conflict": null
           },
           {
-            "player": "Samson Ebukam",
-            "player_id": "00-0033945",
-            "position": "DE",
+            "player": "Trey Sermon",
+            "player_id": "00-0036984",
+            "position": "RB",
             "status": "out",
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-04T00:37:00+00:00",
+            "report_time": "2026-09-08T20:42:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -194530,6 +194366,36 @@
             "conflict": null
           },
           {
+            "player": "Samson Ebukam",
+            "player_id": "00-0033945",
+            "position": "DE",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-04T00:37:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "DeAngelo Malone",
+            "player_id": "00-0037808",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-04T22:34:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Brian Robinson Jr.",
             "player_id": "00-0037746",
             "position": "RB",
@@ -194554,21 +194420,6 @@
             "confirmed": false,
             "report_time": "2026-11-27T17:51:00+00:00",
             "detail": "Not Specified Hamstring Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "DeAngelo Malone",
-            "player_id": "00-0037808",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-04T22:34:00+00:00",
-            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -194727,21 +194578,6 @@
             "conflict": null
           },
           {
-            "player": "Avonte Maddox",
-            "player_id": "00-0034377",
-            "position": "CB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-23T00:33:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Payton Turner",
             "player_id": "00-0036926",
             "position": "DE",
@@ -194750,6 +194586,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-09-08T20:42:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Avonte Maddox",
+            "player_id": "00-0034377",
+            "position": "CB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-23T00:33:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -194772,21 +194623,6 @@
             "conflict": null
           },
           {
-            "player": "Aidan Hutchinson",
-            "player_id": "00-0037236",
-            "position": "DE",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-18T22:02:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Isiah Pacheco",
             "player_id": "00-0037197",
             "position": "RB",
@@ -194795,21 +194631,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-10-30T17:09:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tom Kennedy",
-            "player_id": "00-0035544",
-            "position": "WR",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-17T01:51:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -194830,6 +194651,36 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": "espn: Out (Nov 26 16:51 UTC)"
+          },
+          {
+            "player": "Tom Kennedy",
+            "player_id": "00-0035544",
+            "position": "WR",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-17T01:51:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Aidan Hutchinson",
+            "player_id": "00-0037236",
+            "position": "DE",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-18T22:02:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
           },
           {
             "player": "Devin White",
@@ -209538,6 +209389,21 @@
             "conflict": null
           },
           {
+            "player": "Javon Hargrave",
+            "player_id": "00-0033109",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-18T01:58:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Mekhi Becton",
             "player_id": "espn:4240090",
             "position": "G",
@@ -209673,21 +209539,6 @@
             "conflict": null
           },
           {
-            "player": "Javon Hargrave",
-            "player_id": "00-0033109",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-18T01:58:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Kevin Zeitler",
             "player_id": "00-0029592",
             "position": null,
@@ -209697,21 +209548,6 @@
             "confirmed": true,
             "report_time": null,
             "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Barryn Sorrell",
-            "player_id": "00-0040010",
-            "position": "DE",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T03:45:00+00:00",
-            "detail": "Not Specified Thumb Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -209733,8 +209569,23 @@
             "conflict": null
           },
           {
-            "player": "Sean Rhyan",
-            "player_id": "00-0037076",
+            "player": "Barryn Sorrell",
+            "player_id": "00-0040010",
+            "position": "DE",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-26T03:45:00+00:00",
+            "detail": "Not Specified Thumb Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Travis Glover",
+            "player_id": "00-0039819",
             "position": null,
             "status": "questionable",
             "raw_status": "Questionable",
@@ -209748,8 +209599,8 @@
             "conflict": null
           },
           {
-            "player": "Travis Glover",
-            "player_id": "00-0039819",
+            "player": "Sean Rhyan",
+            "player_id": "00-0037076",
             "position": null,
             "status": "questionable",
             "raw_status": "Questionable",
@@ -217247,7 +217098,7 @@
                 "k0": 0,
                 "step": 5,
                 "p": [
-                  1.0,
+                  0.999,
                   0.986,
                   0.97,
                   0.947,
@@ -223627,36 +223478,6 @@
             "conflict": null
           },
           {
-            "player": "Jayden Loving",
-            "player_id": "espn:4877376",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T16:36:00+00:00",
-            "detail": "Not Specified Coach's Decision Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Case Keenum",
-            "player_id": "00-0028986",
-            "position": "QB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T16:53:00+00:00",
-            "detail": "Not Specified Coach's Decision Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Hayden Large",
             "player_id": "espn:5150662",
             "position": "TE",
@@ -223667,6 +223488,21 @@
             "report_time": "2026-09-01T23:40:00+00:00",
             "detail": null,
             "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Jayden Loving",
+            "player_id": "espn:4877376",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-26T16:36:00+00:00",
+            "detail": "Not Specified Coach's Decision Not Specified",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -223822,6 +223658,21 @@
             "conflict": null
           },
           {
+            "player": "Case Keenum",
+            "player_id": "00-0028986",
+            "position": "QB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-26T16:53:00+00:00",
+            "detail": "Not Specified Coach's Decision Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Roschon Johnson",
             "player_id": "00-0039021",
             "position": "RB",
@@ -223832,36 +223683,6 @@
             "report_time": "2026-11-25T20:15:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Coby Bryant",
-            "player_id": "00-0038136",
-            "position": "S",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-28T23:52:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Nephi Sewell",
-            "player_id": "00-0037544",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-25T23:53:00+00:00",
-            "detail": null,
-            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -223897,6 +223718,36 @@
             "conflict": null
           },
           {
+            "player": "Nephi Sewell",
+            "player_id": "00-0037544",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-25T23:53:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Coby Bryant",
+            "player_id": "00-0038136",
+            "position": "S",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-28T23:52:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Kyler Gordon",
             "player_id": "00-0038111",
             "position": "CB",
@@ -223919,7 +223770,7 @@
             "raw_status": "Doubtful",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-27T18:04:00+00:00",
+            "report_time": "2026-11-28T18:18:00+00:00",
             "detail": "Left Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -236652,6 +236503,21 @@
       "injuries": {
         "home": [
           {
+            "player": "Benjamin Morrison",
+            "player_id": "00-0040747",
+            "position": "CB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T17:13:00+00:00",
+            "detail": "Not Specified Hamstring Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Mohamed Kamara",
             "player_id": "00-0039877",
             "position": "LB",
@@ -236674,9 +236540,24 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-27T20:51:00+00:00",
+            "report_time": "2026-11-28T18:09:00+00:00",
             "detail": "Left Knee - PCL Sprain",
             "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Antoine Winfield Jr.",
+            "player_id": "00-0036411",
+            "position": "S",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T17:13:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -236707,21 +236588,6 @@
             "report_time": "2026-11-21T01:19:00+00:00",
             "detail": null,
             "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Benjamin Morrison",
-            "player_id": "00-0040747",
-            "position": "CB",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T00:38:00+00:00",
-            "detail": "Not Specified Hamstring Not Specified",
-            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -236770,21 +236636,6 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
-          },
-          {
-            "player": "Antoine Winfield Jr.",
-            "player_id": "00-0036411",
-            "position": "S",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T00:34:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
           }
         ],
         "away": [
@@ -236814,6 +236665,21 @@
             "report_time": "2026-11-16T23:41:00+00:00",
             "detail": null,
             "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Isaiah World",
+            "player_id": "espn:5084965",
+            "position": "OT",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-08T20:42:00+00:00",
+            "detail": null,
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -236864,6 +236730,21 @@
             "conflict": null
           },
           {
+            "player": "Justin Herbert",
+            "player_id": "00-0036355",
+            "position": "QB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T22:24:00+00:00",
+            "detail": "Not Specified Concussion Concussion",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Trey Lance",
             "player_id": "00-0037012",
             "position": "QB",
@@ -236872,21 +236753,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-10-11T00:57:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Derwin James Jr.",
-            "player_id": "00-0034790",
-            "position": "S",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-01T00:11:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -236909,31 +236775,16 @@
             "conflict": null
           },
           {
-            "player": "Isaiah World",
-            "player_id": "espn:5084965",
-            "position": "OT",
+            "player": "Derwin James Jr.",
+            "player_id": "00-0034790",
+            "position": "S",
             "status": "out",
-            "raw_status": "Out",
+            "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-09-08T20:42:00+00:00",
+            "report_time": "2026-11-01T00:11:00+00:00",
             "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Justin Herbert",
-            "player_id": "00-0036355",
-            "position": "QB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T22:24:00+00:00",
-            "detail": "Not Specified Concussion Concussion",
-            "long_term": false,
+            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -236984,21 +236835,6 @@
             "conflict": null
           },
           {
-            "player": "Brenen Thompson",
-            "player_id": "00-0041550",
-            "position": "WR",
-            "status": "doubtful",
-            "raw_status": "Doubtful",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T01:24:00+00:00",
-            "detail": "Not Specified Hamstring",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Akheem Mesidor",
             "player_id": "00-0041544",
             "position": "LB",
@@ -237014,15 +236850,15 @@
             "conflict": null
           },
           {
-            "player": "David Njoku",
-            "player_id": "00-0033885",
-            "position": "TE",
-            "status": "questionable",
-            "raw_status": "Questionable",
+            "player": "Brenen Thompson",
+            "player_id": "00-0041550",
+            "position": "WR",
+            "status": "doubtful",
+            "raw_status": "Doubtful",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-27T22:23:00+00:00",
-            "detail": "Not Specified Shoulder Not Specified",
+            "report_time": "2026-11-28T01:24:00+00:00",
+            "detail": "Not Specified Hamstring",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -237038,6 +236874,21 @@
             "confirmed": false,
             "report_time": "2026-11-26T02:19:00+00:00",
             "detail": "Knee",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "David Njoku",
+            "player_id": "00-0033885",
+            "position": "TE",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T22:23:00+00:00",
+            "detail": "Not Specified Shoulder Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -241860,16 +241711,7 @@
             "team_carries": 27.0,
             "injury_status": null,
             "snap_share_recent": 0.782,
-            "availability": {
-              "status": "available",
-              "raw_status": "Active",
-              "source": "espn",
-              "confirmed": false,
-              "report_time": "2026-11-23T02:10:00+00:00",
-              "comment": "Nabers brought in seven of 12 targets for 55 yards and a touchdown in the Giants' 23-18 win over the Jaguars on Sunday. Nabers was in the familiar position of leading the Giants across the board in receptions, receiving yards and targets, and the third-year star also snapped a four-game touchdown drought with an eight-yard grab in the second quarter. Nabers has at least five catches in eight straight contests and three double-digit target tallies within that span, and the 2024 first-round pick should continue to be the subject of plenty of J.J. McCarthy's attention in a Week 12 road matchup against the Colts next Sunday.",
-              "conflict": null,
-              "notes": []
-            },
+            "availability": null,
             "teammates_out_detail": [
               {
                 "name": "Braxton Berrios",
@@ -250111,6 +249953,21 @@
             "conflict": null
           },
           {
+            "player": "Elijah Campbell",
+            "player_id": "00-0034248",
+            "position": "S",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T19:16:00+00:00",
+            "detail": "Hamstring",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Chauncey Golston",
             "player_id": "00-0036982",
             "position": "DE",
@@ -250134,21 +249991,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-10-14T21:17:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tremaine Edmunds",
-            "player_id": "00-0034673",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-24T23:28:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -250201,6 +250043,21 @@
             "conflict": null
           },
           {
+            "player": "Tremaine Edmunds",
+            "player_id": "00-0034673",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-24T23:28:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Roy Robertson-Harris",
             "player_id": "00-0032667",
             "position": "DT",
@@ -250209,21 +250066,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-09-08T20:42:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jarrick Bernard-Converse",
-            "player_id": "00-0038401",
-            "position": "CB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-19T12:07:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -250256,6 +250098,36 @@
             "report_time": "2026-08-27T22:48:00+00:00",
             "detail": null,
             "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Jarrick Bernard-Converse",
+            "player_id": "00-0038401",
+            "position": "CB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-19T12:07:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Dru Phillips",
+            "player_id": "00-0039821",
+            "position": "CB",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T00:55:00+00:00",
+            "detail": "Neck",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -250488,21 +250360,6 @@
             "conflict": null
           },
           {
-            "player": "Sam Okuayinonu",
-            "player_id": "00-0037602",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-25T23:01:00+00:00",
-            "detail": "Not Specified Foot Surgery",
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Brock Purdy",
             "player_id": "00-0037834",
             "position": "QB",
@@ -250513,6 +250370,21 @@
             "report_time": "2026-11-27T22:25:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Sam Okuayinonu",
+            "player_id": "00-0037602",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-25T23:01:00+00:00",
+            "detail": "Not Specified Foot Surgery",
+            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -263253,21 +263125,6 @@
             "conflict": null
           },
           {
-            "player": "Fernando Carmona",
-            "player_id": "00-0040881",
-            "position": null,
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "nflverse",
-            "confirmed": true,
-            "report_time": null,
-            "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Dan Moore Jr.",
             "player_id": "espn:4240920",
             "position": "OT",
@@ -263285,6 +263142,21 @@
           {
             "player": "Dan Moore Jr.",
             "player_id": "00-0036869",
+            "position": null,
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nflverse",
+            "confirmed": true,
+            "report_time": null,
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Fernando Carmona",
+            "player_id": "00-0040881",
             "position": null,
             "status": "questionable",
             "raw_status": "Questionable",
@@ -263360,16 +263232,16 @@
             "conflict": null
           },
           {
-            "player": "Jeremy McNichols",
-            "player_id": "00-0033955",
-            "position": "RB",
+            "player": "Amik Robertson",
+            "player_id": "00-0036375",
+            "position": "CB",
             "status": "out",
-            "raw_status": "Injured Reserve",
+            "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-04T17:09:00+00:00",
-            "detail": null,
-            "long_term": true,
+            "report_time": "2026-11-27T23:50:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -263405,21 +263277,6 @@
             "conflict": null
           },
           {
-            "player": "Amik Robertson",
-            "player_id": "00-0036375",
-            "position": "CB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T23:50:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Javon Kinlaw",
             "player_id": "00-0036260",
             "position": "DT",
@@ -263428,6 +263285,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-11-04T16:10:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Jeremy McNichols",
+            "player_id": "00-0033955",
+            "position": "RB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-04T17:09:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -274814,21 +274686,6 @@
             "conflict": null
           },
           {
-            "player": "Jonah Elliss",
-            "player_id": "00-0039809",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-25T00:37:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Sai'vion Jones",
             "player_id": "00-0040153",
             "position": "DE",
@@ -274838,6 +274695,21 @@
             "confirmed": false,
             "report_time": "2026-11-27T02:24:00+00:00",
             "detail": "Not Specified Hamstring Not Specified",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Jonah Elliss",
+            "player_id": "00-0039809",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-25T00:37:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -274861,21 +274733,6 @@
           {
             "player": "Kage Casey",
             "player_id": "espn:4868598",
-            "position": "OT",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T18:39:00+00:00",
-            "detail": "Not Specified Coach's Decision Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Gavin Ortega",
-            "player_id": "espn:5085625",
             "position": "OT",
             "status": "out",
             "raw_status": "Out",
@@ -274979,6 +274836,21 @@
             "conflict": null
           },
           {
+            "player": "Gavin Ortega",
+            "player_id": "espn:5085625",
+            "position": "OT",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T18:39:00+00:00",
+            "detail": "Not Specified Coach's Decision Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Matt Henningsen",
             "player_id": "00-0037303",
             "position": "DE",
@@ -275056,21 +274928,6 @@
             "conflict": null
           },
           {
-            "player": "Zach Sieler",
-            "player_id": "00-0034285",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-11T00:23:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Rene Konga",
             "player_id": "espn:4698109",
             "position": "DT",
@@ -275109,6 +274966,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-08-27T23:35:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Zach Sieler",
+            "player_id": "00-0034285",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-11T00:23:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -288715,6 +288587,21 @@
             "conflict": null
           },
           {
+            "player": "Paris Johnson Jr.",
+            "player_id": "espn:4428991",
+            "position": "OT",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-07T00:29:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Jon Gaines II",
             "player_id": "espn:4367199",
             "position": "G",
@@ -288738,36 +288625,6 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-08-19T12:07:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Paris Johnson Jr.",
-            "player_id": "espn:4428991",
-            "position": "OT",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-07T00:29:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "James Conner",
-            "player_id": "00-0033553",
-            "position": "RB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-18T21:40:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -288835,21 +288692,6 @@
             "conflict": null
           },
           {
-            "player": "Gardner Minshew II",
-            "player_id": "00-0035289",
-            "position": "QB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-18T04:40:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Andrew Wingard",
             "player_id": "00-0035378",
             "position": "S",
@@ -288858,6 +288700,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-11-18T01:19:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Gardner Minshew II",
+            "player_id": "00-0035289",
+            "position": "QB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-18T04:40:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -288919,6 +288776,21 @@
             "confirmed": false,
             "report_time": "2026-11-28T02:25:00+00:00",
             "detail": "Not Specified Knee Not Specified",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "James Conner",
+            "player_id": "00-0033553",
+            "position": "RB",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-18T21:40:00+00:00",
+            "detail": null,
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -289137,21 +289009,6 @@
             "conflict": null
           },
           {
-            "player": "Tank Bigsby",
-            "player_id": "00-0038555",
-            "position": "RB",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-06T23:17:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jonathan Jones",
             "player_id": "00-0032580",
             "position": "CB",
@@ -289167,14 +289024,14 @@
             "conflict": null
           },
           {
-            "player": "Dontayvion Wicks",
-            "player_id": "00-0038393",
-            "position": "WR",
+            "player": "Tank Bigsby",
+            "player_id": "00-0038555",
+            "position": "RB",
             "status": "out",
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-21T21:09:00+00:00",
+            "report_time": "2026-10-06T23:17:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -289192,6 +289049,21 @@
             "report_time": "2026-11-25T22:25:00+00:00",
             "detail": "Not Specified Oblique Not Specified",
             "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Dontayvion Wicks",
+            "player_id": "00-0038393",
+            "position": "WR",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-21T21:09:00+00:00",
+            "detail": null,
+            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -289242,21 +289114,6 @@
             "conflict": null
           },
           {
-            "player": "Marcus Epps",
-            "player_id": "00-0034993",
-            "position": "S",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T00:13:00+00:00",
-            "detail": "Not Specified Foot Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Saquon Barkley",
             "player_id": "00-0034844",
             "position": "RB",
@@ -289266,6 +289123,21 @@
             "confirmed": false,
             "report_time": "2026-11-26T22:49:00+00:00",
             "detail": "Not Specified Neck Stinger",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Marcus Epps",
+            "player_id": "00-0034993",
+            "position": "S",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T00:13:00+00:00",
+            "detail": "Not Specified Foot Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -304489,21 +304361,6 @@
             "conflict": null
           },
           {
-            "player": "Harold Landry III",
-            "player_id": "00-0034828",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-08-31T18:30:00+00:00",
-            "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Quintayvious Hutchins",
             "player_id": "00-0041402",
             "position": "LB",
@@ -304549,21 +304406,6 @@
             "conflict": null
           },
           {
-            "player": "A.J. Brown",
-            "player_id": "00-0035676",
-            "position": "WR",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T18:18:00+00:00",
-            "detail": "Not Specified Hamstring Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Carlton Davis III",
             "player_id": "00-0034778",
             "position": "CB",
@@ -304573,6 +304415,36 @@
             "confirmed": false,
             "report_time": "2026-11-27T23:29:00+00:00",
             "detail": "Not Specified Knee Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Harold Landry III",
+            "player_id": "00-0034828",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-08-31T18:30:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "A.J. Brown",
+            "player_id": "00-0035676",
+            "position": "WR",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T18:18:00+00:00",
+            "detail": "Not Specified Hamstring Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -304604,21 +304476,6 @@
             "report_time": "2026-11-27T19:43:00+00:00",
             "detail": "Not Specified Shoulder Not Specified",
             "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Walter Rouse",
-            "player_id": "espn:4428394",
-            "position": "OL",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T02:29:00+00:00",
-            "detail": "Not Specified Concussion Concussion",
-            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -304663,6 +304520,21 @@
             "confirmed": false,
             "report_time": "2026-11-28T00:46:00+00:00",
             "detail": "Knee",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Walter Rouse",
+            "player_id": "espn:4428394",
+            "position": "OL",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T02:29:00+00:00",
+            "detail": "Not Specified Concussion Concussion",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -304791,21 +304663,6 @@
             "conflict": null
           },
           {
-            "player": "Christian Benford",
-            "player_id": "00-0037288",
-            "position": "CB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T23:54:00+00:00",
-            "detail": "Not Specified Groin Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": "espn: Out (Nov 26 23:54 UTC)"
-          },
-          {
             "player": "Mike Danna",
             "player_id": "00-0036378",
             "position": "DE",
@@ -304849,6 +304706,21 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Christian Benford",
+            "player_id": "00-0037288",
+            "position": "CB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-26T23:54:00+00:00",
+            "detail": "Not Specified Groin Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Nov 26 23:54 UTC)"
           },
           {
             "player": "O'Cyrus Torrence",
@@ -308629,12 +308501,12 @@
             "injury_status": null,
             "snap_share_recent": 0.815,
             "availability": {
-              "status": "questionable",
-              "raw_status": "Questionable",
+              "status": "available",
+              "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-27T18:33:00+00:00",
-              "comment": "McMillan (foot) was not in uniform for the team stretch portion of Friday's practice, but he did suit up afterward, Joe Person of The Athletic reports. Mike Kaye of ESPN.com reported earlier Friday that McMillan was in a helmet and pads, and although he ditched them while stretching he put them back on shortly afterward. Ultimately, Friday's injury report will include McMillan's activity level, if any, after he was listed as a non-participant on Thursday's practice estimate due to a sore foot.",
+              "report_time": "2026-11-28T17:32:00+00:00",
+              "comment": "McMillan (foot) doesn't have an injury designation for Monday's game against Tampa Bay, Joe Person of The Athletic reports. McMillan's practice reps during Week 12 prep were limited due to a foot injury that cropped up following the Panthers' 35-33 win over the Ravens in Week 11. The lack of an injury tag puts the second-year wide receiver on track to play in Monday's NFC South tilt against a Buccaneers defense that will be without starting safety Antoine Winfield (ankle) and rotational defensive back Benjamin Morrison (hamstring). McMillan has a 29-346-2 receiving line on 48 targets over his last six outings since the Panthers' Week 5 bye.",
               "conflict": null,
               "notes": []
             },
@@ -309474,12 +309346,12 @@
             "injury_status": null,
             "snap_share_recent": 0.521,
             "availability": {
-              "status": "questionable",
-              "raw_status": "Questionable",
+              "status": "available",
+              "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-27T20:26:00+00:00",
-              "comment": "Waller (knee) practiced in a limited fashion Friday. Waller was among four Panthers tight ends to have a capped session Friday, the others being Tommy Tremble (knee), Mitchell Evans (Achilles) and Feleipe Franks (wrist). Waller was able to play through his knee injury this past Sunday against the Ravens, when he handled a 46 percent snap share en route to three catches (on three targets) for 42 yards.",
+              "report_time": "2026-11-28T18:54:00+00:00",
+              "comment": "Waller (knee) does not carry an injury designation into Monday's game against the Buccaneers, Darin Gantt of the Panthers' official site reports. Waller's practice reps were limited all week due to a knee injury, but the veteran tight end has been cleared by medical staff to play in Monday's NFC South tilt, along with fellow tight ends Mitchell Evans (Achilles) and Tommy Tremble (knee). Waller has caught 28 passes on 42 targets for 365 yards and four touchdowns across 10 regular-season games.",
               "conflict": null,
               "notes": []
             },
@@ -310255,12 +310127,12 @@
             "injury_status": null,
             "snap_share_recent": 0.687,
             "availability": {
-              "status": "questionable",
-              "raw_status": "Questionable",
+              "status": "available",
+              "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-27T20:51:00+00:00",
-              "comment": "Tremble (knee) remained a limited participant at practice Friday. Tremble was limited again Friday after being listed a limited participant on Thursday's practice estimate. He has one more opportunity to upgrade to full participation Saturday, which could help Tremble avoid an injury designation for Monday's game against the Buccaneers.",
+              "report_time": "2026-11-28T18:56:00+00:00",
+              "comment": "Tremble (knee) does not have an injury designation ahead of Monday's game against the Buccaneers, Darin Gantt of the Panthers' official site reports. Tremble, Darren Waller (knee) and Mitchell Evans (Achilles) have all been cleared to play Monday, while Feleipe Franks (wrist) is listed as questionable for Week 13. Tremble has a 15-163-3 receiving line on 21 targets in six games since the Panthers' Week 5 bye.",
               "conflict": null,
               "notes": []
             },
@@ -318099,21 +317971,6 @@
             "conflict": null
           },
           {
-            "player": "Nick Samac",
-            "player_id": "espn:4428421",
-            "position": "C",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-26T21:28:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Michael Briscoe",
             "player_id": "espn:4688418",
             "position": "WR",
@@ -318124,6 +317981,21 @@
             "report_time": "2026-10-28T23:37:00+00:00",
             "detail": null,
             "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Nick Samac",
+            "player_id": "espn:4428421",
+            "position": "C",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-26T21:28:00+00:00",
+            "detail": null,
+            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -318232,6 +318104,21 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Blake Cashman",
+            "player_id": "00-0035276",
+            "position": "LB",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T18:06:00+00:00",
+            "detail": "Back",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
           }
         ],
         "away": [
@@ -318288,7 +318175,7 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-27T20:49:00+00:00",
+            "report_time": "2026-11-28T17:43:00+00:00",
             "detail": "Not Specified Groin Surgery",
             "long_term": true,
             "late_scratch": false,
@@ -318371,6 +318258,36 @@
             "conflict": null
           },
           {
+            "player": "Patrick Jones II",
+            "player_id": "00-0037007",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T17:37:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Bobby Okereke",
+            "player_id": "00-0035687",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-28T00:11:00+00:00",
+            "detail": "Not Specified Foot Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Claudin Cherelus",
             "player_id": "00-0038493",
             "position": "LB",
@@ -318416,51 +318333,6 @@
             "conflict": null
           },
           {
-            "player": "Darren Waller",
-            "player_id": "00-0031610",
-            "position": "TE",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T20:26:00+00:00",
-            "detail": "Not Specified Knee Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Mitchell Evans",
-            "player_id": "00-0040187",
-            "position": "TE",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T20:57:00+00:00",
-            "detail": "Not Specified Achilles Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tetairoa McMillan",
-            "player_id": "00-0040124",
-            "position": "WR",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T18:33:00+00:00",
-            "detail": "Not Specified Foot Soreness",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Feleipe Franks",
             "player_id": "00-0036825",
             "position": "TE",
@@ -318476,36 +318348,6 @@
             "conflict": null
           },
           {
-            "player": "Bobby Okereke",
-            "player_id": "00-0035687",
-            "position": "LB",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-28T00:11:00+00:00",
-            "detail": "Not Specified Foot Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jaelan Phillips",
-            "player_id": "00-0036934",
-            "position": "LB",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T21:36:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jackson Kuwatch",
             "player_id": "00-0041119",
             "position": "LB",
@@ -318515,36 +318357,6 @@
             "confirmed": false,
             "report_time": "2026-11-26T21:35:00+00:00",
             "detail": "Not Specified Illness Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tommy Tremble",
-            "player_id": "00-0037005",
-            "position": "TE",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T20:51:00+00:00",
-            "detail": "Not Specified Knee Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Patrick Jones II",
-            "player_id": "00-0037007",
-            "position": "LB",
-            "status": "questionable",
-            "raw_status": "Questionable",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T21:35:00+00:00",
-            "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -323246,8 +323058,8 @@
               "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-26T22:10:00+00:00",
-              "comment": "Harrison (hamstring) was a full participant in Thursday's practice. Harrison has missed the Texans' last two contests, but after a limited practice Wednesday, the wideout's full participation Thursday sets the stage for him to return to action Sunday against the Ravens. Given Harrison's modest production over three outings since arriving in a trade with the Cardinals, he profiles as a speculative fantasy lineup option in Week 12, with Nico Collins, Xavier Hutchinson, Tank Dell and possibly Kayshon Boutte (hip, 'DNP' Thursday) also in Houston's WR mix.",
+              "report_time": "2026-11-28T15:08:00+00:00",
+              "comment": "Harrison has the opportunity to operate in an expanded role in the Texans' offense against the Ravens on Sunday due to the absence of Kayshon Boutte (hip), Peter Warren of the Houston Chronicle reports. A hamstring injury prevented Harrison from playing in each of the Texans' last two games, but his full practice Thursday was enough for him to avoid an injury designation ahead of Sunday's contest. He saw his snap count jump to 45 percent in his third game with Houston -- Week 9 against the Chargers -- prior to his injury, and he told reporters after Friday's practice that he's used the missed time to get more acclimated to Houston's offense. Boutte's absence paves the way for Harrison to see more work in Week 12, although he'll still be competing against Nico Collins, Xavier Hutchinson and Tank Dell for targets from quarterback C.J. Stroud. Harrison has six catches (on 11 targets) for 60 yards and a touchdown across his first three outings with the Texans.",
               "conflict": null,
               "notes": []
             },
@@ -336549,20 +336361,6 @@
                 "carries": 0.45
               }
             }
-          },
-          "changes": {
-            "previous_at": "2026-11-28T08:35:36+00:00",
-            "reasons": [
-              "his status: not listed \u2192 nan"
-            ],
-            "markets": [
-              {
-                "market": "receiving_yards",
-                "label": "Receiving yards",
-                "from": 21.91,
-                "to": 23.79
-              }
-            ]
           }
         }
       ],
@@ -336764,21 +336562,6 @@
             "conflict": null
           },
           {
-            "player": "Cole Holcomb",
-            "player_id": "00-0035286",
-            "position": "LB",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-27T19:24:00+00:00",
-            "detail": "Not Specified Heel Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": "espn: Out (Nov 27 19:24 UTC)"
-          },
-          {
             "player": "Sean Murphy-Bunting",
             "player_id": "00-0035239",
             "position": "CB",
@@ -336792,6 +336575,21 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Cole Holcomb",
+            "player_id": "00-0035286",
+            "position": "LB",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-27T19:24:00+00:00",
+            "detail": "Not Specified Heel Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Nov 27 19:24 UTC)"
           },
           {
             "player": "Sebastian Joseph-Day",
@@ -336886,21 +336684,6 @@
             "conflict": null
           },
           {
-            "player": "Solomon Byrd",
-            "player_id": "00-0039427",
-            "position": "DE",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-01T01:08:00+00:00",
-            "detail": null,
-            "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "British Brooks",
             "player_id": "00-0039603",
             "position": "RB",
@@ -336909,6 +336692,21 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-10-03T00:35:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Solomon Byrd",
+            "player_id": "00-0039427",
+            "position": "DE",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-01T01:08:00+00:00",
             "detail": null,
             "long_term": true,
             "late_scratch": false,
@@ -336976,6 +336774,21 @@
             "conflict": null
           },
           {
+            "player": "Sam Hagen",
+            "player_id": "espn:4879242",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Injured Reserve",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-02T00:13:00+00:00",
+            "detail": null,
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Keylan Rutledge",
             "player_id": "espn:4839498",
             "position": "G",
@@ -337031,21 +336844,6 @@
             "report_time": "2026-11-28T00:42:00+00:00",
             "detail": "Not Specified Finger Not Specified",
             "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Sam Hagen",
-            "player_id": "espn:4879242",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Injured Reserve",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-09-02T00:13:00+00:00",
-            "detail": null,
-            "long_term": true,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -351271,6 +351069,21 @@
             "conflict": null
           },
           {
+            "player": "Jonathan Bullard",
+            "player_id": "00-0033093",
+            "position": "DT",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-26T20:13:00+00:00",
+            "detail": "Not Specified Coach's Decision Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "P.J. Locke",
             "player_id": "00-0035227",
             "position": "S",
@@ -351326,21 +351139,6 @@
             "report_time": "2026-09-12T18:20:00+00:00",
             "detail": null,
             "long_term": true,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jonathan Bullard",
-            "player_id": "00-0033093",
-            "position": "DT",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-26T20:13:00+00:00",
-            "detail": "Not Specified Coach's Decision Not Specified",
-            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null

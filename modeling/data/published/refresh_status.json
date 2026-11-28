@@ -1,16 +1,16 @@
 {
  "last_success": {
-  "slot": "morning:2026-11-28",
+  "slot": "manual:2026-11-28T19:54Z",
   "status": "success",
-  "at": "2026-11-28T15:13:57+00:00",
-  "note": "supabase run 46157504055"
+  "at": "2026-11-28T19:54:44+00:00",
+  "note": "push run 46182654627"
  },
  "last_success_by_kind": {
   "manual": {
-   "slot": "manual:2026-11-28T08:43Z",
+   "slot": "manual:2026-11-28T19:54Z",
    "status": "success",
-   "at": "2026-11-28T08:43:28+00:00",
-   "note": "push run 46126224259"
+   "at": "2026-11-28T19:54:44+00:00",
+   "note": "push run 46182654627"
   },
   "morning": {
    "slot": "morning:2026-11-28",
@@ -123,8 +123,10 @@
    "note": "push run 46093194737; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_DEN_PIT']"
   }
  ],
- "missed": [],
+ "missed": [
+  "lines:2026-11-28"
+ ],
  "schedule": "5:30 AM player points, 7:00 AM, 9:30 AM player-points retry, 12:00 PM game lines, 12:30 PM and 4:00 PM PT, NFL kickoff \u2212 90 min, every game \u2212 30 min",
- "next_check": "2026-11-28T19:13:57+00:00",
+ "next_check": "2026-11-28T20:00:00+00:00",
  "triggers": "Supabase wakes a run only when a slot is due (pg_cron checks every 5 min inside Postgres); GitHub's own schedule every 6 hours is the backup"
 }
