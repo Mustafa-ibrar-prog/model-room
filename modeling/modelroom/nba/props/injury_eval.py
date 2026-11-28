@@ -203,7 +203,11 @@ def load_params(sims: int) -> dict[str, PropParams]:
     return {k: replace(v, settings=replace(v.settings, sims=sims)) for k, v in out.items()}
 
 
-def run(seasons: list[int], sims: int, cache: Path, max_days: int | None = None, log=print, offline: bool = False, skip_days: int = 0) -> dict:
+def run(seasons: list[int], sims: int, cache: Path, max_days: int | None = None, log=print, offline: bool = False, skip_days: int = 0,
+        rows_out: Path | None = None) -> dict:
+    """rows_out (research, 2026-11-28): also save every graded row with the pre-game evidence numbers the hybrid uses
+    (hybrid_eval.features, computed from games before the day only) so calibration and hybrid studies can re-run
+    without another replay."""
     from . import inputs as I
     inp = I.load()
     pg = inp.player_games.copy()
@@ -254,6 +258,9 @@ def run(seasons: list[int], sims: int, cache: Path, max_days: int | None = None,
                 submitted = any(f["team"] == team and f["game_date"] == gd_et and f["submitted"] for f in filings)
                 avail[(str(g.game_id), team)] = M.availability(tr, back, submitted, None)
                 ctx_info[(str(g.game_id), team)] = {str(r.player_id): r.status for r in tr.itertuples()}
+        from . import hybrid_eval as H
+        dz = H.defense_table(before[(before["season"] == season) & before["played"]])
+        gix = dg.set_index(dg["game_id"].astype(str))
         projs = {}
         for v, p in params.items():
             ck = (day, v.replace("-nofeed", ""))
@@ -284,6 +291,18 @@ def run(seasons: list[int], sims: int, cache: Path, max_days: int | None = None,
             hist = hist[hist["played"]].tail(10)
             start_rate = float(hist["starter"].mean()) if len(hist) else np.nan
             m10 = float(hist["minutes"].mean()) if len(hist) else np.nan
+            feats = {}
+            if rows_out is not None and len(hist) >= 5:
+                hall = before[(before["player_id"] == str(pid)) & before["played"]].sort_values("gd", ascending=False)
+                g = gix.loc[gid]
+                home = a["team"] == g["home_abbr"]
+                b2b = bool(g["home_b2b"] if home else g["away_b2b"]) if "home_b2b" in g else False
+                margin = float(g["proj_margin"]) if "proj_margin" in g and pd.notna(g["proj_margin"]) else 0.0
+                for mk, m in MARKETS.items():
+                    K = float(max(1, math.ceil(float(np.median(hist[m["stat"]])))))
+                    f = H.features(hall, hall[hall["season"] == season], K, m["stat"], 0.0, bool(home), b2b, margin, dz.get((a["opp"], a["group"])))
+                    f["r10"] = f.pop("form10")     # p=0 above, so this is the raw last-10 hit rate at K
+                    feats[mk] = f
             for v, p in params.items():
                 x = projs[v][k]
                 for mk, m in MARKETS.items():
@@ -297,11 +316,18 @@ def run(seasons: list[int], sims: int, cache: Path, max_days: int | None = None,
                                  "y_over": float(y >= line) if line is not None else None, "proj_min": float(x.inputs.get("projected_minutes", np.nan)),
                                  "minutes": float(a["minutes"]), "n_out": "0" if n_out == 0 else ("1" if n_out == 1 else "2+"),
                                  "own_status": own, "role": "bench" if not (start_rate >= 0.5) else "starter",
-                                 "minutes_band": "<16" if not (m10 >= 16) else ("16-24" if m10 < 24 else ("24-30" if m10 < 30 else "30+"))})
+                                 "minutes_band": "<16" if not (m10 >= 16) else ("16-24" if m10 < 24 else ("24-30" if m10 < 30 else "30+")),
+                                 "start_rate": start_rate, "line": line, **feats.get(mk, {})})
         if di % 20 == 0:
             log(f"{day}: {di + 1}/{len(days)} days, {len(rows)} rows, reports found {rep.found} missing {rep.missing}, requests {rep.requests}, {time.time() - t0:.0f}s")
     G = pd.DataFrame(rows)
     A = pd.DataFrame(avail_rows)
+    if rows_out is not None:
+        R = G.copy()
+        R["lad_p"] = R["lad_p"].map(lambda a: [round(float(x), 5) for x in a])
+        R["lad_y"] = R["lad_y"].map(lambda a: [int(x) for x in a])
+        R.to_parquet(rows_out, compression="zstd")
+        log(f"saved {len(R)} rows to {rows_out}")
     return summarize(G, A, seasons, sims, rep, match_stats)
 
 
@@ -365,8 +391,12 @@ def main(argv=None) -> int:
     ap.add_argument("--cache", default="/tmp/nba_injury_reports")
     ap.add_argument("--max-days", type=int, default=None)
     ap.add_argument("--out", default=str(ROOT / "docs" / "models" / "results" / "nba-props-injury-eval.json"))
+    ap.add_argument("--skip-days", type=int, default=0)
+    ap.add_argument("--offline", action="store_true", help="use cached injury reports only (no downloads)")
+    ap.add_argument("--rows", default=None, help="save graded rows + pre-game evidence (parquet) for research")
     a = ap.parse_args(argv)
-    r = run([int(s) for s in a.seasons.split(",")], a.sims, Path(a.cache), a.max_days)
+    r = run([int(s) for s in a.seasons.split(",")], a.sims, Path(a.cache), a.max_days, offline=a.offline, skip_days=a.skip_days,
+            rows_out=Path(a.rows) if a.rows else None)
     Path(a.out).write_text(json.dumps(r, indent=1, default=str))
     print(json.dumps({k: r[k] for k in ("player_games", "game_days", "reports", "name_matching", "overall", "paired_ladder_ll_gain")}, indent=1, default=str))
     return 0
