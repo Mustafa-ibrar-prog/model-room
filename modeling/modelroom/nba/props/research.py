@@ -196,11 +196,13 @@ def ladder(R: pd.DataFrame, version: str) -> pd.DataFrame:
     idx = np.repeat(np.arange(len(X)), n)
     L = pd.DataFrame({"p": np.concatenate(X["lad_p"].to_numpy()), "y": np.concatenate(X["lad_y"].to_numpy()).astype(float)})
     for c in ("pg", "date", "season", "market", "role", "n_out", "own_status", "minutes_band"):
-        L[c] = X[c].to_numpy()[idx]
+        col = X[c].astype("category")                      # ~10M ladder points per version: keep strings as codes
+        L[c] = pd.Categorical.from_codes(col.cat.codes.to_numpy()[idx], col.cat.categories)
     L["rung"] = np.concatenate([np.arange(k) for k in n])
     L["replacement"] = (L["n_out"] != "0") & (L["own_status"] == "not listed") & (L["role"] == "bench")
     L = L[(L["p"] >= 0.02) & (L["p"] <= 0.98)]
-    L["month"] = L["date"].str[:7]
+    L["month"] = L["date"].astype(str).str[:7]
+    L["date"] = L["date"].astype(str)
     return L.reset_index(drop=True)
 
 
