@@ -228,7 +228,8 @@ function InjList({ rows }: { rows: InjRow[] }) {
   const order = { out: 0, doubtful: 1, questionable: 2 } as Record<string, number>;
   return (
     <ul className="space-y-0.5">
-      {[...rows].sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3)).slice(0, 8).map((r) => (
+      {rows.filter((r, i) => rows.findIndex((x) => x.player === r.player && x.status === r.status) === i)
+        .sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3)).slice(0, 8).map((r) => (
         <li key={`${r.player}-${r.status}`}><span className={r.status === "questionable" ? "text-edge" : "text-ink"}>{r.status[0].toUpperCase() + r.status.slice(1)}</span>: {r.player}{r.position ? ` (${r.position})` : ""}</li>
       ))}
     </ul>

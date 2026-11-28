@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { addDays, etDate, isDate, longDate } from "@/lib/dates";
 import { formatNumber, formatPct, formatTimestamp, formatProjection } from "@/lib/format";
 import { getHistoryDay, type HistoryView } from "@/server/data/history";
@@ -33,6 +34,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 async function Body({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
+  await connection();             // "yesterday" is relative to the request, never to the build
   const today = etDate();
   const asked = one(sp.date);
   const date = isDate(asked) && asked < today ? asked : addDays(today, -1);

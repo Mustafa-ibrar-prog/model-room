@@ -61,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <MobileTabs />
+        <MobileTabs extra={isProduction() ? [] : [{ href: "/parlay", label: "Parlay Builder" }]} />
       </body>
     </html>
   );

@@ -15,6 +15,19 @@ const bad = (m) => { failed++; console.log(`FAIL  ${m}`); };
 const check = (c, m) => (c ? ok(m) : bad(m));
 const browser = await chromium.launch();
 
+/** TEST-site open access (no logins, every feature open): the login page says so instead of showing a form. */
+let _open = null;
+async function openAccess() {
+  if (_open !== null) return _open;
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/login`, { waitUntil: "networkidle" }).catch(() => null);
+  _open = (await page.locator("text=No login needed").count()) > 0;
+  await ctx.close();
+  if (_open) console.log("info  open access: no login form, checks run signed out (every feature is open)");
+  return _open;
+}
+
 async function session(device) {
   const ctx = await browser.newContext(device === "phone" ? { ...devices["iPhone 14"] } : { viewport: { width: 1440, height: 1000 } });
   if (process.env.TIER_COOKIE) await ctx.addCookies([{ name: "mr_preview_tier", value: process.env.TIER_COOKIE, url: BASE }]);
@@ -22,7 +35,7 @@ async function session(device) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text().slice(0, 160)); });
-  if (process.env.TEST_ACCOUNT_PASSWORD) {
+  if (process.env.TEST_ACCOUNT_PASSWORD && !(await openAccess())) {
     await page.goto(`${BASE}/login`, { waitUntil: "networkidle" });
     await page.fill('input[name="email"]', "pro-test@modelroom.test");
     await page.fill('input[name="password"]', process.env.TEST_ACCOUNT_PASSWORD);
@@ -252,9 +265,9 @@ for (const device of ["desktop", "phone"]) {
   const t = await page.locator("main").innerText();
   check(/Final/.test(t), "/nfl board, past date: shows final scores");
   await go(page, "/nfl?view=games");
-  const propsLink = page.locator('a[href*="/props?sport=nfl&game="]:visible').first();
+  const propsLink = page.locator('a[href*="/nfl-props?"][href*="game="]:visible').first();
   await nav(page, propsLink);
-  check(qs(page).get("game") !== null && page.url().includes("/props"), "game row Props link opens that game's props");
+  check(qs(page).get("game") !== null && page.url().includes("/nfl-props"), "game row Props link opens that game's props");
   await go(page, "/performance/stats?sport=nba");
   check((await page.locator("text=Settled market record").count()) > 0 && (await page.locator("text=Player props backtest").count()) > 0, "stats for nerds keeps the performance sections");
   const stats = await page.locator("main").innerText();
@@ -340,7 +353,7 @@ for (const device of ["desktop", "phone"]) {
 }
 
 // ------------------------------------------------------------------ owner live view (counts only: no prices in public logs)
-if (process.env.TEST_ACCOUNT_PASSWORD) {
+if (process.env.TEST_ACCOUNT_PASSWORD || (await openAccess())) {
   const { ctx, page, errors } = await session("desktop");
   for (const sport of ["nba", "nfl"]) {
     await go(page, `/props?sport=${sport}`);
@@ -356,8 +369,8 @@ if (process.env.TEST_ACCOUNT_PASSWORD) {
   check(errors.length === 0, `owner view: no script errors${errors.length ? ` (${errors[0]})` : ""}`);
   await ctx.close();
 }
-{
-  // Logged out: never live prices.
+if (!(await openAccess())) {
+  // Logged out: never live prices (with logins on; open access shows the TEST-site view to everyone).
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await go(page, "/props?sport=nba");

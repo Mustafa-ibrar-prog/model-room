@@ -261,7 +261,7 @@ function LiveBar({ live }: { live: { on: boolean; pm?: string | null } }) {
   if (!live.on) return null;
   return (
     <p className="rounded-xl border border-navy-700 bg-navy-900 px-4 py-2.5 text-sm text-mute">
-      <span className="font-600 text-ink">Live Polymarket US prices</span> next to the model, fetched when the page loads. Not stored.{live.pm ? ` ${live.pm}` : ""}
+      <span className="font-600 text-ink">Polymarket prices</span> are shown next to the model where Polymarket lists the same bet.{live.pm ? ` ${live.pm}` : ""}
     </p>
   );
 }

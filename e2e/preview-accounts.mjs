@@ -25,6 +25,24 @@ const LOCK_HISTORY = "Prop results are on Pro";
 
 const browser = await chromium.launch();
 
+// TEST-site open access (Moose, 2026-11-23): logins are switched off and the login page says "No login needed".
+// Nothing to log in to, so check exactly that, and that a visitor sees Plus / Pro content without an account.
+{
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const r = await page.goto(`${BASE}/login`, { waitUntil: "networkidle", timeout: 60000 });
+  if ((await page.locator("text=No login needed").count()) > 0) {
+    check(r?.status() === 200, "open access: the login page explains logins are off");
+    const p2 = await page.goto(`${BASE}/nba-props`, { waitUntil: "networkidle", timeout: 60000 });
+    const body = await page.locator("body").innerText();
+    check(p2?.status() === 200 && !body.includes(LOCK_PROPS), "open access: player props open without an account");
+    await browser.close();
+    console.log(failed ? `${failed} check(s) failed` : "open access: login checks skipped (logins are off on the test site)");
+    process.exit(failed ? 1 : 0);
+  }
+  await ctx.close();
+}
+
 async function text(page, path) {
   const r = await page.goto(BASE + path, { waitUntil: "networkidle", timeout: 60000 });
   return { status: r?.status() ?? 0, body: await page.locator("body").innerText() };

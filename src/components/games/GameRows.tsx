@@ -8,6 +8,7 @@ import { isLocked, type GameView, type League } from "@/types/domain";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { Gated, Unavailable } from "@/components/ui/primitives";
 import { InjuryLine } from "@/components/injuries/InjuryFlags";
+import { browseHref } from "@/components/league/href";
 
 function dayKey(g: GameView): string {
   const [y, m, d] = g.gameDate.split("-").map(Number);
@@ -30,7 +31,7 @@ function Row({ g, league, now, avail, live }: { g: GameView; league: League; now
   const when = started ? "Started" : formatKickoff(g.startTime).split(", ").slice(-1)[0];
   const props = (
     <Link
-      href={`/props?sport=${league}&game=${encodeURIComponent(g.id)}`}
+      href={browseHref(league, { game: g.id })}
       className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-navy-800 px-3 py-1 text-sm font-600 text-ink hover:bg-navy-700"
     >
       Props{avail?.players ? <span className="font-400 text-mute">{avail.players}</span> : null}
