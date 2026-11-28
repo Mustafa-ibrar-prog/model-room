@@ -103,7 +103,7 @@ for (const device of ["desktop", "phone"]) {
   check(/Injury info as of/.test(nfl), "nfl: games show the injury feed time and sources");
   // No quarterback the injury feed lists as Out may be the projected starter (first caught with the Ravens in week 10).
   const projected = [...nfl.matchAll(/Projected QBs: ([^\n]+)/g)].flatMap((m) => m[1].split(", ").map((x) => x.replace(/^[A-Z]{2,3} /, "").trim()));
-  await go(page, "/injuries?sport=nfl");
+  await go(page, "/injuries?sport=nfl&longterm=show");
   const outQbs = await page.locator("main").evaluate((m) =>
     [...m.querySelectorAll("li, tbody tr")].map((r) => r.innerText.replace(/\s+/g, " ")).filter((t) => /QB\b/.test(t) && /\bOut\b/.test(t)));
   const benched = projected.filter((q) => outQbs.some((t) => t.startsWith(q)));
@@ -292,7 +292,8 @@ for (const device of ["desktop", "phone"]) {
     // the hit rate on the page is hits / (hits + misses), from the counts on the page
     const panel = await page.locator('section[aria-label="Winner picks"]').innerText();
     const [hits, misses, settled, pushes] = [num(panel, "Hits"), num(panel, "Misses"), num(panel, "Settled"), num(panel, "Pushes")];
-    const shown = Number((panel.match(/([\d.]+)%/) ?? [])[1]);
+    // the counts are the full record; the headline may be pre-game picks only, with the full rate on its own line
+    const shown = Number((panel.match(/reconstructed after tip-off: ([\d.]+)%/) ?? panel.match(/([\d.]+)%/) ?? [])[1]);
     check(hits + misses > 0 && Math.abs(shown - (100 * hits) / (hits + misses)) < 0.06 && settled === hits + misses + pushes,
       `${device} ${L} games: winner hit rate ${shown}% = ${hits} / (${hits} + ${misses}); settled ${settled}`);
     // date navigation
@@ -333,7 +334,7 @@ for (const device of ["desktop", "phone"]) {
     t = await main();
     const pp = await page.locator(`section[aria-label="${L} player picks"]`).innerText();
     const [h, m, s, pu, v] = [num(pp, "Hits"), num(pp, "Misses"), num(pp, "Settled"), num(pp, "Pushes"), num(pp, "Voids")];
-    const rate = Number((pp.match(/([\d.]+)%/) ?? [])[1]);
+    const rate = Number((pp.match(/reconstructed after tip-off: ([\d.]+)%/) ?? pp.match(/([\d.]+)%/) ?? [])[1]);
     check(h + m > 0 && Math.abs(rate - (100 * h) / (h + m)) < 0.06 && s === h + m + pu, `${device} ${L} props: hit rate ${rate}% = ${h} / (${h} + ${m}); ${v} void left out`);
     check(/reconstructed/.test(pp) && /recorded pre-game/.test(pp), `${device} ${L} props: record says how many picks were reconstructed`);
     const pc = page.locator("main details", { hasText: "Final" }).first();

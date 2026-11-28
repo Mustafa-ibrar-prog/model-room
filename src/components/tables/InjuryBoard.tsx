@@ -33,14 +33,17 @@ function Provenance({ r }: { r: InjuryView }) {
  * (URL parameters, so they work without JavaScript and can be shared). Phones get a stacked list; wider
  * screens a table.
  */
-export async function InjuryBoard({ league, limit, team, status, filters = false }: { league: League; limit?: number; team?: string; status?: string; filters?: boolean }) {
+export async function InjuryBoard({ league, limit, team, status, filters = false, longTerm = false }: { league: League; limit?: number; team?: string; status?: string; filters?: boolean;
+  /** Show players out long-term (season-long absences). Off by default on the full page so this week's news comes first. */
+  longTerm?: boolean }) {
   const viewer = await getViewer();
   const res = await getInjuries(league, viewer.tier);
   if (!res.ok) return <Unavailable title={`${league.toUpperCase()} injuries unavailable`} body={res.reason} />;
   if (!res.connected) {
     return <Unavailable title={`${league.toUpperCase()} injury feed not connected`} body={res.note ?? "No injury source is connected for this league."} />;
   }
-  const all = res.rows;
+  const hiddenLong = filters && !longTerm ? res.rows.filter((r) => r.longTerm).length : 0;
+  const all = filters && !longTerm ? res.rows.filter((r) => !r.longTerm) : res.rows;
   const teams = [...new Set(all.map((r) => r.team))].sort();
   const st = status?.toLowerCase();
   let rows = all.filter((r) => (!team || r.team === team) && (!st || (r.status ?? "").toLowerCase() === st));
@@ -49,7 +52,7 @@ export async function InjuryBoard({ league, limit, team, status, filters = false
   const statuses = ORDER.filter((s) => all.some((r) => (r.status ?? "").toLowerCase() === s));
   const href = (patch: Record<string, string | undefined>) => {
     const p = new URLSearchParams({ sport: league });
-    const v = { team, status: st, ...patch };
+    const v = { team, status: st, longterm: longTerm ? "show" : undefined, ...patch };
     for (const [k, x] of Object.entries(v)) if (x) p.set(k, x);
     return `/injuries?${p.toString()}`;
   };
@@ -71,7 +74,13 @@ export async function InjuryBoard({ league, limit, team, status, filters = false
               </Link>
             ))}
           </nav>
+          {hiddenLong || longTerm ? (
+            <Link href={href({ longterm: longTerm ? undefined : "show" })} className="text-sm text-model hover:underline">
+              {longTerm ? "Hide long-term injuries" : `Show ${hiddenLong} long-term injur${hiddenLong === 1 ? "y" : "ies"}`}
+            </Link>
+          ) : null}
           <form action="/injuries" className="ml-auto">
+            {longTerm ? <input type="hidden" name="longterm" value="show" /> : null}
             <input type="hidden" name="sport" value={league} />
             {st ? <input type="hidden" name="status" value={st} /> : null}
             <select name="team" aria-label="Team" defaultValue={team ?? ""} className="rounded-md border border-navy-700 bg-navy-900 px-2 py-1.5 text-sm text-ink">

@@ -51,10 +51,10 @@ export function useAdd(league: League, onAdd: (l: LegOption) => void) {
 
 export function SideToggle({ value, onChange, labels, name }: { value: 1 | -1; onChange: (v: 1 | -1) => void; labels: [string, string]; name: string }) {
   return (
-    <div className="inline-flex rounded-md border border-navy-600 p-0.5" role="radiogroup" aria-label={name}>
+    <div className="inline-flex rounded-lg border border-navy-600 p-0.5" role="radiogroup" aria-label={name}>
       {([1, -1] as const).map((v, i) => (
         <button key={v} role="radio" aria-checked={value === v} onClick={() => onChange(v)}
-          className={`rounded px-2 py-0.5 text-xs font-600 ${value === v ? "bg-navy-700 text-ink" : "text-mute hover:text-ink"}`}>{labels[i]}</button>
+          className={`min-h-10 rounded-md px-3.5 text-sm font-600 ${value === v ? "bg-navy-700 text-ink" : "text-mute hover:text-ink"}`}>{labels[i]}</button>
       ))}
     </div>
   );
@@ -63,7 +63,7 @@ export function SideToggle({ value, onChange, labels, name }: { value: 1 | -1; o
 export function Market({ s, pmOn }: { s: Selection; pmOn: boolean }) {
   const c = (x: number | null) => (x === null ? "–" : `${Math.round(x * 100)}¢`);
   return (
-    <div className="grid gap-x-4 gap-y-1 text-[0.75rem] sm:grid-cols-2">
+    <div className="grid gap-x-4 gap-y-1 text-[0.8rem] sm:grid-cols-2">
       <p>
         <span className="text-faint">Sportsbook </span>
         {s.book ? (
@@ -121,62 +121,68 @@ export function PropRow({ c, league, inSlip, onAdd, head, as = "li", addText = "
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {head ?? (
           <div className="min-w-[9rem] flex-1">
-            <p className="truncate text-sm font-600 text-ink">{c.playerName}</p>
-            <p className="text-xs text-faint">
-              {c.team}{c.opp ? ` vs ${c.opp}` : ""} · projection <span className="font-mono text-model">{Math.round(c.projection)}</span>
+            <p className="truncate text-base font-600 text-ink">{c.playerName}</p>
+            <p className="text-sm text-mute">
+              {c.team}{c.opp ? ` vs ${c.opp}` : ""} · we project <span className="font-mono font-600 text-model">{Math.round(c.projection)}</span>
               {c.injury && !/^available$/i.test(c.injury) ? <span className="text-pending"> · {c.injury}</span> : null}
             </p>
           </div>
         )}
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
         <SideToggle value={side} onChange={setSide} labels={["Over", "Under"]} name={`${c.playerName} ${c.noun} side`} />
         <select value={K} onChange={(e) => setK(Number(e.target.value))} aria-label={`${c.playerName} ${c.noun} threshold`}
-          className="rounded-md border border-navy-600 bg-navy-950 px-2 py-1 font-mono text-xs text-ink">
+          className="min-h-11 rounded-lg border border-navy-600 bg-navy-950 px-2.5 font-mono text-sm text-ink">
           {c.thresholds.map((k) => (
             <option key={k} value={k}>
               {side > 0 ? `${k}+` : `under ${k}`}{bookKs.has(k) ? ` · book ${k - 0.5}` : ""}{pmKs.has(k) ? " · Polymarket" : ""}
             </option>
           ))}
         </select>
-        <div className="w-14 text-right">
-          <p className="font-mono text-sm text-model">{pct(s.p)}</p>
-          <p className="text-[0.68rem] text-faint">model</p>
-        </div>
-        <div className="w-12 text-right">
-          <p className="text-sm"><Gap s={s} /></p>
-          <p className="text-[0.68rem] text-faint">gap</p>
-        </div>
+        <p className="min-w-[5.5rem] text-base">
+          <span className="font-mono font-600 text-model">{pct(s.p)}</span> <span className="text-sm text-mute">chance</span>
+        </p>
         <button onClick={() => go(id)} disabled={added || busy || s.p === null} aria-label={`Add ${s.label}`}
-          className="rounded-md border border-navy-600 px-2.5 py-1 text-sm font-600 text-ink hover:border-model disabled:border-navy-700 disabled:text-faint">
+          className="ml-auto min-h-11 rounded-lg border border-navy-600 px-3.5 text-sm font-600 text-ink hover:border-model disabled:border-navy-700 disabled:text-faint">
           {added ? "Added" : busy ? "…" : addText}
         </button>
       </div>
-      <div className="mt-1.5 space-y-1">
-        <Market s={s} pmOn={c.pmFetchedAt !== null} />
-        <p className="text-[0.75rem]">
+      <div className="mt-2 space-y-1.5 text-sm">
+        <p className="text-mute">{marketLine(s, c.pmFetchedAt !== null)}</p>
+        <p className="text-mute">
           {s.last10 ? (
-            <>
-              <span className="text-faint">Last 5 </span><span className="font-mono text-ink">{s.last10.last5Hits}/{s.last10.last5Games}</span>
-              <span className="text-faint"> · last 10 </span><Record10 r={s.last10} />
-            </>
+            <><span className="text-faint">Recent games:</span> {s.last10.last5Hits} of last {s.last10.last5Games} · <Record10 r={s.last10} /></>
           ) : <span className="text-faint">No game log for this stat</span>}
         </p>
-        {c.quotes.length ? (
-          <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="text-[0.72rem] text-mute hover:text-ink">
-            {open ? "Hide" : "Show"} {c.quotes.length} sportsbook{c.quotes.length > 1 ? "s" : ""}
-          </button>
+        {s.book || s.pm || c.quotes.length ? (
+          <details open={open} onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)} className="text-[0.8rem]">
+            <summary className="cursor-pointer py-1 text-mute hover:text-ink">Market details</summary>
+            <div className="mt-1 space-y-1.5">
+              <Market s={s} pmOn={c.pmFetchedAt !== null} />
+              {s.gap ? <p className="text-mute">Model minus {s.gap.vs}: <Gap s={s} /> points.</p> : null}
+              {c.quotes.length ? <PropQuotes c={c} line={K - 0.5} /> : null}
+            </div>
+          </details>
         ) : null}
-        {open ? <PropQuotes c={c} line={K - 0.5} /> : null}
-        {err ? <p className="text-[0.72rem] text-edge">{err}</p> : null}
+        {err ? <p className="text-[0.8rem] text-edge">{err}</p> : null}
       </div>
     </Tag>
   );
+}
+
+/** One plain sentence about the market at the selected line. */
+export function marketLine(s: Selection, pmOn: boolean): string {
+  const parts: string[] = [];
+  if (s.book) parts.push(`Sportsbooks ${odds(s.book.american)} (${s.book.title})`);
+  if (pmOn && s.pm?.implied != null) parts.push(`Polymarket ${pct(s.pm.implied, 0)}`);
+  return parts.length ? `Market: ${parts.join(" · ")}` : "No market price at this line";
 }
 
 function PropQuotes({ c, line }: { c: PropCard; line: number }) {
   const qs = [...c.quotes].sort((a, b) => a.title.localeCompare(b.title));
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[18rem] text-left text-[0.75rem]">
+      <table className="w-full min-w-[18rem] text-left text-[0.8rem]">
         <thead><tr className="text-faint"><th className="py-0.5 font-500">Sportsbook</th><th className="font-500">Line</th><th className="font-500">Over</th><th className="font-500">Under</th><th className="font-500">Updated</th></tr></thead>
         <tbody>
           {qs.map((q) => (

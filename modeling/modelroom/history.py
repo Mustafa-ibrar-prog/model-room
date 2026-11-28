@@ -158,6 +158,10 @@ def market_picks(pre: dict, market: dict | None, final: dict | None, sig: tuple)
     return out
 
 
+def _avg(xs: list[float]) -> float | None:
+    return round(sum(xs) / len(xs), 4) if xs else None
+
+
 def _f(x):
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else float(x)
 
@@ -283,6 +287,10 @@ def _settle_picks(league: str, candidates: list[dict], day_ctx: dict, days_out: 
     # How each stored pick came to exist: written before its game started, or written afterwards from the
     # projection that was recorded before it. The page labels the two apart; neither is ever relabelled.
     provenance = {k: {"pre_game": 0, "reconstructed": 0} for k in all_results}
+    # For the headline (Moose, 2026-11-28): the record of picks written before the game, and what the model expected
+    # (the average chance it gave the side it picked, over settled hits and misses). Display only; grading unchanged.
+    pre_results: dict[str, list] = {k: [] for k in all_results}
+    chances: dict[str, list] = {k: [] for k in all_results}
     # A stored player pick counts toward the official record only if it came from the version that was published when
     # its prediction was made. Picks taken from shadow versions before 2026-11-18 stay in the ledger, keep their grade and
     # are listed (labelled) for audit; they are left out of every official total. Nothing stored is changed.
@@ -310,6 +318,10 @@ def _settle_picks(league: str, candidates: list[dict], day_ctx: dict, days_out: 
                 if official:
                     all_results[pk["market"]].append(res)
                     provenance[pk["market"]]["pre_game" if pk.get("frozen_before_start") else "reconstructed"] += 1
+                    if pk.get("frozen_before_start"):
+                        pre_results[pk["market"]].append(res)
+                    if res in ("hit", "miss") and pk.get("model_prob") is not None:
+                        chances[pk["market"]].append((bool(pk.get("frozen_before_start")), float(pk["model_prob"])))
                 row = {"id": pk["game_id"], "game_id": g["game_id"], "market": pk["market"], "selection": pk["selection"], "team": pk.get("team"),
                        "line": pk.get("line"), "model_number": pk.get("model_number"), "model_prob": pk.get("model_prob"),
                        "model_version": pk["model_version"], "recorded_at": pk["generated_at"], "backfilled": pk.get("backfilled", False),
@@ -343,6 +355,8 @@ def _settle_picks(league: str, candidates: list[dict], day_ctx: dict, days_out: 
                            **{k: P.record_of(v) for k, v in all_results.items()}},
                "by_date": by_date,
                "provenance": provenance,
+               "pre_game": {k: P.record_of(v) for k, v in pre_results.items()},
+               "expected": {k: {"all": _avg([c for _, c in v]), "pre_game": _avg([c for f, c in v if f])} for k, v in chances.items()},
                "excluded": {"total": len(excluded),
                             "rule": "Player picks whose prediction came from a model version that was not the published one when it was made "
                                     "(shadow versions read by mistake before 2026-11-18). Kept in the ledger with their grade; not counted.",
