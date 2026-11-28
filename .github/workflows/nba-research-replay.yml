@@ -1,0 +1,67 @@
+name: NBA props research replay (TEST research, manual)
+
+# Moose 2026-11-28: one walk-forward replay of active 0.2.0, shadow 0.2.3b and 0.2.3b without the injury feed on
+# identical player-games (official injury report 30 min before tip), saving every graded row with the pre-game
+# evidence numbers the hybrid uses. The rows go to the research-data branch (new commit; nothing rewritten) so the
+# calibration and hybrid studies can be re-run without another replay. Nothing is activated or published; the rows
+# hold ids, probabilities and box-score outcomes only (no names, no prices).
+on:
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: "hoopR seasons (2025 = 2024-25, 2026 = 2025-26, 2027 = 2026-27 so far)"
+        default: "2025,2026,2027"
+      sims:
+        description: "simulations per player-game"
+        default: "2000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-data
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Data (box scores, schedules; same public sources as the refresh)
+        working-directory: modeling
+        run: |
+          pip install -q -e .
+          python -m modelroom nba ingest > /dev/null
+      - name: Replay
+        working-directory: modeling
+        run: |
+          mkdir -p /tmp/out
+          python -m modelroom.nba.props.injury_eval --seasons "${{ github.event.inputs.seasons }}" --sims "${{ github.event.inputs.sims }}" \
+            --out /tmp/out/historical_injury_eval.json --rows /tmp/out/nba_props_research_rows.parquet
+          python -m modelroom.privacy scan /tmp/out
+      - name: Save rows to the research-data branch (append-only commit)
+        run: |
+          set -e
+          git config user.name "modelroom-research"; git config user.email "research@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin research-data > /dev/null; then
+            git fetch -q --depth 1 origin research-data && git checkout -q -B research-data FETCH_HEAD
+          else
+            git checkout -q --orphan research-data && git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          mkdir -p nba && cp /tmp/out/nba_props_research_rows.parquet /tmp/out/historical_injury_eval.json nba/
+          echo "Research replay rows (TEST). Seasons ${{ github.event.inputs.seasons }}, sims ${{ github.event.inputs.sims }}, run ${{ github.run_id }}." > README.md
+          git add nba README.md
+          git commit -qm "NBA props research rows: seasons ${{ github.event.inputs.seasons }} (run ${{ github.run_id }})"
+          git push -q origin research-data
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-research-replay
+          path: /tmp/out/
+          retention-days: 14
