@@ -39,7 +39,7 @@ async function Body({ searchParams }: { searchParams: SP }) {
           </Link>
         ))}
       </div>
-      <InjuryBoard league={league} team={one(sp.team)} status={one(sp.status)} filters />
+      <InjuryBoard league={league} team={one(sp.team)} status={one(sp.status)} longTerm={one(sp.longterm) === "show"} filters />
     </div>
   );
 }

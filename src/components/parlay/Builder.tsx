@@ -6,7 +6,7 @@ import { gameSelection } from "@/lib/parlay/cardMath";
 import { likelihoodGroups } from "@/lib/parlay/likelihood";
 import { BoardReview } from "./Review";
 import { EVIDENCE_SECTIONS, evidenceBalance, type LegEvidence } from "@/lib/parlay/evidence";
-import { Gap, Market, PropRow, SideToggle, useAdd } from "./Picker";
+import { Gap, Market, marketLine, PropRow, SideToggle, useAdd } from "./Picker";
 import type { Validation } from "@/server/parlay/validation";
 
 type League = "nba" | "nfl";
@@ -222,36 +222,38 @@ function GameRow({ c, league, inSlip, onAdd }: { c: GameCard; league: League; in
   const show = (x: number) => (c.kind === "spread" ? (side > 0 ? x : -x) : x);
   const signed = (x: number) => (c.kind === "spread" && x > 0 ? `+${x}` : `${x}`);
   return (
-    <li className="px-3 py-2.5" data-card={`game-${c.kind}`}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <div className="min-w-[9rem] flex-1">
-          <p className="text-sm font-600 text-ink">{title}</p>
-          <p className="text-xs text-faint">{c.away} @ {c.home}{c.consensus !== null ? ` · consensus ${c.kind === "spread" ? `${c.home} ${signed(c.consensus)}` : c.consensus}` : ""}</p>
-        </div>
+    <li className="px-3 py-3" data-card={`game-${c.kind}`}>
+      <p className="text-base font-600 text-ink">{title === "Moneyline" ? "Who wins" : title}</p>
+      <p className="text-sm text-mute">{c.away} @ {c.home}{c.consensus !== null ? ` · sportsbooks: ${c.kind === "spread" ? `${c.home} ${signed(c.consensus)}` : c.consensus}` : ""}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
         <SideToggle value={side} onChange={setSide} labels={labels} name={`${title} side`} />
         {c.kind !== "moneyline" ? (
           <select value={L ?? ""} onChange={(e) => setL(Number(e.target.value))} aria-label={`${title} line`}
-            className="rounded-md border border-navy-600 bg-navy-950 px-2 py-1 font-mono text-xs text-ink">
-            {c.lines.map((x) => <option key={x} value={x}>{signed(show(x))}{x === c.consensus ? " · consensus" : marketAt(c, x) ? " · market" : " · model"}</option>)}
+            className="min-h-11 rounded-lg border border-navy-600 bg-navy-950 px-2.5 font-mono text-sm text-ink">
+            {c.lines.map((x) => <option key={x} value={x}>{signed(show(x))}{x === c.consensus ? " · sportsbooks" : marketAt(c, x) ? " · market" : " · model"}</option>)}
           </select>
         ) : null}
-        <div className="w-14 text-right">
-          <p className="font-mono text-sm text-model">{pct(s.p)}</p>
-          <p className="text-[0.68rem] text-faint">model</p>
-        </div>
-        <div className="w-12 text-right">
-          <p className="text-sm"><Gap s={s} /></p>
-          <p className="text-[0.68rem] text-faint">gap</p>
-        </div>
+        <p className="min-w-[5.5rem] text-base">
+          <span className="font-mono font-600 text-model">{pct(s.p)}</span> <span className="text-sm text-mute">chance</span>
+        </p>
         <button onClick={() => go(s.ids[0])} disabled={added || busy || s.p === null} aria-label={`Add ${s.label}`}
-          className="rounded-md border border-navy-600 px-2.5 py-1 text-sm font-600 text-ink hover:border-model disabled:border-navy-700 disabled:text-faint">
+          className="ml-auto min-h-11 rounded-lg border border-navy-600 px-3.5 text-sm font-600 text-ink hover:border-model disabled:border-navy-700 disabled:text-faint">
           {added ? "Added" : busy ? "…" : "Add"}
         </button>
       </div>
-      <div className="mt-1.5 space-y-1">
-        <p className="text-[0.75rem] text-mute">{s.label}{s.push ? ` · push ${pct(s.push)}` : ""}</p>
-        <Market s={s} pmOn={c.pmFetchedAt !== null} />
-        {err ? <p className="text-[0.72rem] text-edge">{err}</p> : null}
+      <div className="mt-2 space-y-1.5 text-sm">
+        <p className="text-mute">{s.label}{s.push ? ` · can push (${pct(s.push)})` : ""}</p>
+        <p className="text-mute">{marketLine(s, c.pmFetchedAt !== null)}</p>
+        {s.book || s.pm ? (
+          <details className="text-[0.8rem]">
+            <summary className="cursor-pointer py-1 text-mute hover:text-ink">Market details</summary>
+            <div className="mt-1 space-y-1.5">
+              <Market s={s} pmOn={c.pmFetchedAt !== null} />
+              {s.gap ? <p className="text-mute">Model minus {s.gap.vs}: <Gap s={s} /> points.</p> : null}
+            </div>
+          </details>
+        ) : null}
+        {err ? <p className="text-[0.8rem] text-edge">{err}</p> : null}
       </div>
     </li>
   );
@@ -290,15 +292,15 @@ function Slip({ slip, price, pricing, onRemove, onClear, onAnalyze, analyzing, a
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
                     <p className={`text-sm ${rejected.has(l.id) ? "text-faint line-through" : "text-ink"}`}>{l.label}</p>
-                    <p className="text-xs text-faint">{live?.gameLabel ?? ""}{rejected.has(l.id) ? ` · ${rejected.get(l.id)}` : ""}</p>
+                    <p className="text-sm text-faint">{live?.gameLabel ?? ""}{rejected.has(l.id) ? ` · ${rejected.get(l.id)}` : ""}</p>
                   </div>
                   <span className="font-mono text-sm text-model">{pct(live?.p ?? l.p)}</span>
                   <button onClick={() => onRemove(l.id)} aria-label={`Remove ${l.label}`} className="px-1 text-faint hover:text-ink">×</button>
                 </div>
-                {live?.last10 ? <p className="mt-1 text-[0.72rem] text-mute">{live.last10.text} <span className="text-faint">Past results, not the model&apos;s chance.</span></p> : null}
-                {live?.polymarket?.implied != null ? <p className="mt-0.5 text-[0.72rem] text-faint">Polymarket {pct(live.polymarket.implied)} (model {live.p - live.polymarket.implied > 0 ? "+" : ""}{((live.p - live.polymarket.implied) * 100).toFixed(1)} pts)</p> : null}
-                <p className="mt-0.5 text-[0.72rem] text-faint">{live?.price ? `Best price ${odds(live.price.american)} at ${live.price.bookTitle ?? "a book"}` : live ? live.noPrice ?? "No sportsbook price available" : ""}</p>
-                {live?.warnings.length ? <p className="mt-1 text-[0.72rem] leading-snug text-mute">{live.warnings.filter((w) => !w.startsWith("No sportsbook")).join(" ")}</p> : null}
+                {live?.last10 ? <p className="mt-1 text-[0.82rem] text-mute">{live.last10.text} <span className="text-faint">Past results, not the model&apos;s chance.</span></p> : null}
+                {live?.polymarket?.implied != null ? <p className="mt-0.5 text-[0.82rem] text-faint">Polymarket {pct(live.polymarket.implied)} (model {live.p - live.polymarket.implied > 0 ? "+" : ""}{((live.p - live.polymarket.implied) * 100).toFixed(1)} pts)</p> : null}
+                <p className="mt-0.5 text-[0.82rem] text-faint">{live?.price ? `Best price ${odds(live.price.american)} at ${live.price.bookTitle ?? "a book"}` : live ? live.noPrice ?? "No sportsbook price available" : ""}</p>
+                {live?.warnings.length ? <p className="mt-1 text-[0.82rem] leading-snug text-mute">{live.warnings.filter((w) => !w.startsWith("No sportsbook")).join(" ")}</p> : null}
               </li>
             );
           })}
@@ -311,7 +313,7 @@ function Slip({ slip, price, pricing, onRemove, onClear, onAnalyze, analyzing, a
             className="w-full rounded-full bg-model px-4 py-2.5 font-600 text-navy-950 disabled:opacity-50">
             {analyzing ? "Analyzing…" : "Analyze My Parlay"}
           </button>
-          <p className="mt-2 text-center text-[0.72rem] text-faint">
+          <p className="mt-2 text-center text-[0.82rem] text-faint">
             {ai.enabled ? `Plain-English notes from ${ai.model}. ${ai.perDay} a day. It explains the numbers; it never changes them.` : "AI notes aren't switched on yet. The numbers work without them."}
           </p>
           {analysis ? <Analysis a={analysis} price={price} evidence={evidence} /> : null}
@@ -331,30 +333,37 @@ function Numbers({ price, pricing }: { price: ParlayPrice; pricing: boolean }) {
     <div className={`border-t border-navy-700 p-4 ${pricing ? "opacity-60" : ""}`} aria-live="polite">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <p className="text-xs text-mute">Model chance all legs win</p>
+          <p className="text-sm text-mute">Chance every leg wins</p>
           <p className="font-display text-4xl font-700 leading-none text-model">{price.p === null ? `${pct(lo)}–${pct(hi)}` : pct(price.p)}</p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-mute">Fair odds</p>
+          <p className="text-sm text-mute">Fair odds</p>
           <p className="font-mono text-xl text-ink">{odds(price.fairAmerican)}</p>
         </div>
       </div>
-      {/* range bar: the band is the uncertainty; the white tick is the legs multiplied as if unrelated */}
-      <div className="relative mt-4 h-3 rounded-full bg-navy-800" aria-hidden="true">
-        <div className="absolute inset-y-0 rounded-full bg-model/30" style={{ left: x(lo), width: `calc(${x(hi)} - ${x(lo)})` }} />
-        {price.p !== null ? <div className="absolute inset-y-[-3px] w-1 rounded bg-model" style={{ left: x(price.p) }} /> : null}
-        {price.independent !== null ? <div className="absolute inset-y-[-5px] w-0.5 bg-market" style={{ left: x(price.independent) }} /> : null}
-      </div>
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
-        <dt className="text-mute">Range</dt><dd className="text-right font-mono text-ink">{pct(lo)} – {pct(hi)}</dd>
-        <dt className="text-mute">If legs were unrelated</dt><dd className="text-right font-mono text-market">{pct(price.independent)}</dd>
-        <dt className="text-mute">Correlation effect</dt>
-        <dd className={`text-right font-mono ${price.correlationEffect == null ? "text-faint" : price.correlationEffect > 1.02 ? "text-good" : price.correlationEffect < 0.98 ? "text-edge" : "text-ink"}`}>
-          {price.correlationEffect == null ? "–" : `×${price.correlationEffect.toFixed(2)}`}
-        </dd>
-        <dt className="text-mute">Books, legs priced separately</dt>
-        <dd className="text-right font-mono text-market">{price.bookIfSeparate ? odds(price.bookIfSeparate.american) : "not all priced"}</dd>
-      </dl>
+      {price.bookIfSeparate ? (
+        <p className="mt-2 text-sm text-mute">Sportsbooks, legs priced one by one: <span className="font-mono text-market">{odds(price.bookIfSeparate.american)}</span></p>
+      ) : null}
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer py-1 text-mute hover:text-ink">How it&apos;s priced</summary>
+        {/* range bar: the band is the uncertainty; the white tick is the legs multiplied as if unrelated */}
+        <div className="relative mt-3 h-3 rounded-full bg-navy-800" aria-hidden="true">
+          <div className="absolute inset-y-0 rounded-full bg-model/30" style={{ left: x(lo), width: `calc(${x(hi)} - ${x(lo)})` }} />
+          {price.p !== null ? <div className="absolute inset-y-[-3px] w-1 rounded bg-model" style={{ left: x(price.p) }} /> : null}
+          {price.independent !== null ? <div className="absolute inset-y-[-5px] w-0.5 bg-market" style={{ left: x(price.independent) }} /> : null}
+        </div>
+        <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
+          <dt className="text-mute">Range</dt><dd className="text-right font-mono text-ink">{pct(lo)} – {pct(hi)}</dd>
+          <dt className="text-mute">If legs were unrelated</dt><dd className="text-right font-mono text-market">{pct(price.independent)}</dd>
+          <dt className="text-mute">Correlation effect</dt>
+          <dd className={`text-right font-mono ${price.correlationEffect == null ? "text-faint" : price.correlationEffect > 1.02 ? "text-good" : price.correlationEffect < 0.98 ? "text-edge" : "text-ink"}`}>
+            {price.correlationEffect == null ? "–" : `×${price.correlationEffect.toFixed(2)}`}
+          </dd>
+          <dt className="text-mute">Sportsbooks, legs priced separately</dt>
+          <dd className="text-right font-mono text-market">{price.bookIfSeparate ? odds(price.bookIfSeparate.american) : "not all priced"}</dd>
+        </dl>
+        <p className="mt-2 text-[0.8rem] leading-snug text-faint">{price.method}.</p>
+      </details>
       {price.warnings.length ? (
         <ul className="mt-3 space-y-1">
           {price.warnings.map((w, i) => (
@@ -362,7 +371,7 @@ function Numbers({ price, pricing }: { price: ParlayPrice; pricing: boolean }) {
           ))}
         </ul>
       ) : null}
-      <p className="mt-3 text-[0.7rem] leading-snug text-faint">{price.method}. Gamble responsibly. 18+/21+ where legal.</p>
+      <p className="mt-3 text-[0.8rem] leading-snug text-faint">Gamble responsibly. 18+/21+ where legal.</p>
     </div>
   );
 }

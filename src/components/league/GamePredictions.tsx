@@ -84,13 +84,10 @@ function GameCard({ g, league }: { g: GameView; league: League }) {
             <Stat label="Projected score" note={!isLocked(g.projectedScore) ? `${g.away.abbr} – ${g.home.abbr}` : undefined}>
               {isLocked(g.projectedScore) ? <LockedCell requires={g.projectedScore.requires} /> : `${n1(g.projectedScore.away)} – ${n1(g.projectedScore.home)}`}
             </Stat>
-            <Stat
-              label="Projected margin"
-              note={!isLocked(g.ranges) && g.ranges.margin ? `8 in 10 games: ${g.home.abbr} ${signed(g.ranges.margin[0])} to ${signed(g.ranges.margin[1])}` : undefined}
-            >
+            <Stat label="Projected margin">
               {margin < 0.05 ? "Even" : `${fav.abbr} by ${n1(margin)}`}
             </Stat>
-            <Stat label="Projected total" note={!isLocked(g.ranges) && g.ranges.total ? `8 in 10 games: ${n1(g.ranges.total[0])} to ${n1(g.ranges.total[1])}` : undefined}>
+            <Stat label="Projected total">
               {n1(g.modelTotal)}
             </Stat>
           </dl>
@@ -153,10 +150,16 @@ function GameCard({ g, league }: { g: GameView; league: League }) {
 
       <details className="group border-t border-navy-700">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm sm:px-5 [&::-webkit-details-marker]:hidden">
-          <span className="font-500 text-ink">Team details</span>
+          <span className="font-500 text-ink">More details</span>
           <svg viewBox="0 0 12 12" className="h-3 w-3 text-faint transition-transform group-open:rotate-180" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
         </summary>
         <ul className="space-y-1.5 px-4 pb-4 text-sm text-mute sm:px-5">
+          {!isLocked(g.ranges) && (g.ranges.margin || g.ranges.total) ? (
+            <li>
+              Likely range (8 in 10 games):{g.ranges.margin ? ` margin ${g.home.abbr} ${signed(g.ranges.margin[0])} to ${signed(g.ranges.margin[1])}` : ""}
+              {g.ranges.margin && g.ranges.total ? ";" : ""}{g.ranges.total ? ` total ${n1(g.ranges.total[0])} to ${n1(g.ranges.total[1])}` : ""}.
+            </li>
+          ) : null}
           <li>
             Rest: {g.away.abbr} {g.rest.awayDays ?? "–"} days{g.rest.awayB2b ? " (second night of a back-to-back)" : ""}, {g.home.abbr} {g.rest.homeDays ?? "–"} days
             {g.rest.homeB2b ? " (second night of a back-to-back)" : ""}.
@@ -202,12 +205,23 @@ export async function GamePredictions({ league }: { league: League }) {
       {b.upcoming.length === 0 ? (
         <p className="text-mute">No upcoming {LEAGUE_NAME[league]} games are on the board right now.</p>
       ) : (
-        [...days.entries()].map(([date, games]) => (
-          <section key={date} className="space-y-3">
-            <h2 className="text-sm text-faint">{dayLabel(date)}</h2>
-            {games.map((g) => <GameCard key={g.id} g={g} league={league} />)}
-          </section>
-        ))
+        // The next game day in full; later days start folded so the page stays short (tap a day to open it).
+        [...days.entries()].map(([date, games], i) =>
+          i === 0 ? (
+            <section key={date} className="space-y-3">
+              <h2 className="text-sm text-faint">{dayLabel(date)}</h2>
+              {games.map((g) => <GameCard key={g.id} g={g} league={league} />)}
+            </section>
+          ) : (
+            <details key={date} className="group space-y-3">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-xl bg-navy-900 px-4 text-base text-ink [&::-webkit-details-marker]:hidden">
+                <span>{dayLabel(date)} <span className="text-mute">· {games.length} game{games.length > 1 ? "s" : ""}</span></span>
+                <svg viewBox="0 0 12 12" className="h-3 w-3 text-faint transition-transform group-open:rotate-180" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+              </summary>
+              {games.map((g) => <GameCard key={g.id} g={g} league={league} />)}
+            </details>
+          ),
+        )
       )}
       <p className="text-xs leading-relaxed text-faint">
         Model {b.model.version}. The game model projects the final score, margin, total and win probability. It does not project quarters, halves,

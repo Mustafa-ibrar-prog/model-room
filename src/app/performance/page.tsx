@@ -78,12 +78,12 @@ async function Results({ searchParams }: { searchParams: SP }) {
             {/* the record: settled picks only, each kind of pick on its own */}
             <div>
               {isProps ? (
-                <RecordPanel label={`${league.toUpperCase()} player picks`} r={o.props} prov={summary.provenance?.prop} empty="No picks yet" />
+                <RecordPanel label={`${league.toUpperCase()} player picks`} r={o.props} prov={summary.provenance?.prop} empty="No picks yet" pre={summary.pre_game?.prop} expected={summary.expected?.prop} />
               ) : (
                 <div className="grid gap-2.5 md:grid-cols-3">
-                  <RecordPanel label="Winner picks" r={o.moneyline} prov={summary.provenance?.moneyline} empty="No picks yet" />
-                  <RecordPanel label="Spread picks" r={o.spread} prov={summary.provenance?.spread} empty="No recorded picks yet" />
-                  <RecordPanel label="Total picks" r={o.total} prov={summary.provenance?.total} empty="No recorded picks yet" />
+                  <RecordPanel label="Winner picks" r={o.moneyline} prov={summary.provenance?.moneyline} empty="No picks yet" pre={summary.pre_game?.moneyline} expected={summary.expected?.moneyline} />
+                  <RecordPanel label="Spread picks" r={o.spread} prov={summary.provenance?.spread} empty="No recorded picks yet" pre={summary.pre_game?.spread} expected={summary.expected?.spread} />
+                  <RecordPanel label="Total picks" r={o.total} prov={summary.provenance?.total} empty="No recorded picks yet" pre={summary.pre_game?.total} expected={summary.expected?.total} />
                 </div>
               )}
               <div className="mt-2.5 space-y-1.5 rounded-xl border border-navy-700 px-4 py-3 text-xs leading-relaxed text-mute sm:px-5">

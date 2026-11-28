@@ -353,7 +353,9 @@ export function PropsCard({ league, g, picks, now }: { league: League; g: Histor
 }
 
 /** One record, in full: the hit rate from hits and misses only, and every count that makes it up. */
-export function RecordPanel({ label, r, prov, empty }: { label: string; r: PickRecord; prov?: { pre_game: number; reconstructed: number }; empty: string }) {
+export function RecordPanel({ label, r, prov, empty, pre, expected }: { label: string; r: PickRecord; prov?: { pre_game: number; reconstructed: number }; empty: string;
+  /** The record of picks written before the game (the headline when there are any), and the model's expected hit rate. */
+  pre?: PickRecord; expected?: { all: number | null; pre_game: number | null } }) {
   const stat = (k: string, v: number, tone = "text-ink") => (
     <div>
       <dt className="text-[0.68rem] leading-none text-faint">{k}</dt>
@@ -361,14 +363,28 @@ export function RecordPanel({ label, r, prov, empty }: { label: string; r: PickR
     </div>
   );
   const any = r.graded + r.pending + r.void + r.cancelled > 0;
+  // Headline: pre-game picks only when there are settled ones; the full record (with reconstructed picks) below it.
+  const head = pre && pre.hit_rate != null && pre.graded > 0 ? pre : null;
+  const exp = head ? expected?.pre_game : expected?.all;
   return (
     <section aria-label={label} className="flex flex-col rounded-xl bg-navy-900 px-4 py-3.5 sm:p-5">
       <h2 className="text-sm font-600 text-mute">{label}</h2>
-      {r.hit_rate != null ? (
-        <p className="mt-1 flex items-baseline gap-2">
-          <span className="font-display text-4xl font-700 leading-none text-ink sm:text-5xl">{rateText(r)}</span>
-          <span className="text-sm text-mute">hit rate</span>
-        </p>
+      {(head ?? r).hit_rate != null ? (
+        <>
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+            <span className="font-display text-4xl font-700 leading-none text-ink sm:text-5xl">{rateText(head ?? r)}</span>
+            <span className="text-sm text-mute">{head ? "hit rate, picks made before the game" : "hit rate"}</span>
+          </p>
+          {exp != null ? (
+            <p className="mt-1.5 text-sm text-mute">
+              The model expected about <span className="font-600 text-ink">{Math.round(exp * 100)}%</span>
+              {head ? ` (${head.hit.toLocaleString("en-US")} of ${(head.hit + head.miss).toLocaleString("en-US")})` : ""}. Close to that means its chances were honest.
+            </p>
+          ) : null}
+          {head && head !== r ? (
+            <p className="mt-1 text-xs text-faint">All picks, including ones reconstructed after tip-off: {rateText(r)}.</p>
+          ) : null}
+        </>
       ) : (
         <p className="mt-1 font-display text-2xl font-600 leading-tight text-faint">{any ? "Nothing settled yet" : empty}</p>
       )}

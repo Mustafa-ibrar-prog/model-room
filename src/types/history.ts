@@ -104,6 +104,10 @@ export interface PicksSummary {
   backfilled_picks: number;
   /** Per market: picks written before the game started, and picks written afterwards from the pre-game projection. */
   provenance?: Record<"moneyline" | "spread" | "total" | "prop", { pre_game: number; reconstructed: number }>;
+  /** Record of picks written before the game started (official picks only). */
+  pre_game?: Record<"moneyline" | "spread" | "total" | "prop", PickRecord>;
+  /** Average chance the model gave the side it picked, over settled hits and misses: all picks and pre-game picks. */
+  expected?: Record<"moneyline" | "spread" | "total" | "prop", { all: number | null; pre_game: number | null }>;
   /** Picks kept for audit but left out of every official total. */
   excluded?: {
     total: number;
