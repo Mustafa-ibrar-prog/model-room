@@ -33,12 +33,14 @@ const ICON: Record<string, React.ReactNode> = {
   "/nfl": FOOTBALL,
   "/pick-of-the-day": <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 16.6 6.6 19.6l1.2-6.1L3.3 9.3l6.1-.7z" />,
   "/performance": <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />,
+  "/parlay": <path d="M4 6h16M4 12h16M4 18h10M18 16v4M16 18h4" />,
 };
 /** Phones: the four sports sections and Performance. The logo is the way home. */
 const TABS = NAV.filter((n) => n.href !== "/");
 
-export function MobileTabs() {
+export function MobileTabs({ extra = [] }: { extra?: readonly { href: string; label: string }[] }) {
   const pathname = usePathname();
+  const tabs = [...TABS, ...extra];
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
@@ -47,7 +49,7 @@ export function MobileTabs() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-700 bg-navy-900/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
       <ul className="flex">
-        {TABS.map((item) => {
+        {tabs.map((item) => {
           const on = active(item.href);
           return (
             <li key={item.href} className="flex-1">
@@ -59,7 +61,7 @@ export function MobileTabs() {
                 <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {ICON[item.href]}
                 </svg>
-                {item.href === "/pick-of-the-day" ? "Pick" : item.label}
+                {item.href === "/pick-of-the-day" ? "Pick" : item.href === "/parlay" ? "Parlay" : item.label}
               </Link>
             </li>
           );

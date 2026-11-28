@@ -1,4 +1,5 @@
 import { Section } from "@/components/ui/primitives";
+import { isProduction } from "@/lib/auth-config";
 
 type Status = "Connected" | "Optional" | "Not connected";
 
@@ -11,6 +12,22 @@ const SOURCES: { name: string; league: string; use: string; status: Status }[] =
   { name: "Sportsbook lines (The Odds API or manual entry)", league: "NBA, NFL", use: "Current spreads, totals and moneylines with sportsbook and timestamp.", status: "Optional" },
   { name: "NBA injury report", league: "NBA", use: "Player availability for injury adjustments.", status: "Not connected" },
 ];
+
+/** What the TEST site runs on top of the list above (Moose, 2026-11: injury feeds, live Polymarket US, Gemini notes). */
+const TEST_SOURCES: typeof SOURCES = [
+  { name: "Sportsbook lines (The Odds API, free plan)", league: "NBA, NFL", use: "Spreads, totals and moneylines, plus NBA points and NFL receiving-yards player lines, three times a day.", status: "Connected" },
+  { name: "Official NBA injury report + ESPN injuries", league: "NBA", use: "Who is out, doubtful or questionable before each game.", status: "Connected" },
+  { name: "ESPN injuries", league: "NFL", use: "Game designations alongside the nflverse reports.", status: "Connected" },
+  { name: "Polymarket US (live, not stored)", league: "NBA, NFL", use: "Exchange prices shown next to the model when you open a game.", status: "Connected" },
+  { name: "NWS forecasts", league: "NFL", use: "Wind forecast around kickoff for open-air games.", status: "Connected" },
+  { name: "Google Gemini", league: "NBA, NFL", use: "Plain-English notes on a parlay. It explains stored numbers; it never makes them.", status: "Connected" },
+];
+
+function sourcesFor(): typeof SOURCES {
+  if (isProduction()) return SOURCES;
+  const replaced = new Set(["Sportsbook lines (The Odds API or manual entry)", "NBA injury report"]);
+  return [...SOURCES.filter((s) => !replaced.has(s.name)), ...TEST_SOURCES];
+}
 
 const STYLE: Record<Status, string> = {
   Connected: "bg-model/15 text-model",
@@ -36,7 +53,7 @@ export function DataSources() {
             </tr>
           </thead>
           <tbody className="bg-navy-900">
-            {SOURCES.map((s) => (
+            {sourcesFor().map((s) => (
               <tr key={s.name} className="border-t border-navy-700/70 align-top">
                 <td className="px-4 py-2.5 sm:py-3.5">
                   <div className="font-600 text-ink">{s.name}</div>

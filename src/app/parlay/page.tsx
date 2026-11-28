@@ -34,9 +34,9 @@ async function Loaded() {
   await connection();
   const priv = liveMarketsOn();
   const [nba, nfl] = await Promise.all([getCatalog("nba", new Date(), { live: priv }), getCatalog("nfl", new Date(), { live: priv })]);
-  const pmNote = priv
-    ? [nba, nfl].filter((c) => c.pm).map((c) => `${c.league.toUpperCase()}: ${c.pm!.eventsFound}/${c.pm!.games} games found, ${c.pm!.legsWithQuote} legs priced.`).join(" ")
-    : null;
+  // Plain words for visitors; the counts stay in the site check's log.
+  const found = [nba, nfl].filter((c) => c.pm && c.pm.eventsFound > 0).map((c) => c.league.toUpperCase());
+  const pmNote = priv ? (found.length ? `Available today for ${found.join(" and ")} games Polymarket lists.` : "Polymarket isn't listing these games right now.") : null;
   return (
     <ParlayBuilder
       games={{ nba: nba.games, nfl: nfl.games }}

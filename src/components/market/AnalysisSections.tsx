@@ -100,7 +100,7 @@ export function InjurySection({ league, r, feed, feedAt, title = "Injuries & ava
             <h4 className="mb-1 text-[0.68rem] text-faint">{t.own ? `His team (${t.abbr})` : `Opponent (${t.abbr})`}</h4>
             {rows === null ? <p>No injury feed this refresh.</p> : !rows.length ? <p>Nobody listed Out, Doubtful or Questionable.</p> : (
               <ul className="divide-y divide-navy-700/70">
-                {[...rows].sort((a, b) => (ORDER[a.status] ?? 3) - (ORDER[b.status] ?? 3)).map((x) => {
+                {uniqueRows(rows).sort((a, b) => (ORDER[a.status] ?? 3) - (ORDER[b.status] ?? 3)).map((x) => {
                   const h = handling(league, t.own, x, modelOut, recorded);
                   const sure = x.status === "out";
                   return (
@@ -290,4 +290,10 @@ export function DataSection({ league, version, generatedAt, feedAt, lineSeen, li
       <p className="text-faint">The model never sees market prices; market lines are shown beside it, not fed into it. Past games and season averages are shown for context and are not model inputs.</p>
     </Section>
   );
+}
+
+/** The feed can list one player twice (two sources agreeing): show him once. */
+function uniqueRows<T extends { player: string; status: string }>(rows: T[]): T[] {
+  const seen = new Set<string>();
+  return rows.filter((r) => { const k = `${r.player}|${r.status}`; if (seen.has(k)) return false; seen.add(k); return true; });
 }

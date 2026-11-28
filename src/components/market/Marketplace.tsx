@@ -428,13 +428,13 @@ export async function Marketplace({ league, query }: { league: League; query: Ex
         <details data-live data-found={x.live.found} data-matched={x.live.matched} className="group rounded-md border border-navy-700 bg-navy-900 px-3 py-2 text-xs">
           <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
             <span className="h-2 w-2 shrink-0 rounded-full bg-good" aria-hidden="true" />
-            <span className="font-600 text-ink">Owner view · live Polymarket US prices</span>
+            <span className="font-600 text-ink">Live Polymarket US prices</span>
             <span className="hidden text-faint sm:inline">· {formatTimestamp(x.live.fetchedAt)} · {x.live.matched} lines</span>
             <span className="ml-auto text-faint group-open:hidden">About</span>
           </summary>
           <p className="mt-1.5 text-mute">
             Fetched {formatTimestamp(x.live.fetchedAt)} for {x.live.games === 1 ? "this game" : `${x.live.games} games`}: {x.live.found} found on Polymarket, {x.live.matched} lines matched.
-            Only your test-site login sees these; nothing is stored, and production never shows them. Contract sizes aren&apos;t in the listing, and the model&apos;s prop probabilities haven&apos;t been validated against these prices, so expected values are unverified estimates.
+            Shown on the test site only; nothing is stored, and production never shows them. Contract sizes aren&apos;t in the listing, and the model&apos;s prop probabilities haven&apos;t been validated against these prices, so expected values are unverified estimates.
           </p>
         </details>
       ) : null}

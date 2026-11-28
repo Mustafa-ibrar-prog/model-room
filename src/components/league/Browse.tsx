@@ -106,6 +106,7 @@ export async function LeagueBrowse({ league, searchParams }: { league: League; s
   if (!q.game && !q.q) {
     return (
       <div className="space-y-6">
+        <h1 className="font-display text-3xl font-600 leading-tight text-ink sm:text-4xl">{LEAGUE_NAME[league]} player props</h1>
         <GameList league={league} games={x.games} />
         <p className="text-sm text-faint">Pick a game to see every player we can project in it. Game predictions are on the {LEAGUE_NAME[league]} page.</p>
       </div>
