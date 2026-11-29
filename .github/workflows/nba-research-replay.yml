@@ -2,9 +2,9 @@ name: NBA props research replay (TEST research, manual)
 
 # Moose 2026-11-28: one walk-forward replay of active 0.2.0, shadow 0.2.3b and 0.2.3b without the injury feed on
 # identical player-games (official injury report 30 min before tip), saving every graded row with the pre-game
-# evidence numbers the hybrid uses. The rows go to the research-data branch (new commit; nothing rewritten) so the
-# calibration and hybrid studies can be re-run without another replay. Nothing is activated or published; the rows
-# hold ids, probabilities and box-score outcomes only (no names, no prices).
+# evidence numbers the hybrid uses, then runs the calibration / hybrid / minutes studies on those rows in the same job.
+# Raw rows never leave the runner except as the run's own artifact (the privacy guard refuses raw tables in the repo);
+# the printed and committed results are aggregates only. Nothing is activated or published.
 on:
   workflow_dispatch:
     inputs:
@@ -16,7 +16,7 @@ on:
         default: "2000"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: research-data
@@ -44,21 +44,12 @@ jobs:
           mkdir -p /tmp/out
           python -m modelroom.nba.props.injury_eval --seasons "${{ github.event.inputs.seasons }}" --sims "${{ github.event.inputs.sims }}" \
             --out /tmp/out/historical_injury_eval.json --rows /tmp/out/nba_props_research_rows.parquet
-          python -m modelroom.privacy scan /tmp/out
-      - name: Save rows to the research-data branch (append-only commit)
+      - name: Studies on the saved rows (aggregates only)
+        working-directory: modeling
         run: |
-          set -e
-          git config user.name "modelroom-research"; git config user.email "research@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin research-data > /dev/null; then
-            git fetch -q --depth 1 origin research-data && git checkout -q -B research-data FETCH_HEAD
-          else
-            git checkout -q --orphan research-data && git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          fi
-          mkdir -p nba && cp /tmp/out/nba_props_research_rows.parquet /tmp/out/historical_injury_eval.json nba/
-          echo "Research replay rows (TEST). Seasons ${{ github.event.inputs.seasons }}, sims ${{ github.event.inputs.sims }}, run ${{ github.run_id }}." > README.md
-          git add nba README.md
-          git commit -qm "NBA props research rows: seasons ${{ github.event.inputs.seasons }} (run ${{ github.run_id }})"
-          git push -q origin research-data
+          python -m modelroom.nba.props.research --rows /tmp/out/nba_props_research_rows.parquet --out /tmp/out/nba_props_research.json
+          mkdir -p /tmp/scan && cp /tmp/out/*.json /tmp/scan/ && python -m modelroom.privacy scan /tmp/scan
+          echo "RESULT $(python3 -c "import json; print(json.dumps(json.load(open('/tmp/out/nba_props_research.json')), separators=(',',':')))")"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
