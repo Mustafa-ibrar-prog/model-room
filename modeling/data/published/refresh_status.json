@@ -63,24 +63,6 @@
  },
  "recent_failures": [
   {
-   "slot": "afternoon:2026-11-22",
-   "status": "failed",
-   "at": "2026-11-23T02:31:32+00:00",
-   "note": "supabase run 45100072110; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_11_JAX_NYG']"
-  },
-  {
-   "slot": "manual:2026-11-24T07:33Z",
-   "status": "failed",
-   "at": "2026-11-24T07:33:46+00:00",
-   "note": "push run 45348254531"
-  },
-  {
-   "slot": "manual:2026-11-27T23:41Z",
-   "status": "failed",
-   "at": "2026-11-27T23:41:05+00:00",
-   "note": "push run 46083050805; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_DEN_PIT']"
-  },
-  {
    "slot": "afternoon:2026-11-27",
    "status": "failed",
    "at": "2026-11-28T00:06:44+00:00",
@@ -121,13 +103,42 @@
    "status": "failed",
    "at": "2026-11-28T01:35:32+00:00",
    "note": "push run 46093194737; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_DEN_PIT']"
+  },
+  {
+   "slot": "gamelines:2026-11-29",
+   "status": "failed",
+   "at": "2026-11-29T21:17:58+00:00",
+   "note": "supabase run 46310589579; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_ATL_MIN']"
+  },
+  {
+   "slot": "midday:2026-11-29",
+   "status": "failed",
+   "at": "2026-11-29T21:17:58+00:00",
+   "note": "supabase run 46310589579; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_ATL_MIN']"
+  },
+  {
+   "slot": "pregame:nfl:2026-11-29T21:25:00+00:00",
+   "status": "failed",
+   "at": "2026-11-29T21:17:58+00:00",
+   "note": "supabase run 46310589579; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_ATL_MIN']"
   }
  ],
  "missed": [
   "lines:2026-11-28",
-  "linesretry:2026-11-28"
+  "linesretry:2026-11-28",
+  "afternoon:2026-11-28",
+  "lines:2026-11-29",
+  "morning:2026-11-29",
+  "linesretry:2026-11-29",
+  "inactives:nfl:2026-11-29T18:00:00+00:00",
+  "pregame:nfl:2026-11-29T18:00:00+00:00",
+  "inactives:nfl:2026-11-29T21:05:00+00:00",
+  "pregame:nfl:2026-11-29T21:05:00+00:00",
+  "pregame:nba:2026-11-28T23:00:00+00:00",
+  "pregame:nba:2026-11-29T01:00:00+00:00",
+  "pregame:nba:2026-11-29T01:30:00+00:00"
  ],
  "schedule": "5:30 AM player points, 7:00 AM, 9:30 AM player-points retry, 12:00 PM game lines, 12:30 PM and 4:00 PM PT, NFL kickoff \u2212 90 min, every game \u2212 30 min",
- "next_check": "2026-11-28T22:30:00+00:00",
+ "next_check": "2026-11-29T21:27:58+00:00",
  "triggers": "Supabase wakes a run only when a slot is due (pg_cron checks every 5 min inside Postgres); GitHub's own schedule every 6 hours is the backup"
 }

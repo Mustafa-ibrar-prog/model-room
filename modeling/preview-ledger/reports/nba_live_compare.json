@@ -1,261 +1,482 @@
 {
-  "generated_at": "2026-11-28T22:07:21+00:00",
+  "generated_at": "2026-11-29T21:15:00+00:00",
   "kind": "nba_live_compare",
   "note": "Graded only after games finish; last pre-game record per version; players who played. Shadow only: nothing here is published.",
   "versions": {
-    "player_games": 1028,
-    "game_days": 10,
+    "player_games": 1090,
+    "game_days": 11,
     "first_day": "2026-11-17",
-    "last_day": "2026-11-27",
-    "ladder_points": 31764,
+    "last_day": "2026-11-28",
+    "ladder_points": 33711,
     "overall": {
       "0.2.0": {
-        "n": 31764,
+        "n": 33711,
         "log_loss": 0.42631,
-        "brier": 0.13716,
-        "ece": 0.012,
-        "mean_p": 0.3511,
-        "hit_rate": 0.3619,
-        "mae": 2.544
+        "brier": 0.13712,
+        "ece": 0.0123,
+        "mean_p": 0.3505,
+        "hit_rate": 0.3616,
+        "mae": 2.547
       },
       "0.2.3b": {
-        "n": 31764,
-        "log_loss": 0.41637,
-        "brier": 0.13356,
-        "ece": 0.0105,
+        "n": 33711,
+        "log_loss": 0.41665,
+        "brier": 0.1336,
+        "ece": 0.0102,
         "mean_p": 0.3631,
-        "hit_rate": 0.3619,
-        "mae": 2.459
+        "hit_rate": 0.3616,
+        "mae": 2.466
       },
       "paired_ll_gain_0.2.0_to_0.2.3b": {
-        "n": 31764,
-        "days": 10,
-        "gain": 0.00994,
+        "n": 33711,
+        "days": 11,
+        "gain": 0.00966,
         "ci95": [
-          0.00774,
-          0.01217
+          0.00742,
+          0.01185
         ]
       }
     },
     "minutes": {
-      "n": 1028,
+      "n": 1090,
       "0.2.0": {
-        "mae": 4.83,
-        "bias": -1.523
+        "mae": 4.838,
+        "bias": -1.518
       },
       "0.2.3b": {
-        "mae": 4.109,
-        "bias": -0.424
+        "mae": 4.159,
+        "bias": -0.384
       }
     },
     "by_market": {
       "points": {
         "0.2.0": {
-          "n": 5624,
-          "log_loss": 0.40124,
-          "brier": 0.12825,
-          "ece": 0.0172,
-          "mean_p": 0.3834,
+          "n": 5970,
+          "log_loss": 0.40347,
+          "brier": 0.12886,
+          "ece": 0.0165,
+          "mean_p": 0.3829,
           "hit_rate": 0.3928,
-          "mae": 5.199
+          "mae": 5.221
         },
         "0.2.3b": {
-          "n": 5624,
-          "log_loss": 0.38832,
-          "brier": 0.12343,
-          "ece": 0.0171,
-          "mean_p": 0.3927,
+          "n": 5970,
+          "log_loss": 0.39129,
+          "brier": 0.12433,
+          "ece": 0.0154,
+          "mean_p": 0.3929,
           "hit_rate": 0.3928,
-          "mae": 5.018
+          "mae": 5.051
         },
         "paired_ll_gain_0.2.0_to_0.2.3b": {
-          "n": 5624,
-          "days": 10,
-          "gain": 0.01293,
+          "n": 5970,
+          "days": 11,
+          "gain": 0.01218,
           "ci95": [
-            0.00963,
-            0.01588
+            0.00874,
+            0.01519
           ]
         }
       },
       "rebounds": {
         "0.2.0": {
-          "n": 5157,
-          "log_loss": 0.42575,
-          "brier": 0.1362,
-          "ece": 0.0203,
-          "mean_p": 0.3972,
-          "hit_rate": 0.415,
-          "mae": 2.017
+          "n": 5474,
+          "log_loss": 0.42193,
+          "brier": 0.13491,
+          "ece": 0.0183,
+          "mean_p": 0.3967,
+          "hit_rate": 0.4129,
+          "mae": 2.001
         },
         "0.2.3b": {
-          "n": 5157,
-          "log_loss": 0.41673,
-          "brier": 0.13313,
-          "ece": 0.0125,
+          "n": 5474,
+          "log_loss": 0.41332,
+          "brier": 0.13194,
+          "ece": 0.012,
           "mean_p": 0.4156,
-          "hit_rate": 0.415,
-          "mae": 1.993
+          "hit_rate": 0.4129,
+          "mae": 1.98
         },
         "paired_ll_gain_0.2.0_to_0.2.3b": {
-          "n": 5157,
-          "days": 10,
-          "gain": 0.00902,
+          "n": 5474,
+          "days": 11,
+          "gain": 0.00861,
           "ci95": [
-            0.00417,
-            0.01494
+            0.00402,
+            0.01401
           ]
         }
       },
       "assists": {
         "0.2.0": {
-          "n": 3864,
-          "log_loss": 0.42064,
-          "brier": 0.13468,
-          "ece": 0.0143,
-          "mean_p": 0.3366,
-          "hit_rate": 0.3496,
-          "mae": 1.528
+          "n": 4098,
+          "log_loss": 0.42371,
+          "brier": 0.13574,
+          "ece": 0.0185,
+          "mean_p": 0.3355,
+          "hit_rate": 0.3524,
+          "mae": 1.533
         },
         "0.2.3b": {
-          "n": 3864,
-          "log_loss": 0.41079,
-          "brier": 0.13137,
-          "ece": 0.017,
-          "mean_p": 0.3489,
-          "hit_rate": 0.3496,
-          "mae": 1.499
+          "n": 4098,
+          "log_loss": 0.41353,
+          "brier": 0.13227,
+          "ece": 0.0137,
+          "mean_p": 0.3483,
+          "hit_rate": 0.3524,
+          "mae": 1.502
         },
         "paired_ll_gain_0.2.0_to_0.2.3b": {
-          "n": 3864,
-          "days": 10,
-          "gain": 0.00985,
+          "n": 4098,
+          "days": 11,
+          "gain": 0.01018,
           "ci95": [
-            0.00844,
-            0.01146
+            0.00874,
+            0.01184
           ]
         }
       },
       "pra": {
         "0.2.0": {
-          "n": 6822,
-          "log_loss": 0.40976,
-          "brier": 0.13125,
-          "ece": 0.0189,
-          "mean_p": 0.3968,
-          "hit_rate": 0.411,
-          "mae": 6.646
+          "n": 7246,
+          "log_loss": 0.4113,
+          "brier": 0.13173,
+          "ece": 0.0195,
+          "mean_p": 0.3959,
+          "hit_rate": 0.4113,
+          "mae": 6.666
         },
         "0.2.3b": {
-          "n": 6822,
-          "log_loss": 0.3907,
-          "brier": 0.12415,
-          "ece": 0.0221,
+          "n": 7246,
+          "log_loss": 0.39244,
+          "brier": 0.12475,
+          "ece": 0.0208,
           "mean_p": 0.4123,
-          "hit_rate": 0.411,
-          "mae": 6.288
+          "hit_rate": 0.4113,
+          "mae": 6.328
         },
         "paired_ll_gain_0.2.0_to_0.2.3b": {
-          "n": 6822,
-          "days": 10,
-          "gain": 0.01905,
+          "n": 7246,
+          "days": 11,
+          "gain": 0.01887,
           "ci95": [
-            0.01441,
-            0.02325
+            0.01456,
+            0.02282
           ]
         }
       },
       "threes": {
         "0.2.0": {
-          "n": 4934,
-          "log_loss": 0.45053,
-          "brier": 0.14614,
-          "ece": 0.0147,
+          "n": 5237,
+          "log_loss": 0.45254,
+          "brier": 0.14694,
+          "ece": 0.015,
           "mean_p": 0.3158,
-          "hit_rate": 0.3214,
-          "mae": 1.083
+          "hit_rate": 0.324,
+          "mae": 1.088
         },
         "0.2.3b": {
-          "n": 4934,
-          "log_loss": 0.44538,
-          "brier": 0.14432,
-          "ece": 0.0067,
-          "mean_p": 0.3212,
-          "hit_rate": 0.3214,
-          "mae": 1.074
+          "n": 5237,
+          "log_loss": 0.44699,
+          "brier": 0.14494,
+          "ece": 0.0085,
+          "mean_p": 0.3218,
+          "hit_rate": 0.324,
+          "mae": 1.078
         },
         "paired_ll_gain_0.2.0_to_0.2.3b": {
-          "n": 4934,
-          "days": 10,
-          "gain": 0.00515,
+          "n": 5237,
+          "days": 11,
+          "gain": 0.00555,
           "ci95": [
-            0.00333,
-            0.00696
+            0.00369,
+            0.00748
           ]
         }
       },
       "steals": {
         "0.2.0": {
-          "n": 3038,
-          "log_loss": 0.4928,
-          "brier": 0.16243,
-          "ece": 0.0141,
-          "mean_p": 0.29,
-          "hit_rate": 0.3022,
-          "mae": 0.794
+          "n": 3220,
+          "log_loss": 0.48753,
+          "brier": 0.16033,
+          "ece": 0.0132,
+          "mean_p": 0.289,
+          "hit_rate": 0.2966,
+          "mae": 0.784
         },
         "0.2.3b": {
-          "n": 3038,
-          "log_loss": 0.49179,
-          "brier": 0.16215,
-          "ece": 0.0136,
-          "mean_p": 0.3014,
-          "hit_rate": 0.3022,
-          "mae": 0.797
+          "n": 3220,
+          "log_loss": 0.48764,
+          "brier": 0.16041,
+          "ece": 0.0143,
+          "mean_p": 0.3007,
+          "hit_rate": 0.2966,
+          "mae": 0.788
         },
         "paired_ll_gain_0.2.0_to_0.2.3b": {
-          "n": 3038,
-          "days": 10,
-          "gain": 0.00101,
+          "n": 3220,
+          "days": 11,
+          "gain": -0.00011,
           "ci95": [
-            -0.00186,
-            0.0042
+            -0.00395,
+            0.00315
           ]
         }
       },
       "blocks": {
         "0.2.0": {
-          "n": 2325,
-          "log_loss": 0.40783,
-          "brier": 0.13027,
-          "ece": 0.0201,
-          "mean_p": 0.2151,
-          "hit_rate": 0.209,
-          "mae": 0.538
+          "n": 2466,
+          "log_loss": 0.4041,
+          "brier": 0.12894,
+          "ece": 0.0212,
+          "mean_p": 0.2152,
+          "hit_rate": 0.206,
+          "mae": 0.535
         },
         "0.2.3b": {
-          "n": 2325,
-          "log_loss": 0.40787,
-          "brier": 0.13005,
-          "ece": 0.0249,
-          "mean_p": 0.2239,
-          "hit_rate": 0.209,
-          "mae": 0.541
+          "n": 2466,
+          "log_loss": 0.40469,
+          "brier": 0.12893,
+          "ece": 0.0253,
+          "mean_p": 0.2242,
+          "hit_rate": 0.206,
+          "mae": 0.539
         },
         "paired_ll_gain_0.2.0_to_0.2.3b": {
-          "n": 2325,
-          "days": 10,
-          "gain": -3e-05,
+          "n": 2466,
+          "days": 11,
+          "gain": -0.00059,
           "ci95": [
-            -0.0031,
-            0.00287
+            -0.00379,
+            0.00239
           ]
         }
       }
     }
   },
   "hybrid": {
-    "rows": 0,
-    "note": "no finished games with a hybrid probability yet"
+    "rows": 434,
+    "player_games": 62,
+    "game_days": 1,
+    "first_day": "2026-11-28",
+    "last_day": "2026-11-28",
+    "overall": {
+      "original": {
+        "n": 434,
+        "log_loss": 0.63645,
+        "brier": 0.22329,
+        "ece": 0.0472,
+        "mean_p": 0.5007,
+        "hit_rate": 0.5253
+      },
+      "hybrid": {
+        "n": 434,
+        "log_loss": 0.63367,
+        "brier": 0.22202,
+        "ece": 0.0428,
+        "mean_p": 0.506,
+        "hit_rate": 0.5253
+      },
+      "paired_ll_gain_original_to_hybrid": {
+        "n": 434,
+        "days": 1,
+        "gain": 0.00278,
+        "ci95": [
+          0.00278,
+          0.00278
+        ]
+      }
+    },
+    "by_market": {
+      "assists": {
+        "original": {
+          "n": 62,
+          "log_loss": 0.64727,
+          "brier": 0.22729,
+          "ece": 0.1389,
+          "mean_p": 0.5707,
+          "hit_rate": 0.6613
+        },
+        "hybrid": {
+          "n": 62,
+          "log_loss": 0.63914,
+          "brier": 0.22336,
+          "ece": 0.1501,
+          "mean_p": 0.5764,
+          "hit_rate": 0.6613
+        },
+        "paired_ll_gain_original_to_hybrid": {
+          "n": 62,
+          "days": 1,
+          "gain": 0.00813,
+          "ci95": [
+            0.00813,
+            0.00813
+          ]
+        }
+      },
+      "blocks": {
+        "original": {
+          "n": 62,
+          "log_loss": 0.57253,
+          "brier": 0.1946,
+          "ece": 0.1308,
+          "mean_p": 0.3494,
+          "hit_rate": 0.2903
+        },
+        "hybrid": {
+          "n": 62,
+          "log_loss": 0.57115,
+          "brier": 0.19408,
+          "ece": 0.1468,
+          "mean_p": 0.3509,
+          "hit_rate": 0.2903
+        },
+        "paired_ll_gain_original_to_hybrid": {
+          "n": 62,
+          "days": 1,
+          "gain": 0.00138,
+          "ci95": [
+            0.00138,
+            0.00138
+          ]
+        }
+      },
+      "points": {
+        "original": {
+          "n": 62,
+          "log_loss": 0.6345,
+          "brier": 0.22288,
+          "ece": 0.097,
+          "mean_p": 0.507,
+          "hit_rate": 0.5806
+        },
+        "hybrid": {
+          "n": 62,
+          "log_loss": 0.64224,
+          "brier": 0.22604,
+          "ece": 0.0957,
+          "mean_p": 0.5111,
+          "hit_rate": 0.5806
+        },
+        "paired_ll_gain_original_to_hybrid": {
+          "n": 62,
+          "days": 1,
+          "gain": -0.00774,
+          "ci95": [
+            -0.00774,
+            -0.00774
+          ]
+        }
+      },
+      "pra": {
+        "original": {
+          "n": 62,
+          "log_loss": 0.68234,
+          "brier": 0.24449,
+          "ece": 0.1481,
+          "mean_p": 0.4936,
+          "hit_rate": 0.5323
+        },
+        "hybrid": {
+          "n": 62,
+          "log_loss": 0.67903,
+          "brier": 0.24274,
+          "ece": 0.2018,
+          "mean_p": 0.5002,
+          "hit_rate": 0.5323
+        },
+        "paired_ll_gain_original_to_hybrid": {
+          "n": 62,
+          "days": 1,
+          "gain": 0.00331,
+          "ci95": [
+            0.00331,
+            0.00331
+          ]
+        }
+      },
+      "rebounds": {
+        "original": {
+          "n": 62,
+          "log_loss": 0.64679,
+          "brier": 0.22705,
+          "ece": 0.1291,
+          "mean_p": 0.5729,
+          "hit_rate": 0.5806
+        },
+        "hybrid": {
+          "n": 62,
+          "log_loss": 0.6387,
+          "brier": 0.22398,
+          "ece": 0.1668,
+          "mean_p": 0.5793,
+          "hit_rate": 0.5806
+        },
+        "paired_ll_gain_original_to_hybrid": {
+          "n": 62,
+          "days": 1,
+          "gain": 0.00809,
+          "ci95": [
+            0.00809,
+            0.00809
+          ]
+        }
+      },
+      "steals": {
+        "original": {
+          "n": 62,
+          "log_loss": 0.65123,
+          "brier": 0.22918,
+          "ece": 0.1076,
+          "mean_p": 0.5014,
+          "hit_rate": 0.4355
+        },
+        "hybrid": {
+          "n": 62,
+          "log_loss": 0.64642,
+          "brier": 0.2271,
+          "ece": 0.0767,
+          "mean_p": 0.5005,
+          "hit_rate": 0.4355
+        },
+        "paired_ll_gain_original_to_hybrid": {
+          "n": 62,
+          "days": 1,
+          "gain": 0.00482,
+          "ci95": [
+            0.00482,
+            0.00482
+          ]
+        }
+      },
+      "threes": {
+        "original": {
+          "n": 62,
+          "log_loss": 0.62046,
+          "brier": 0.21754,
+          "ece": 0.1152,
+          "mean_p": 0.51,
+          "hit_rate": 0.5968
+        },
+        "hybrid": {
+          "n": 62,
+          "log_loss": 0.61903,
+          "brier": 0.21683,
+          "ece": 0.0864,
+          "mean_p": 0.5236,
+          "hit_rate": 0.5968
+        },
+        "paired_ll_gain_original_to_hybrid": {
+          "n": 62,
+          "days": 1,
+          "gain": 0.00143,
+          "ci95": [
+            0.00143,
+            0.00143
+          ]
+        }
+      }
+    }
   }
 }
