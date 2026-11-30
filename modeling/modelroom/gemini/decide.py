@@ -73,8 +73,9 @@ Rules for what you write:
 - Every number you write must appear in the candidate data or in a research item you cite.
 - You cannot browse the web. If something important is unknown (e.g. tonight's lineup not announced), say so.
 - Plain, short sentences a sports fan understands. No hype, no guarantees.
-- Evaluate every candidate you recommend or reject, and the notable passes (especially the model's top-ranked ones).
-  Unmentioned candidates count as Pass.
+- Return an evaluation for EVERY candidate with model_rank 1 to 15, and for any other candidate you recommend or reject.
+  Each evaluation names the side you considered (selection) even when you pass or reject. Unmentioned candidates count
+  as Pass. Give each evaluation at least one evidence_for or evidence_against claim with citations.
 - rank: 1 = your strongest recommendation across all games."""
 
 CLAIM = {"type": "object", "properties": {"text": {"type": "string"}, "cites": {"type": "array", "items": {"type": "string"}}}, "required": ["text", "cites"]}
@@ -102,7 +103,7 @@ SCHEMA = {
                     "direction": {"type": "string", "enum": ["higher", "lower", "none"]},
                     "probability": {"type": "number"}, "reason": {"type": "string"}}, "required": ["direction", "reason"]},
             },
-            "required": ["candidate_id", "decision", "evidence_quality", "summary", "evidence_for", "evidence_against", "risks"],
+            "required": ["candidate_id", "decision", "selection", "evidence_quality", "summary", "evidence_for", "evidence_against", "risks"],
         }},
     },
     "required": ["evaluations"],
@@ -295,6 +296,11 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
                    "lessons": les, "evaluations": evals, "slate_notes": (o.json or {}).get("slate_notes", "")[:800] if o.ok else "",
                    "information_gaps": [str(x)[:300] for x in ((o.json or {}).get("information_gaps") or [])][:10] if o.ok else [],
                    "validator_notes": notes}
+        must = {c["id"] for c in b["candidates"] if c.get("model_rank", 99) <= 15}
+        missing = must - {e["candidate_id"] for e in evals}
+        if o.ok and missing:
+            notes.append(f"Gemini did not evaluate {len(missing)} of the model's top {len(must)} bets (they count as Pass)")
+            run_rec["validator_notes"] = notes
         summary = {"status": run_rec["status"], "model": o.model, "candidates": len(b["candidates"]), "research_items": len(b["research"]["items"]),
                    "research_errors": len(b["research"]["errors"]), "recommended": sum(e["decision"] == "recommend" for e in evals),
                    "evaluated": len(evals), "validator_notes": len(notes), "tokens": o.usage}

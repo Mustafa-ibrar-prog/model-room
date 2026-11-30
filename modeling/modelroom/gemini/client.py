@@ -48,9 +48,12 @@ def search_budget() -> int:
     return int(v) if v.isdigit() else 2
 
 
+MIDDLE_MODEL = "gemini-3.5-flash"            # 2026-11-30: 3.8 Flash answered 429 on the free key; try 3.5 Flash next
+
+
 def models() -> list[str]:
     first = os.environ.get("MODELROOM_GEMINI_DECISION_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
-    return [first] + ([FALLBACK_MODEL] if first != FALLBACK_MODEL else [])
+    return list(dict.fromkeys([first, MIDDLE_MODEL, FALLBACK_MODEL]))
 
 
 def _post(model: str, body: dict) -> tuple[int, dict]:

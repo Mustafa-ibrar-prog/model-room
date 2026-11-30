@@ -103,6 +103,7 @@ def validate(raw: dict, cands: dict[str, dict], research: list[dict]) -> tuple[l
             if dec == "recommend":
                 notes.append(f"{cid}: recommend without a valid side -> pass")
             dec, sel = ("pass", None) if dec == "recommend" else (dec, None)
+        # pass / reject keep the side Gemini considered (so a rejected side is on record)
         nums = _numbers({k: v for k, v in c.items() if k not in ("price_source",)})
         ev = {"candidate_id": cid, "decision": dec, "selection": sel,
               "evidence_quality": e.get("evidence_quality") if e.get("evidence_quality") in ("high", "medium", "low") else "low",
