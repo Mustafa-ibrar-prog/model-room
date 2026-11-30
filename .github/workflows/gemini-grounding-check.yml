@@ -1,4 +1,4 @@
-name: Gemini search grounding check (TEST, manual, at most 4 requests)
+name: Gemini search grounding check (TEST, manual, at most 4 requests per run)
 
 # Moose 2026-11-30 (Gemini decision system, step 1): verify with OUR key whether Google Search grounding actually works
 # before anything is built on it. At most 4 generateContent requests: one plain grounded request and one grounded
@@ -48,33 +48,39 @@ jobs:
               if not tok: break
           names = {m["name"].split("/")[-1] for m in models if "generateContent" in (m.get("supportedGenerationMethods") or [])}
           print("generateContent models:", ", ".join(sorted(n for n in names if n.startswith("gemini"))))
-          cands = [m for m in ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"] if m in names]
-          # current model first, plus the cheapest 2.5 model if still listed (different grounding billing), else the next 3.x
-          test = cands[:1] + [c for c in cands[1:] if c.startswith("gemini-2.5")][:1]
-          if len(test) < 2:
-              test = cands[:2]
+          # Round 2 (2026-11-30): round 1 got HTTP 429 on grounded gemini-3.5-flash-lite and 404 on 2.5 (closed to new users).
+          # Three requests: an UNGROUNDED control (is the general quota fine?), grounded on gemini-3.8-flash, and grounded
+          # through the Interactions API that Google's grounding page now documents.
           q = ("Today is " + __import__("datetime").date.today().isoformat() + ". Using a web search, list the players currently ruled out "
                "on the latest NBA injury report for tonight's games. Name each source and when it was published.")
-          for model in test:
-              for mode in ("plain", "json"):
-                  body = {"contents": [{"role": "user", "parts": [{"text": q}]}], "tools": [{"google_search": {}}],
-                          "generationConfig": {"temperature": 0.2, "maxOutputTokens": 700}}
-                  if mode == "json":
-                      body["generationConfig"]["responseMimeType"] = "application/json"
-                  st, d = call(f"/models/{model}:generateContent", body)
-                  print(f"\n== {model} | grounded {mode} | HTTP {st}")
-                  if st != 200:
-                      print("error:", d.get("_error", "")[:900]); continue
-                  c = (d.get("candidates") or [{}])[0]
-                  gm = c.get("groundingMetadata") or {}
-                  chunks = gm.get("groundingChunks") or []
-                  doms = sorted({(ch.get("web") or {}).get("title") or urlparse((ch.get("web") or {}).get("uri", "")).netloc for ch in chunks})
-                  print("finish:", c.get("finishReason"), "| model version:", d.get("modelVersion"))
-                  print("grounding metadata:", bool(gm), "| search queries:", gm.get("webSearchQueries"))
-                  print("sources:", len(chunks), "| domains:", doms[:15])
-                  print("supports (claims tied to sources):", len(gm.get("groundingSupports") or []))
-                  print("search suggestions html returned:", bool((gm.get("searchEntryPoint") or {}).get("renderedContent")))
-                  print("usage:", json.dumps(d.get("usageMetadata", {})))
-                  text = "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts", []))
-                  print("answer length:", len(text), "| first 300 chars:", text[:300].replace("\n", " "))
+          def show(label, st, d):
+              print(f"\n== {label} | HTTP {st}")
+              if st != 200:
+                  e = d.get("_error", "")
+                  try:
+                      j = json.loads(e)["error"]; print("error:", j.get("status"), "|", j.get("message", "")[:300]); print("details:", json.dumps(j.get("details", []))[:900])
+                  except Exception:
+                      print("error:", e[:600])
+                  return
+              c = (d.get("candidates") or [{}])[0]
+              gm = c.get("groundingMetadata") or {}
+              chunks = gm.get("groundingChunks") or []
+              print("grounding metadata:", bool(gm), "| queries:", gm.get("webSearchQueries"), "| sources:", len(chunks),
+                    "| domains:", sorted({(ch.get("web") or {}).get("title", "") for ch in chunks})[:12])
+              print("usage:", json.dumps(d.get("usageMetadata", {})))
+              text = "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts", []))
+              print("answer first 200 chars:", text[:200].replace("\n", " "))
+          st, d = call("/models/gemini-3.5-flash-lite:generateContent", {"contents": [{"role": "user", "parts": [{"text": "Reply with one word: ready"}]}], "generationConfig": {"maxOutputTokens": 8}})
+          show("control: gemini-3.5-flash-lite, NO grounding", st, d)
+          st, d = call("/models/gemini-3.8-flash:generateContent", {"contents": [{"role": "user", "parts": [{"text": q}]}], "tools": [{"google_search": {}}], "generationConfig": {"maxOutputTokens": 700}})
+          show("gemini-3.8-flash, grounded", st, d)
+          st, d = call("/interactions", {"model": "gemini-3.5-flash-lite", "input": q, "tools": [{"type": "google_search"}]})
+          print("\n== interactions API, gemini-3.5-flash-lite, grounded | HTTP", st)
+          if st != 200:
+              print("error:", d.get("_error", "")[:900])
+          else:
+              steps = d.get("steps") or d.get("outputs") or []
+              print("top-level keys:", sorted(d.keys()))
+              print("step types:", [s.get("type") for s in steps][:20] if isinstance(steps, list) else type(steps).__name__)
+              print("raw (first 1200 chars, text only):", json.dumps(d)[:1200])
           PY
