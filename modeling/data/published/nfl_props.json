@@ -2,7 +2,7 @@
   "schema_version": 1,
   "league": "nfl",
   "kind": "player_props",
-  "generated_at": "2026-11-30T22:21:09+00:00",
+  "generated_at": "2026-11-30T22:39:29+00:00",
   "season": 2026,
   "week": 13,
   "model": {
@@ -10,7 +10,7 @@
     "version": "0.1.1",
     "default_version": "0.1.0",
     "params_hash": "5e6e087475f07bab",
-    "inputs_hash": "d353015d72317aa8",
+    "inputs_hash": "472ab6d0fd8b85e5",
     "status": "test site only: 0.1.0 + the live injury feed (ESPN, nflverse) for availability and starters, and the inexperienced-QB passing factor. 0.1.0 keeps running in the ledger as a shadow; rollback = MODELROOM_NFL_PROPS_VERSION=0.1.0",
     "fitted_at": "2026-11-04T19:00:00+00:00",
     "sims": 10000,
@@ -20,11 +20,11 @@
     },
     "independence": "Uses only player, team and game-engine data. Exchange prices are never an input; they are compared afterwards.",
     "injury_feed": {
-      "generated_at": "2026-11-30T22:20:27.435158+00:00",
+      "generated_at": "2026-11-30T22:38:51.219893+00:00",
       "sources": {
         "espn": {
           "ok": true,
-          "rows": 1098,
+          "rows": 1097,
           "errors": []
         },
         "nflverse": {
@@ -45,7 +45,7 @@
     ]
   },
   "data": {
-    "last_ingest": "2026-11-30T22:20:04+00:00",
+    "last_ingest": "2026-11-30T22:38:28+00:00",
     "results_through": "2026-11-29",
     "markets": [
       {
@@ -1158,7 +1158,7 @@
           "opp": "TB",
           "position": "RB",
           "game_id": "2026_12_CAR_TB",
-          "injury_status": null,
+          "injury_status": "Available",
           "markets": {
             "rushing_yards": {
               "label": "Rushing yards",
@@ -1972,9 +1972,18 @@
             "qb_note": null,
             "team_pass_attempts": 33.4,
             "team_carries": 24.8,
-            "injury_status": null,
+            "injury_status": "Available",
             "snap_share_recent": 0.83,
-            "availability": null,
+            "availability": {
+              "status": "available",
+              "raw_status": "Active",
+              "source": "espn",
+              "confirmed": false,
+              "report_time": "2026-11-23T00:39:00+00:00",
+              "comment": "Hubbard carried the ball 27 times for 120 yards and two touchdowns in Sunday's 35-33 win over the Ravens. He added a two-point conversion. The 27-year-old running back continues to shine, making two trips to the end zone for a second straight week and piling up at least 120 rushing yards for the third time in 2026. Hubbard is handling a bell-cow workload with no issues, and over six games since the Panthers' bye he's averaging nearly 25 touches a game while amassing 688 scrimmage yards and six rushing touchdowns. Jonathon Brooks (groin) seems close to coming off IR, but but he's unlikely to make much of a dent in Hubbard's role as long as the team's top RB is dominating. Hubbard faces a very tough test in Week 12 against a Tampa Bay defense that held him to just 60 combined yards and zero TDs in their first meeting in Week 7.",
+              "conflict": null,
+              "notes": []
+            },
             "teammates_out_detail": [
               {
                 "name": "Jonathon Brooks",
@@ -27286,7 +27295,7 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-11-30T21:51:00+00:00",
-            "detail": "Foot",
+            "detail": "Not Specified Foot Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -55660,7 +55669,7 @@
               "source": "espn",
               "confirmed": false,
               "report_time": "2026-11-30T22:04:00+00:00",
-              "comment": "Packers head coach Matt LaFleur said Monday that Watson remains in the concussion protocol but has already passed some of the testing since exiting Wednesday's 26-13 loss to the Rams, Rob Demovsky of ESPN.com reports. Watson recorded four catches for 65 yards and a touchdown on four targets before he was forced out of Wednesday's game in the second quarter after he was on the receiving end of a hard hit from Rams safety Kamren Kinchens.",
+              "comment": "Packers head coach Matt LaFleur said Monday that Watson remains in the concussion protocol but has already passed some of the testing since exiting Wednesday's 26-13 loss to the Rams, Rob Demovsky of ESPN.com reports. Watson recorded four catches for 65 yards and a touchdown on four targets before he was forced out of Wednesday's game in the second quarter after he was on the receiving end of a hard hit from Rams safety Kamren Kinchens. LaFleur implied that the wideout has since cleared some portions of the five-step concussion protocol, which gives Watson a shot at suiting up this Sunday in New Orleans. The Packers will post their first Week 13 injury report Wednesday, when it will be known whether Watson has made enough progress in his recovery from the concussion to practice in some capacity.",
               "conflict": null,
               "notes": []
             },
@@ -136051,7 +136060,7 @@
               "source": "espn",
               "confirmed": false,
               "report_time": "2026-11-30T22:18:00+00:00",
-              "comment": null,
+              "comment": "questionable questionable",
               "conflict": null,
               "notes": [
                 "starting QB Kedon Slovis has 13 career pass attempts: team passing yards x0.93"
@@ -146942,7 +146951,7 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-11-30T22:18:00+00:00",
-            "detail": null,
+            "detail": "Not Specified Quadriceps Bruise",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -163780,7 +163789,16 @@
             "team_carries": 27.6,
             "injury_status": null,
             "snap_share_recent": 0.83,
-            "availability": null,
+            "availability": {
+              "status": "available",
+              "raw_status": "Active",
+              "source": "espn",
+              "confirmed": false,
+              "report_time": "2026-11-23T00:39:00+00:00",
+              "comment": "Hubbard carried the ball 27 times for 120 yards and two touchdowns in Sunday's 35-33 win over the Ravens. He added a two-point conversion. The 27-year-old running back continues to shine, making two trips to the end zone for a second straight week and piling up at least 120 rushing yards for the third time in 2026. Hubbard is handling a bell-cow workload with no issues, and over six games since the Panthers' bye he's averaging nearly 25 touches a game while amassing 688 scrimmage yards and six rushing touchdowns. Jonathon Brooks (groin) seems close to coming off IR, but but he's unlikely to make much of a dent in Hubbard's role as long as the team's top RB is dominating. Hubbard faces a very tough test in Week 12 against a Tampa Bay defense that held him to just 60 combined yards and zero TDs in their first meeting in Week 7.",
+              "conflict": null,
+              "notes": []
+            },
             "teammates_out_detail": [
               {
                 "name": "Jonathon Brooks",
@@ -192038,7 +192056,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-11-30T16:19:00+00:00",
+            "report_time": "2026-11-30T22:20:00+00:00",
             "detail": "Not Specified Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
@@ -192129,7 +192147,7 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-11-30T22:11:00+00:00",
-            "detail": null,
+            "detail": "Not Specified Eye Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -198932,8 +198950,8 @@
               "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-11-30T14:51:00+00:00",
-              "comment": "Seahawks head coach Mike Macdonald was noncommittal when asked after Sunday's 20-17 loss to the 49ers whether Darnold would retain the starting quarterback job, Brady Henderson of ESPN.com reports. \"I think offensively, we evaluate what's going on right now and figure out what's best for our team,\" Macdonald said. \"I'm not going to say if [a quarterback change] is on the table or not. I'm just going to say, offensively, we need to evaluate where we're at and go.\" Playing for the first time since Week 8 after a two-game absence due to quadriceps and rib injuries, Darnold completed 15 of his first 17 pass attempts for 175 yards and a pair of touchdowns, but he struggled mightily over the final four drives as Seattle squandered a 17-3 halftime lead. He took nine sacks in the loss and threw two more interceptions, bringing his season total up to 11 over just seven full games. With the Seahawks now sitting at 6-5 and currently on the outside looking in for a playoff spot, Macdonald could look to shake things up under center as the team prepares for a critical matchup with the Cowboys next Monday. Further complicating Macdonald's decision on a potential quarterback change is that backup Drew Lock has looked sharp when Darnold has missed time due to injury. Lock has led Seattle to a 4-0 record and has completed 73.1 percent of his passes for 9.0 yards per attempt and a 7:0 TD:INT in four appearances, though three of those starts came against sub-.500 teams (two versus Arizona, one versus Las Vegas).",
+              "report_time": "2026-11-30T22:26:00+00:00",
+              "comment": "Seahawks coach Mike Macdonald said Monday that \"we're not gonna make that decision right now\" when asked if Darnold will be benched, Andrew Destin of The Athletic reports. \"You don't leave that game and say, 'Oh, it's on the quarterback.' Sam didn't play his best football and didn't play good enough for us to win in that game. But our offense didn't,\" Macdonald continued. \"Our operation is not where it needs to be. We gotta help our players better, too, and our offensive line needs to block better.\" Macdonald didn't rule out making a move at the position, but he wasn't ready to make that decision Monday. The Seahawks are 3-5 in games started by Darnold this season, and his completion percentage has dropped more than six points from last season, while his yards per attempt has dipped 1.4 yards to 7.1 this season. Rashid Shaheed not taking a step forward and the Seahawks getting minimal playmaking from their tight ends has left this pass offense a one-man show featuring Jaxon Smith-Njigba.",
               "conflict": null,
               "notes": []
             },
