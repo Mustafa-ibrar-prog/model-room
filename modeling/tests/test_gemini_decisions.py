@@ -148,11 +148,11 @@ def test_run_decides_every_opportunity_per_game_and_records(tmp_path, monkeypatc
     # the last answer left a third unevaluated: same inputs are asked again, and this time it answers everything
     answer["evaluations"].append({"o": "assists", "decision": "pass", "side": "over", "quality": "low", "reason": "Thin."})
     n = len(seen_packs)
-    decide.run(("nba",), now=NOW, store=store, reader=store)
+    decide.run(("nba",), now=datetime(2026, 11, 30, 16, 30, tzinfo=timezone.utc), store=store, reader=store)
     assert len([p for p in seen_packs[n:] if "OPPORTUNITIES" in p]) == 1
     # unchanged inputs and full coverage: no new game request
     n = len(seen_packs)
-    decide.run(("nba",), now=NOW, store=store, reader=store)
+    decide.run(("nba",), now=datetime(2026, 11, 30, 17, tzinfo=timezone.utc), store=store, reader=store)
     assert len([p for p in seen_packs[n:] if "OPPORTUNITIES" in p]) == 0
     # inputs change near tip and the AI drops the pick: a 'withdrawn' line becomes the official decision
     answer["evaluations"] = [{"o": "rebounds", "decision": "pass", "side": "under", "quality": "low", "reason": "Unclear."}]
