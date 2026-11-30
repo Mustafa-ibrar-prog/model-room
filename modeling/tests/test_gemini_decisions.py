@@ -93,45 +93,87 @@ def test_record_has_interval_expected_and_roi():
     assert r["expected"] == pytest.approx(0.6333, abs=1e-4) and r["units"] == pytest.approx(0.71)
 
 
-def test_run_records_private_run_and_public_commitment(tmp_path, monkeypatch):
+def test_run_decides_every_opportunity_per_game_and_records(tmp_path, monkeypatch):
     monkeypatch.setenv("MODELROOM_LEDGER_DIR", str(tmp_path / "ledger"))
     monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
     store = LocalStore(tmp_path / "r2")
-    cand = {**_cand(), "league": "nba", "home": "AAA", "away": "BBB", "game": "BBB @ AAA", "player": "P One", "team": "AAA", "model_pick": "over", "model_rank": 1}
-    monkeypatch.setattr(decide, "build", lambda lg, now, reader: {"games": [{"game_id": "g1"}], "candidates": [cand] if lg == "nba" else [],
-                                                                  "research": {"items": RESEARCH, "errors": [], "counts": {}}, "model_versions": {}})
-    answer = {"slate_notes": "", "evaluations": [{"candidate_id": cand["id"], "decision": "recommend", "selection": "over", "rank": 1, "evidence_quality": "medium",
-                                                  "summary": "Minutes up.", "evidence_for": [{"text": "Coach expects 34 minutes.", "cites": ["r2"]}], "evidence_against": [], "risks": []}]}
-    calls = []
+    g = {"game_id": "g1", "start_time": "2026-12-01T00:00:00+00:00", "home": "AAA", "away": "BBB", "home_name": "A", "away_name": "B"}
+    priced = {**_cand(), "league": "nba", "home": "AAA", "away": "BBB", "game": "BBB @ AAA", "player": "P One", "team": "AAA", "line_kind": "book",
+              "price_source": {"books": 5}}
+    model_only = {**_cand("g1|p1|rebounds"), "league": "nba", "home": "AAA", "away": "BBB", "game": "BBB @ AAA", "player": "P One", "team": "AAA",
+                  "market": "rebounds", "line": 8.0, "line_kind": "model_threshold", "price_source": {"books": 0},
+                  "sides": {"over": {"model_prob": 0.55, "price": None, "market_prob_novig": None, "edge": None},
+                            "under": {"model_prob": 0.45, "price": None, "market_prob_novig": None, "edge": None}}}
+    third = {**model_only, "id": "g1|p1|assists", "market": "assists"}
+    cands = [priced, model_only, third]
+    C.model_rank(cands)
+    monkeypatch.setattr(decide, "build", lambda lg, now, reader: {"games": [g], "candidates": cands, "players": {"p1": {"name": "P One", "injury_status": None}},
+                                                                  "research": {"items": [dict(x, team="AAA") for x in RESEARCH], "errors": [], "counts": {}}, "model_versions": {}}
+                        if lg == "nba" else {"games": [], "candidates": [], "players": {}, "research": None, "model_versions": {}})
+    answer = {"evaluations": [
+        {"o": "o2", "decision": "recommend", "side": "under", "quality": "medium", "reason": "Minutes down.", "summary": "Coach expects 34 minutes.",
+         "evidence_for": [{"text": "Coach expects 34 minutes.", "cites": ["r2"]}], "evidence_against": [], "risks": ["role"]},
+        {"o": "o1", "decision": "pass", "side": "over", "quality": "low", "reason": "Fair price."}]}          # o3 left out on purpose
+    seen_packs = []
 
     def fake_post(model, body):
-        calls.append(model)
+        seen_packs.append(body["contents"][0]["parts"][0]["text"])
         assert "test-key-not-real" not in json.dumps(body)
-        return 200, {"candidates": [{"content": {"parts": [{"text": json.dumps(answer)}]}}], "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5}}
-    monkeypatch.setattr(client, "_post", fake_post)
+        txt = json.dumps(answer) if "OPPORTUNITIES" in seen_packs[-1] else json.dumps({"order": ["k1"]})
+        return 200, {"candidates": [{"content": {"parts": [{"text": txt}]}}], "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5}}
     orig = client.generate_json
     monkeypatch.setattr(client, "generate_json", lambda *a, **k: orig(*a, **{**k, "post": fake_post}))
     out = decide.run(("nba", "nfl"), now=NOW, store=store, reader=store)
-    assert out["nba"]["recommended"] == 1 and out["nba"]["public_lines"] == 1 and out["nfl"]["status"] == "no candidates"
+    cov = out["nba"]["coverage_this_run"]
+    assert cov["opportunities"] == 3 and cov["evaluated"] == 2 and cov["recommended"] == 1
+    pack = json.loads(seen_packs[0])
+    assert {o["line_kind"] for o in pack["OPPORTUNITIES"]} == {"book", "model_threshold"}      # unpriced markets are sent too
+    assert all("p_over" in o and "p_under" in o for o in pack["OPPORTUNITIES"])               # both sides, every time
+    assert "price_over" not in pack["OPPORTUNITIES"][1]                                        # no price invented for model-only
+    slate = json.loads(store.get("v1/gemini/nba/slate.json"))
+    ev = {e["candidate_id"]: e for e in slate["games"]["g1"]["evaluations"]}
+    assert ev["g1|p1|rebounds"]["decision"] == "recommend" and ev["g1|p1|rebounds"]["disagrees_with_model"] is True
+    assert ev["g1|p1|assists"].get("not_evaluated") is True and ev["g1|p1|assists"]["decision"] == "pass"
+    assert json.loads(store.get("v1/gemini/ranking.json"))["order"] == ["g1|p1|rebounds"]
     from modelroom.common import ledger
     from modelroom.common.paths import ledger_path
     rows = ledger.read_series(ledger_path("gemini_decisions"))
+    assert [r["kind"] for r in rows] == ["game_run", "prop"] and rows[0]["evaluated"] == 2
     pub = json.dumps(rows)
-    assert "24.5" not in pub and "-115" not in pub and "Coach" not in pub        # no line, price or text in public
-    run = json.loads(store.get(rows[0]["private_key"]))
-    assert run["evaluations"][0]["decision"] == "recommend" and run["candidates"][0]["sides"]["over"]["price"] == -115
-    # same inputs again: no second Gemini call
-    out2 = decide.run(("nba",), now=NOW, store=store, reader=store)
-    assert "no Gemini call" in out2["nba"]["status"] and len(calls) == 1
-    # a later run that no longer recommends it writes a 'withdrawn' line, and that becomes the official decision
-    answer["evaluations"] = []
-    RESEARCH.append({"id": "r4", "kind": "news", "status": "reported", "text": "New update."})
+    assert "24.5" not in pub and "-115" not in pub and "Coach" not in pub
+    # unchanged inputs: no new game request
+    n = len(seen_packs)
+    decide.run(("nba",), now=NOW, store=store, reader=store)
+    assert len([p for p in seen_packs[n:] if "OPPORTUNITIES" in p]) == 0
+    # inputs change near tip and the AI drops the pick: a 'withdrawn' line becomes the official decision
+    answer["evaluations"] = [{"o": "o2", "decision": "pass", "side": "under", "quality": "low", "reason": "Unclear."}]
+    RESEARCH.append({"id": "r4", "kind": "news", "status": "reported", "text": "New update.", "team": "AAA"})
     try:
         decide.run(("nba",), now=datetime(2026, 11, 30, 20, tzinfo=timezone.utc), store=store, reader=store)
     finally:
         RESEARCH.pop()
     off = decide.official(ledger.read_series(ledger_path("gemini_decisions")))
-    assert off[cand["id"]]["decision"] == "withdrawn"
+    assert off["g1|p1|rebounds"]["decision"] == "withdrawn"
+
+
+def test_every_board_market_becomes_an_opportunity():
+    grid = {"k0": 0, "step": 1, "p": [1.0, 0.95, 0.85, 0.7, 0.55, 0.4, 0.25, 0.1]}
+    board = {"model": {"version": "0.2.0"}, "games": [{"game_id": "g1", "start_time": "2026-12-01T00:00:00+00:00", "game_date": "2026-11-30",
+             "home": {"abbr": "AAA"}, "away": {"abbr": "BBB"}, "players": [{"player_id": "p1", "name": "P", "team": "AAA", "opp": "BBB", "position": "G",
+             "markets": {m: {"label": m, "mean": 4.2, "grid": grid, "thresholds": [{"op": ">=", "threshold": 3.0}, {"op": ">=", "threshold": 5.0}]}
+                         for m in ("points", "rebounds", "assists", "threes", "steals", "blocks", "pra")}}]}]}
+    view = {"2026-11-30": {"games": {"g1": {"players": {"p1": {"consensus_line": 4.5, "books": [{"line": 4.5, "over": -110, "under": -110}]}}}}}}
+    cands, players = C.prop_candidates("nba", board, view, {}, NOW)
+    by = {c["market"]: c for c in cands}
+    assert set(by) == {"points", "rebounds", "assists", "threes", "steals", "blocks", "pra"}
+    assert by["points"]["line_kind"] == "book" and by["points"]["line"] == 4.5 and by["points"]["sides"]["over"]["price"] == -110
+    r = by["rebounds"]
+    assert r["line_kind"] == "model_threshold" and r["line"] == 5.0 and r["sides"]["over"]["price"] is None
+    assert r["sides"]["over"]["model_prob"] == 0.4 and r["sides"]["under"]["model_prob"] == 0.6     # P(>=5) and P(<5)
+    assert "p1" in players
+    # a model threshold settles as "at least": exactly the threshold is a win for Over, never a push
+    games, stats = {"g1": {"home": 1, "away": 0}}, {("g1", "p1"): {"played": True, "rebounds": 5.0}}
+    assert grade.settle(r, "over", games, stats)[0] == "win" and grade.settle(r, "under", games, stats)[0] == "loss"
 
 
 def test_search_grounding_is_off_by_default(monkeypatch):

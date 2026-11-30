@@ -2,23 +2,23 @@ import Link from "next/link";
 import { RecordPanel } from "@/components/results/ResultCards";
 import { Unavailable } from "@/components/ui/primitives";
 import { longDate } from "@/lib/dates";
-import { fromPick } from "@/lib/gemini/view";
+import { fromPick, MARKET_LABEL } from "@/lib/gemini/view";
 import type { GeminiHistory, GRecord } from "@/lib/gemini/types";
 import type { PickRecord } from "@/types/history";
 import { PickCard } from "./PickCard";
 
 /**
- * Performance -> Gemini Picks (TEST, Moose 2026-11-30). Same date navigation and look as the other tabs. Official
+ * Performance -> AI Picks (TEST, Moose 2026-11-30). Same date navigation and look as the other tabs. Official
  * decisions only (the last one recorded before each game), graded on the recorded side, line and price, next to the
  * original model on the same days. Nothing is backfilled or regraded.
  */
 const asRecord = (g: GRecord): PickRecord => ({ hit: g.win, miss: g.loss, push: g.push, void: g.void, cancelled: g.cancelled, pending: g.pending, graded: g.graded, hit_rate: g.hit_rate });
 const rec = (g: GRecord) => (g.graded ? `${g.win}-${g.loss}${g.push ? `-${g.push}` : ""}` : g.pending ? "pending" : "–");
 const rate = (g: GRecord) => (g.hit_rate == null ? "–" : `${Math.round(g.hit_rate * 100)}%`);
-const LABEL: Record<string, string> = { high: "Strong evidence", medium: "Some evidence", low: "Thin evidence", moneyline: "Winner", spread: "Spread", total: "Total", points: "Player points", receiving_yards: "Receiving yards" };
+const LABEL: Record<string, string> = { ...MARKET_LABEL, high: "Strong evidence", medium: "Some evidence", low: "Thin evidence" };
 
 export function GeminiResults({ league, h, date: asked }: { league: "nba" | "nfl"; h: GeminiHistory | null; date?: string }) {
-  const tab = (l: string) => `/performance?tab=gemini&league=${l}`;
+  const tab = (l: string) => `/performance?tab=ai&league=${l}`;
   const toggle = (
     <div className="flex gap-2">
       {(["nba", "nfl"] as const).map((l) => (
@@ -33,7 +33,7 @@ export function GeminiResults({ league, h, date: asked }: { league: "nba" | "nfl
     return (
       <div className="mx-auto w-full max-w-5xl space-y-6 px-4 pb-16 sm:px-6">
         {toggle}
-        <Unavailable title={`No Gemini ${league.toUpperCase()} picks graded yet`} body="Gemini's recommendations appear here once they are recorded before a game, and are graded when the final result is in." />
+        <Unavailable title={`No AI ${league.toUpperCase()} picks graded yet`} body="The AI's recommendations appear here once they are recorded before a game, and are graded when the final result is in." />
       </div>
     );
   }
@@ -50,21 +50,21 @@ export function GeminiResults({ league, h, date: asked }: { league: "nba" | "nfl
   const short = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   const weekday = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
   const arrow = "inline-flex min-h-11 items-center rounded-lg border border-navy-700 px-3.5 text-sm text-mute hover:border-navy-600 hover:text-ink";
-  const groups: [string, Record<string, GRecord>][] = [["By evidence", s.by_confidence], ["By market", s.by_market], ["By model chance", s.by_probability], ["With or against the model", s.by_agreement]];
+  const groups: [string, Record<string, GRecord>][] = [["By evidence", s.by_confidence], ["By market", s.by_market], ["By model chance", s.by_probability], ["With or against the model", s.by_agreement], ["Priced or model-only", (s as { by_price?: Record<string, GRecord> }).by_price ?? {}]];
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6 px-4 pb-16 sm:px-6">
       {toggle}
       <div className="grid gap-2.5 md:grid-cols-3">
-        <RecordPanel label="Gemini picks" r={asRecord(s.gemini)} empty="No picks yet" expected={{ all: s.gemini.expected, pre_game: null }} />
+        <RecordPanel label="AI picks" r={asRecord(s.gemini)} empty="No picks yet" expected={{ all: s.gemini.expected, pre_game: null }} />
         <RecordPanel label="Model's side on the same bets" r={asRecord(s.model_same)} empty="No picks yet" expected={{ all: s.model_same.expected, pre_game: null }} />
         <RecordPanel label="Model's own picks (edge 4+ points)" r={asRecord(s.model_rule)} empty="No picks yet" expected={{ all: s.model_rule.expected, pre_game: null }} />
       </div>
       <div className="rounded-xl border border-navy-700 px-4 py-3 text-xs leading-relaxed text-mute sm:px-5">
         <p>
-          Every Gemini pick here was recorded before its game started; the last decision before the start is the official one. Hit rate is wins over wins plus losses.
+          Every AI pick here was recorded before its game started; the last decision before the start is the official one. Hit rate is wins over wins plus losses.
           {s.gemini.ci95 && s.gemini.graded ? ` With ${s.gemini.graded} settled, the true rate is likely between ${Math.round(s.gemini.ci95[0] * 100)}% and ${Math.round(s.gemini.ci95[1] * 100)}%.` : ""}
-          {s.gemini.units != null ? ` At the recorded prices (1 unit a pick): ${s.gemini.units > 0 ? "+" : ""}${s.gemini.units} units over ${s.gemini.priced} priced picks.` : ""}
+          {s.gemini.units != null ? ` At the recorded prices (1 unit a pick): ${s.gemini.units > 0 ? "+" : ""}${s.gemini.units} units over ${s.gemini.priced} priced picks; model-only picks have no price and no profit is counted for them.` : ""}
           {s.clv.n ? ` Price movement after the first recommendation: ${s.clv.mean! > 0 ? "+" : ""}${Math.round(s.clv.mean! * 1000) / 10} points on average (${s.clv.n} picks).` : ""}
         </p>
         <p className="mt-1">The goal is 70% or better over a meaningful number of picks; 60&ndash;70% is an acceptable weaker stretch, below 60% gets investigated. A goal, not a promise.</p>
@@ -100,7 +100,7 @@ export function GeminiResults({ league, h, date: asked }: { league: "nba" | "nfl
             <p className="font-display text-2xl font-600 leading-tight text-ink sm:text-[1.7rem]">{date ? longDate(date) : ""}</p>
             {idx >= 0 ? (
               <p className="mt-0.5 text-sm text-mute">
-                Gemini <span className="font-600 text-ink">{rec(days[idx].gemini)}</span> &middot; model&apos;s own picks <span className="font-600 text-ink">{rec(days[idx].model_rule)}</span>
+                AI <span className="font-600 text-ink">{rec(days[idx].gemini)}</span> &middot; model&apos;s own picks <span className="font-600 text-ink">{rec(days[idx].model_rule)}</span>
               </p>
             ) : null}
           </div>
@@ -120,7 +120,7 @@ export function GeminiResults({ league, h, date: asked }: { league: "nba" | "nfl
 
       {review ? (
         <details className="rounded-xl bg-navy-900 px-4 sm:px-5">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-500 text-mute hover:text-ink"><span>What Gemini learned from this day</span><span aria-hidden="true">⌄</span></summary>
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-500 text-mute hover:text-ink"><span>What the AI learned from this day</span><span aria-hidden="true">⌄</span></summary>
           <ul className="space-y-1.5 pb-4 text-sm text-ink">
             {review.patterns.map((p, i) => <li key={i}>• {p}</li>)}
             {review.items.map((it) => {

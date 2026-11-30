@@ -80,7 +80,7 @@ describe("a player the injury report lists as out", () => {
 
 describe("navigation", () => {
   it("is home, the four sports sections and performance", () => {
-    expect(NAV.map((n) => n.label)).toEqual(["Home", "NBA Props", "NFL Props", "NBA", "NFL", "Gemini Picks", "Performance"]);
+    expect(NAV.map((n) => n.label)).toEqual(["Home", "NBA Props", "NFL Props", "NBA", "NFL", "AI Picks", "Performance"]);
     expect(NAV.map((n) => n.href)).toEqual(["/", "/nba-props", "/nfl-props", "/nba", "/nfl", "/picks", "/performance"]);
   });
 
