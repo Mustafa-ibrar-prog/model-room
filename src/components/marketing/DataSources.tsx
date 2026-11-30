@@ -20,7 +20,7 @@ const TEST_SOURCES: typeof SOURCES = [
   { name: "ESPN injuries", league: "NFL", use: "Game designations alongside the nflverse reports.", status: "Connected" },
   { name: "Polymarket US (live, not stored)", league: "NBA, NFL", use: "Exchange prices shown next to the model when you open a game.", status: "Connected" },
   { name: "NWS forecasts", league: "NFL", use: "Wind forecast around kickoff for open-air games.", status: "Connected" },
-  { name: "Google Gemini", league: "NBA, NFL", use: "Plain-English notes on a parlay. It explains stored numbers; it never makes them.", status: "Connected" },
+  { name: "Model Room AI", league: "NBA, NFL", use: "AI Picks: studies the model's numbers and the research, then makes the final call. Also writes Parlay Builder notes. It never changes a model number.", status: "Connected" },
 ];
 
 function sourcesFor(): typeof SOURCES {

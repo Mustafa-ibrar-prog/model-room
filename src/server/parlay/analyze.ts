@@ -1,6 +1,6 @@
 import "server-only";
 import type { ParlayPrice, Pick } from "@/lib/parlay/types";
-import { GEMINI_MODEL, generateJson, geminiEnabled } from "@/server/ai/gemini";
+import { GEMINI_MODEL, PUBLIC_AI_NAME, generateJson, geminiEnabled } from "@/server/ai/gemini";
 import { PARLAY_SCHEMA, PICKS_SCHEMA, SYSTEM_RULES, parlayPack, picksPack } from "@/server/ai/factpack";
 import { cacheGet, cacheSet, hash, takeQuota } from "@/server/ai/limits";
 import { validateParlayAi, validatePicksAi, validateReviewAi, type ParlayAi, type PicksAi, type ReviewAi } from "@/server/ai/validate";
@@ -27,7 +27,7 @@ export async function explainParlay(price: ParlayPrice, evidence: Record<string,
   const pack = parlayPack(price, evidence);
   const key = hash(`parlay:${GEMINI_MODEL}:${JSON.stringify(pack)}`);
   const hit = cacheGet<ParlayAi>(key);
-  if (hit) return { status: "ok", model: GEMINI_MODEL, cached: true, text: hit };
+  if (hit) return { status: "ok", model: PUBLIC_AI_NAME, cached: true, text: hit };
   if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "AI explanations aren't switched on for this site yet. The numbers above are complete." };
   const cap = takeQuota(who.id, who.net);
   if (!cap.ok) return { status: "unavailable", reason: cap.scope, message: cap.message };
@@ -51,7 +51,7 @@ export async function explainParlay(price: ParlayPrice, evidence: Record<string,
   const v = validateParlayAi(out.json, pack);
   if (!v) return { status: "unavailable", reason: "rejected", message: "The AI answer didn't pass our checks, so it isn't shown. The numbers above are complete." };
   cacheSet(key, v);
-  return { status: "ok", model: GEMINI_MODEL, cached: false, text: v };
+  return { status: "ok", model: PUBLIC_AI_NAME, cached: false, text: v };
 }
 
 export async function reviewPicks(picks: Pick[], catalogs: Catalog[], who: { id: string; net: string }, fetchImpl?: typeof fetch): Promise<AiStatus<PicksAi>> {
@@ -59,7 +59,7 @@ export async function reviewPicks(picks: Pick[], catalogs: Catalog[], who: { id:
   const pack = picksPack(picks, injuriesFor(catalogs, new Set(picks.map((p) => p.leg.gameId))));
   const key = hash(`picks:${GEMINI_MODEL}:${JSON.stringify(pack)}`);
   const hit = cacheGet<PicksAi>(key);
-  if (hit) return { status: "ok", model: GEMINI_MODEL, cached: true, text: hit };
+  if (hit) return { status: "ok", model: PUBLIC_AI_NAME, cached: true, text: hit };
   if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "AI review isn't switched on for this site yet." };
   const cap = takeQuota(who.id, who.net);
   if (!cap.ok) return { status: "unavailable", reason: cap.scope, message: cap.message };
@@ -72,7 +72,7 @@ export async function reviewPicks(picks: Pick[], catalogs: Catalog[], who: { id:
   const v = validatePicksAi(out.json, pack);
   if (!v) return { status: "unavailable", reason: "rejected", message: "The AI answer didn't pass our checks, so it isn't shown." };
   cacheSet(key, v);
-  return { status: "ok", model: GEMINI_MODEL, cached: false, text: v };
+  return { status: "ok", model: PUBLIC_AI_NAME, cached: false, text: v };
 }
 
 /** The evidence review across the boards: one Gemini call, cached for everyone for 6 hours (same candidates, same answer). */
@@ -80,7 +80,7 @@ export async function reviewWithAi(pack: ReviewPack, who: { id: string; net: str
   if (!pack.candidates.length) return { status: "unavailable", reason: "no_candidates", message: "Nothing on the boards to review right now." };
   const key = hash(`review:${GEMINI_MODEL}:${JSON.stringify(pack)}`);
   const hit = cacheGet<ReviewAi>(key);
-  if (hit) return { status: "ok", model: GEMINI_MODEL, cached: true, text: hit };
+  if (hit) return { status: "ok", model: PUBLIC_AI_NAME, cached: true, text: hit };
   if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "AI review isn't switched on for this site yet. The evidence counts are complete." };
   const cap = takeQuota(who.id, who.net);
   if (!cap.ok) return { status: "unavailable", reason: cap.scope, message: cap.message };
@@ -100,5 +100,5 @@ export async function reviewWithAi(pack: ReviewPack, who: { id: string; net: str
   const v = validateReviewAi(out.json, pack);
   if (!v) return { status: "unavailable", reason: "rejected", message: "The AI answer didn't pass our checks, so it isn't shown." };
   cacheSet(key, v);
-  return { status: "ok", model: GEMINI_MODEL, cached: false, text: v };
+  return { status: "ok", model: PUBLIC_AI_NAME, cached: false, text: v };
 }

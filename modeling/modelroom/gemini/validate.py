@@ -82,7 +82,7 @@ def out_players(items: list[dict]) -> dict[str, dict]:
     return out
 
 
-def validate(raw: dict, cands: dict[str, dict], research: list[dict]) -> tuple[list[dict], list[str]]:
+def validate(raw: dict, cands: dict[str, dict], research: list[dict], players: dict | None = None) -> tuple[list[dict], list[str]]:
     notes: list[str] = []
     items = {it["id"]: it for it in research}
     outs = out_players(research)
@@ -104,10 +104,11 @@ def validate(raw: dict, cands: dict[str, dict], research: list[dict]) -> tuple[l
                 notes.append(f"{cid}: recommend without a valid side -> pass")
             dec, sel = ("pass", None) if dec == "recommend" else (dec, None)
         # pass / reject keep the side Gemini considered (so a rejected side is on record)
-        nums = _numbers({k: v for k, v in c.items() if k not in ("price_source",)})
+        nums = _numbers({k: v for k, v in c.items() if k not in ("price_source",)}) | _numbers((players or {}).get(c.get("player_id")) or {})
         ev = {"candidate_id": cid, "decision": dec, "selection": sel,
               "evidence_quality": e.get("evidence_quality") if e.get("evidence_quality") in ("high", "medium", "low") else "low",
               "summary": (e.get("summary") or "").strip()[:500],
+              "reason": (e.get("reason") or "").strip()[:300],
               "evidence_for": clean_claims(e.get("evidence_for"), items, nums, notes, cid),
               "evidence_against": clean_claims(e.get("evidence_against"), items, nums, notes, cid),
               "research_findings": clean_claims(e.get("research_findings"), items, nums, notes, cid),
@@ -118,10 +119,14 @@ def validate(raw: dict, cands: dict[str, dict], research: list[dict]) -> tuple[l
         if not _ok_numbers(ev["summary"], nums | {n for x in ev["evidence_for"] + ev["evidence_against"] for i in x["cites"] if i in items for n in _numbers(items[i]["text"])}):
             notes.append(f"{cid}: summary had an unsupported number; replaced")
             ev["summary"] = ""
+        if ev["reason"] and not _ok_numbers(ev["reason"], nums | {n for i in items for n in _numbers(items[i]["text"])}):
+            notes.append(f"{cid}: reason had an unsupported number; replaced")
+            ev["reason"] = ""
         adj = e.get("proposed_adjustment") or {}
-        p = adj.get("probability")
+        p, pj = adj.get("probability"), adj.get("projection")
         ev["proposed_adjustment"] = {"direction": adj.get("direction") if adj.get("direction") in ("higher", "lower", "none") else "none",
                                      "probability": p if isinstance(p, (int, float)) and 0.01 <= p <= 0.99 else None,
+                                     "projection": pj if isinstance(pj, (int, float)) and pj >= 0 else None,
                                      "reason": (adj.get("reason") or "").strip()[:300], "validated": False}
         if dec == "recommend" and c["kind"] == "prop" and c.get("player_id") in outs:
             notes.append(f"{cid}: recommend on a player confirmed Out ({outs[c['player_id']]['id']}) -> pass")

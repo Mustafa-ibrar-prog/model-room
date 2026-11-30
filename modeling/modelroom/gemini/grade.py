@@ -7,7 +7,7 @@ official Recommends are graded; the record is never edited. Results: win | loss 
 | cancelled | pending (no verified final yet). Graded on the side and line recorded, with the price recorded at the time.
 
 Compared on the same days, from the same pre-game runs:
-  gemini         Gemini's official recommendations
+  ai             the AI's official recommendations (stored under the key "gemini": internal name only)
   model_same     the original model's own side on exactly those bets (differs only where Gemini disagreed)
   model_rule     the original model's own selection rule on every candidate it saw: its better side when the edge
                  over the no-vig market is >= 4 points and its chance >= 56.5% (the existing Pick of the Day rule)
@@ -45,8 +45,16 @@ RULE_EDGE, RULE_PROB = 0.04, 0.565
 FAR = "9999-12-31T00:00:00+00:00"
 
 
+def _stat_columns(league: str) -> dict[str, str]:
+    if league == "nba":
+        from modelroom.nba.props.config import MARKETS
+    else:
+        from modelroom.nfl.props.config import MARKETS
+    return {k: v["stat"] for k, v in MARKETS.items()}
+
+
 def finals(league: str) -> tuple[dict, dict]:
-    """game_id -> {home, away, status}; (game_id, player_id) -> {actual stat values, played}."""
+    """game_id -> {home, away, status}; (game_id, player_id) -> {every supported stat, played}."""
     pdir = processed_dir(league)
     g = pd.read_parquet(pdir / "games.parquet")
     games = {}
@@ -56,18 +64,25 @@ def finals(league: str) -> tuple[dict, dict]:
         final = hs is not None and as_ is not None and not pd.isna(hs) and not pd.isna(as_) and (st.startswith("final") or st in ("post", "complete"))
         games[str(r.game_id)] = {"home": None if not final else int(hs), "away": None if not final else int(as_), "status": st,
                                  "cancelled": st in ("postponed", "cancelled", "canceled")}
+    cols = _stat_columns(league)
     stats = {}
     if league == "nba":
-        p = pd.read_parquet(pdir / "prop_player_games.parquet", columns=["game_id", "player_id", "pts", "played"])
-        for r in p.itertuples(index=False):
-            stats[(str(r.game_id), str(r.player_id))] = {"points": None if pd.isna(r.pts) else float(r.pts), "played": bool(r.played)}
+        p = pd.read_parquet(pdir / "prop_player_games.parquet")
+        if "pra" not in p.columns:
+            p["pra"] = p["pts"] + p["reb"] + p["ast"]
+        for r in p.to_dict("records"):
+            stats[(str(r["game_id"]), str(r["player_id"]))] = {"played": bool(r.get("played")),
+                                                               **{m: (None if c not in r or pd.isna(r[c]) else float(r[c])) for m, c in cols.items()}}
     else:
         p = pd.read_parquet(pdir / "player_games.parquet")
-        for r in p.itertuples(index=False):
-            snaps = getattr(r, "offense_snaps", 0) or 0
-            played = (not pd.isna(snaps) and snaps > 0) or any((getattr(r, c, 0) or 0) > 0 for c in ("targets", "carries", "pass_att"))
-            ry = getattr(r, "rec_yds", None)
-            stats[(str(r.game_id), str(r.player_id))] = {"receiving_yards": 0.0 if ry is None or pd.isna(ry) else float(ry), "played": bool(played)}
+        p["rush_rec_yds"] = p["rush_yds"].fillna(0) + p["rec_yds"].fillna(0)
+        p["td_any"] = p["rush_td"].fillna(0) + p["rec_td"].fillna(0)
+        for r in p.to_dict("records"):
+            snaps = r.get("offense_snaps") or 0
+            played = (not pd.isna(snaps) and snaps > 0) or any((r.get(c) or 0) > 0 for c in ("targets", "carries", "pass_att"))
+            # a player who played and has no row value for a counting stat recorded zero of it
+            stats[(str(r["game_id"]), str(r["player_id"]))] = {"played": bool(played),
+                                                               **{m: (0.0 if c not in r or r[c] is None or pd.isna(r[c]) else float(r[c])) for m, c in cols.items()}}
     return games, stats
 
 
@@ -88,6 +103,8 @@ def settle(c: dict, sel: str, games: dict, stats: dict) -> tuple[str, float | No
         if a is None:
             return "pending", None, score
         L = c["line"]
+        if c.get("line_kind") == "model_threshold":           # Over = at least the threshold, Under = below it: no push
+            return ("win" if (a >= L) == (sel == "over") else "loss"), a, score
         res = "push" if a == L else ("win" if (a > L) == (sel == "over") else "loss")
         return res, a, score
     m = g["home"] - g["away"]
@@ -153,7 +170,12 @@ def build(league: str, reader, now: datetime) -> tuple[dict, list[dict]]:
     games, stats = finals(league)
     cache: dict = {}
     picks, rule_rows, same_rows = [], [], []
-    # --- Gemini official recommendations
+    # each game's last pre-game run (any kind of line: game runs commit the whole game)
+    last_by_game: dict[str, str] = {}
+    for r in sorted(pub, key=lambda r: r["generated_at"]):
+        if r["generated_at"] < r["game_start"]:
+            last_by_game[r["event_game_id"]] = r["private_key"]
+    # --- the AI's official recommendations
     by_cand = defaultdict(list)
     for r in sorted(pub, key=lambda r: r["generated_at"]):
         if r["generated_at"] < r["game_start"]:
@@ -173,9 +195,10 @@ def build(league: str, reader, now: datetime) -> tuple[dict, list[dict]]:
         res, actual, score = settle(c, sel, games, stats)
         hist = by_cand[cid]
         first_rec = next((x for x in hist if x["decision"] == "recommend" and x["selection"] == sel), r)
-        last_run = _load_run(reader, hist[-1]["private_key"], cache) if hist else run
+        close_key = last_by_game.get(r["event_game_id"], r["private_key"])
+        last_run = _load_run(reader, close_key, cache)
         clv = None
-        if first_rec["private_key"] != hist[-1]["private_key"]:
+        if first_rec["private_key"] != close_key:
             fr = _load_run(reader, first_rec["private_key"], cache)
             c0 = next((x for x in (fr or {}).get("candidates", []) if x["id"] == cid), None)
             c1 = next((x for x in (last_run or {}).get("candidates", []) if x["id"] == cid), None)
@@ -185,14 +208,14 @@ def build(league: str, reader, now: datetime) -> tuple[dict, list[dict]]:
                     clv = round(p1 - p0, 4)
         date = datetime.fromisoformat(c["start_time"]).astimezone(PT).date().isoformat()
         picks.append({"id": cid, "date": date, "league": league, "game_id": c["game_id"], "game": c["game"], "start_time": c["start_time"],
-                      "home": c["home"], "away": c["away"], "kind": c["kind"], "market": c["market"], "market_label": c.get("market_label"),
+                      "home": c["home"], "away": c["away"], "kind": c["kind"], "market": c["market"], "market_label": c.get("market_label"), "line_kind": c.get("line_kind"),
                       "player": c.get("player"), "player_id": c.get("player_id"), "team": c.get("team"), "selection": sel, "line": c.get("line"),
                       "price": side.get("price"), "price_captured_at": c["price_source"].get("captured_at"), "price_books": c["price_source"].get("books"),
                       "decided_at": r["generated_at"], "first_recommended_at": first_rec["generated_at"], "decision_versions": len(hist),
-                      "gemini_model": run.get("gemini_model"), "model_versions": run.get("model_versions"),
+                      "ai_model": run.get("ai_model"), "model_versions": run.get("model_versions"),
                       "model_prob": side.get("model_prob"), "market_prob": side.get("market_prob_novig"), "edge": side.get("edge"),
                       "model_pick": c.get("model_pick"), "model_rank": c.get("model_rank"), "agrees_with_model": sel == c.get("model_pick"),
-                      "model": c.get("model"), "rank": ev.get("rank"), "evidence_quality": ev["evidence_quality"], "summary": ev.get("summary"),
+                      "model": c.get("model"), "context": c.get("context"), "player_context": (run.get("players") or {}).get(c.get("player_id")), "rank": ev.get("rank"), "evidence_quality": ev["evidence_quality"], "summary": ev.get("summary") or ev.get("reason"),
                       "evidence_for": ev["evidence_for"], "evidence_against": ev["evidence_against"], "research_findings": ev.get("research_findings", []),
                       "risks": ev.get("risks", []), "model_missing": ev.get("model_missing"), "proposed_adjustment": ev.get("proposed_adjustment"),
                       "sources": _research_view(run, ev), "result": res, "actual": actual, "final": score, "units": units(res, side.get("price")), "clv": clv})
@@ -202,10 +225,6 @@ def build(league: str, reader, now: datetime) -> tuple[dict, list[dict]]:
             mres = settle(c, mp, games, stats)[0]
             same_rows.append({"date": date, "result": mres, "model_prob": ms.get("model_prob"), "units": units(mres, ms.get("price"))})
     # --- the model's own rule on every candidate, from each game's last pre-game run
-    last_by_game: dict[str, str] = {}
-    for r in sorted(pub, key=lambda r: r["generated_at"]):
-        if r["generated_at"] < r["game_start"]:
-            last_by_game[r["event_game_id"]] = r["private_key"]
     seen = set()
     for gid, key in last_by_game.items():
         run = _load_run(reader, key, cache)

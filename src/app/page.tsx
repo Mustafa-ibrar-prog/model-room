@@ -6,15 +6,15 @@ import { DataSources } from "@/components/marketing/DataSources";
 import { GameList } from "@/components/league/Browse";
 import { TableSkeleton } from "@/components/ui/primitives";
 import { getExplorer } from "@/server/data/explorer";
-import { getLatestRun } from "@/server/gemini/data";
-import { american, liveRecommendations, pct, ptTime } from "@/lib/gemini/view";
+import { getRanking, getSlate } from "@/server/gemini/data";
+import { american, pct, ptTime, recommendations, slateDecisions } from "@/lib/gemini/view";
 import { getViewer } from "@/server/viewer";
 import type { League } from "@/types/domain";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 /**
- * Gemini's strongest current picks come first (TEST, Moose 2026-11-30: they replace Pick of the Day's prominence),
+ * The AI's strongest current picks come first (TEST, Moose 2026-11-30: AI Picks replace Pick of the Day's prominence),
  * then the day's games. Pick one and you are in the players; everything
  * deeper is behind that. The explainers stay underneath for a first-time visitor.
  */
@@ -116,19 +116,16 @@ async function Today({ searchParams }: { searchParams: SP }) {
   );
 }
 
-/** Up to three of Gemini's current recommendations across NBA and NFL; nothing is shown when there are none. */
+/** Up to three of the AI's current recommendations across NBA and NFL (its own cross-slate ranking). */
 async function TopPicks() {
-  const [nba, nfl] = await Promise.all([getLatestRun("nba"), getLatestRun("nfl")]);
-  const now = nowMs();
-  const all = [...(nba ? liveRecommendations(nba, now) : []), ...(nfl ? liveRecommendations(nfl, now) : [])]
-    .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || Date.parse(a.start_time) - Date.parse(b.start_time))
-    .slice(0, 3);
-  const quality = { high: "Strong evidence", medium: "Some evidence", low: "Thin evidence" } as const;
+  const [nba, nfl, ranking] = await Promise.all([getSlate("nba"), getSlate("nfl"), getRanking()]);
+  const all = recommendations(slateDecisions([nba, nfl], ranking, nowMs())).slice(0, 3);
+  const quality: Record<string, string> = { high: "Strong evidence", medium: "Some evidence", low: "Thin evidence" };
   return (
     <section aria-labelledby="top-picks" className="rounded-2xl bg-navy-900 p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="top-picks" className="font-display text-2xl font-700 text-ink">Gemini&apos;s picks</h2>
-        <Link href="/picks" className="text-sm font-500 text-mute hover:text-ink">All picks and the research behind them</Link>
+        <h2 id="top-picks" className="font-display text-2xl font-700 text-ink">AI Picks</h2>
+        <Link href="/picks" className="text-sm font-500 text-mute hover:text-ink">Every pick and the research behind it</Link>
       </div>
       {all.length ? (
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -140,14 +137,14 @@ async function TopPicks() {
                 <span className="mt-0.5 block font-display text-lg font-700 leading-tight text-ink">{d.selectionText}</span>
                 <span className="mt-2 block text-xs text-mute">
                   Model <span className="text-model">{pct(d.modelProb)}</span>
-                  {d.price != null ? <> · price <span className="text-market">{american(d.price)}</span></> : null} · {quality[d.quality]}
+                  {d.priced && d.price != null ? <> · price <span className="text-market">{american(d.price)}</span></> : <> · no sportsbook price</>} · {quality[d.quality]}
                 </span>
               </Link>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-mute">No recommendation right now. Gemini only recommends a bet when the evidence supports it.</p>
+        <p className="mt-2 text-mute">No recommendation right now. The AI only recommends a bet when the evidence supports it.</p>
       )}
     </section>
   );

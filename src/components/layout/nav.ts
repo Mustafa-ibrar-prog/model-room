@@ -9,6 +9,6 @@ export const NAV = [
   { href: "/nba", label: "NBA" },
   { href: "/nfl", label: "NFL" },
   // Pick of the Day is paused (Moose 2026-11-30): its page and records stay at /pick-of-the-day, unlinked.
-  { href: "/picks", label: "Gemini Picks" },
+  { href: "/picks", label: "AI Picks" },
   { href: "/performance", label: "Performance" },
 ] as const;

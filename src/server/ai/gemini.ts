@@ -11,6 +11,8 @@ import { isProduction } from "@/lib/auth-config";
  *     touched from here; without billing the free tier refuses requests instead of charging.
  */
 export const GEMINI_MODEL = "gemini-3.5-flash-lite";
+/** What the public site calls the AI (Moose 2026-11-30: never "Gemini" or "Google" on the website). */
+export const PUBLIC_AI_NAME = "Model Room AI";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const TIMEOUT_MS = 15_000;
 

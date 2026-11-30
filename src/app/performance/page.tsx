@@ -36,18 +36,18 @@ async function Results({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
   const raw = one(sp.tab) ?? (one(sp.sport) === "nfl" ? "nfl" : one(sp.sport) === "nba" ? "nba" : "nba-props");
-  if (raw === "gemini") {
+  if (raw === "ai" || raw === "gemini") {
     // Gemini-assisted decisions (TEST, Moose 2026-11-30): their own record, same layout; the model tabs are unchanged.
     const gl = one(sp.league) === "nfl" ? "nfl" : "nba";
     const d = one(sp.date);
     return (
       <>
-        <PerformanceTabs active="gemini" />
+        <PerformanceTabs active="ai" />
         <GeminiResults league={gl} h={await getGeminiHistory(gl)} date={isDate(d) ? d : undefined} />
       </>
     );
   }
-  const tab: Exclude<PerfTab, "stats" | "gemini"> = raw === "nfl-props" || raw === "nba" || raw === "nfl" ? raw : "nba-props";
+  const tab: Exclude<PerfTab, "stats" | "ai"> = raw === "nfl-props" || raw === "nba" || raw === "nfl" ? raw : "nba-props";
   const league: League = tab.startsWith("nfl") ? "nfl" : "nba";
   const isProps = tab.endsWith("-props");
   const rec = (d: { games: PickRecord; props: PickRecord }) => (isProps ? d.props : d.games);

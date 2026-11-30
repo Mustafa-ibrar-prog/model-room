@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { isProduction } from "@/lib/auth-config";
 import { ParlayBuilder } from "@/components/parlay/Builder";
 import { TableSkeleton } from "@/components/ui/primitives";
-import { geminiEnabled, GEMINI_MODEL } from "@/server/ai/gemini";
+import { geminiEnabled, PUBLIC_AI_NAME } from "@/server/ai/gemini";
 import { limits } from "@/server/ai/limits";
 import { getCatalog } from "@/server/parlay/legs";
 import { loadValidation } from "@/server/parlay/validation";
@@ -42,7 +42,7 @@ async function Loaded() {
       games={{ nba: nba.games, nfl: nfl.games }}
       asOf={[...nba.asOf, ...nfl.asOf]}
       validation={loadValidation()}
-      ai={{ enabled: geminiEnabled(), model: GEMINI_MODEL, perDay: limits().user }}
+      ai={{ enabled: geminiEnabled(), model: PUBLIC_AI_NAME, perDay: limits().user }}
       live={{ on: priv, pm: pmNote }}
     />
   );

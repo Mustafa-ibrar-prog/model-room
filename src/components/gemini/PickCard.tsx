@@ -5,10 +5,10 @@ import { american, pct, ptStamp, ptTime, type CardData } from "@/lib/gemini/view
 import type { Claim, ResearchItem } from "@/lib/gemini/types";
 
 /**
- * One Gemini decision (TEST, Moose 2026-11-30). The top is for everyone: the pick, the model's number, the price, one
+ * One AI decision (TEST, Moose 2026-11-30; the public site never names the AI vendor). The top is for everyone: the pick, the model's number, the price, one
  * sentence of why, the news that matters and how solid the evidence is. Everything else sits behind "Research sources",
  * "Model details", "Market details", "Evidence against" and "Advanced analysis". Model numbers are teal, market numbers
- * blue; nothing on the card is a number Gemini made up (the refresh drops any claim it cannot source).
+ * blue; nothing on the card is a number the AI made up (the refresh drops any claim it cannot source).
  */
 const QUALITY: Record<CardData["quality"], { label: string; cls: string }> = {
   high: { label: "Strong evidence", cls: "border-good/40 text-good" },
@@ -87,7 +87,7 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
         </div>
         <div className="rounded-lg bg-navy-850 p-2.5">
           <dt className="text-xs text-faint">Price</dt>
-          <dd className={`mt-0.5 font-600 ${d.price == null ? "text-faint" : "text-market"}`}>{american(d.price) ?? "Not available"}</dd>
+          <dd className={`mt-0.5 font-600 ${d.price == null ? "text-faint" : "text-market"}`}>{d.priced ? american(d.price) ?? "Not captured" : "No sportsbook price"}</dd>
         </div>
       </dl>
 
@@ -116,6 +116,9 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
         <span className={`rounded-full border px-2.5 py-1 font-500 ${q.cls}`}>{q.label}</span>
         <span className="rounded-full border border-navy-700 px-2.5 py-1 text-mute">
           {d.agrees ? "Agrees with the model" : "Disagrees with the model"}
+        </span>
+        <span className={`rounded-full border px-2.5 py-1 ${d.priced ? "border-market/40 text-market" : "border-navy-600 text-faint"}`}>
+          {d.priced ? "Sportsbook price" : "Model-only: no sportsbook line"}
         </span>
         {d.risks[0] ? <span className="text-mute">Main risk: {d.risks[0]}</span> : null}
       </div>
@@ -150,6 +153,12 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
           </dl>
         </Fold>
         <Fold title="Market details">
+          {!d.priced ? (
+            <p className="text-mute">
+              No sportsbook line or price was available for this bet. {d.line != null ? `${d.line} is the model's own threshold, not a sportsbook line. ` : ""}
+              No profit or loss is counted for it.
+            </p>
+          ) : (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             <dt className="text-faint">Line</dt><dd className="text-market">{d.line ?? "Moneyline"}</dd>
             <dt className="text-faint">Price</dt><dd className="text-market">{american(d.price) ?? "Not captured at this line"}</dd>
@@ -158,10 +167,11 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
             <dt className="text-faint">Books</dt><dd>{d.priceBooks ?? "—"}</dd>
             <dt className="text-faint">Prices captured</dt><dd>{ptStamp(d.priceAt)}</dd>
           </dl>
-          <p className="mt-2 text-xs text-faint">Consensus of US sportsbooks from The Odds API. A price is never estimated.</p>
+          )}
+          <p className="mt-2 text-xs text-faint">Prices are the consensus of US sportsbooks from The Odds API. A price is never estimated.</p>
         </Fold>
         <Fold title="Evidence against" count={d.evidenceAgainst.length + d.risks.length}>
-          <Claims items={d.evidenceAgainst} sources={d.sources} empty="Gemini found nothing that points the other way." />
+          <Claims items={d.evidenceAgainst} sources={d.sources} empty="The AI found nothing that points the other way." />
           {d.risks.length ? (
             <>
               <p className="mt-2.5 text-xs text-faint">Risks</p>
@@ -170,21 +180,22 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
           ) : null}
         </Fold>
         <Fold title="Advanced analysis">
-          <p className="text-xs text-faint">Why Gemini likes it</p>
+          <p className="text-xs text-faint">Why the AI likes it</p>
           <Claims items={d.evidenceFor} sources={d.sources} empty="—" />
           {d.modelMissing ? (<><p className="mt-2.5 text-xs text-faint">What the model may be missing</p><p>{d.modelMissing}</p></>) : null}
           {d.adjustment && d.adjustment.direction !== "none" ? (
             <>
-              <p className="mt-2.5 text-xs text-faint">Gemini&apos;s view of the model&apos;s number (not validated, not used)</p>
+              <p className="mt-2.5 text-xs text-faint">The AI&apos;s view of the model&apos;s number (not validated, not used)</p>
               <p>
-                Thinks the chance should be {d.adjustment.direction}
-                {d.adjustment.probability != null ? ` (about ${pct(d.adjustment.probability)})` : ""}. {d.adjustment.reason}
+                Thinks the model is {d.adjustment.direction === "higher" ? "too low" : "too high"}
+                {d.adjustment.projection != null ? `; its own projection: ${Math.round(d.adjustment.projection)}` : ""}
+                {d.adjustment.probability != null ? `; its own chance: about ${pct(d.adjustment.probability)}` : ""}. {d.adjustment.reason}
               </p>
             </>
           ) : null}
           <p className="mt-2.5 text-xs text-faint">
-            Decided {ptStamp(d.decidedAt)}{d.versions && d.versions > 1 ? ` (latest of ${d.versions} decisions before the start)` : ""} by {d.geminiModel ?? "Gemini"}.
-            The model&apos;s probability is the calibrated number; Gemini&apos;s decision is recorded separately.
+            Decided {ptStamp(d.decidedAt)}{d.versions && d.versions > 1 ? ` (latest of ${d.versions} decisions before the start)` : ""} by Model Room AI.
+            The model&apos;s probability is the calibrated number; the AI&apos;s decision is recorded separately.
           </p>
         </Fold>
       </div>

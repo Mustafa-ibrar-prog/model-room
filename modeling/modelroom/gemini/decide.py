@@ -1,32 +1,39 @@
-"""Gemini-assisted decisions, recorded before games start (TEST, Moose 2026-11-30).
+"""Model Room AI decisions, recorded before games start (TEST, Moose 2026-11-30; direction correction the same day).
 
     python -m modelroom.gemini decide [--league nba,nfl]
 
-At each TEST refresh, per league: build the candidates (candidates.py), collect research (research.py), and ask Gemini
-ONE question covering every game in the window: which of these bets to Recommend, which to Pass or Reject, and why,
-citing the research items and the model data. Gemini is not asked for a number of picks; zero is a valid answer.
-The answer is checked (validate.py) and recorded:
+The statistical engines generate the data; the AI studies it, reads the research and makes the final decision on
+EVERY supported opportunity (candidates.py: every game line and every player-stat the active models publish, priced or
+model-only). Per refresh:
 
-  private R2   v1/gemini/<league>/runs/<YYYY-MM-DD>/run-<ts>.json   the whole run, write-once and read back: candidates
-                                                                    with the ORIGINAL model numbers and the sportsbook
-                                                                    prices, research items, Gemini's evaluations, notes
-               v1/gemini/<league>/latest.json                        pointer to the newest run (what the site shows)
-  public Git   preview-ledger/gemini_decisions_day_<date>.jsonl      one hash-chained line per decision, written before
-                                                                    its game starts: candidate, side, decision, rank,
-                                                                    evidence quality, the model's own side and chance,
-                                                                    and the SHA-256 + key of the private record. No
-                                                                    lines, prices or text (the repository is public).
+  1. For each game starting in the next WINDOW_H hours: one AI request with the game's model numbers, every player's
+     model inputs and recent games, every opportunity with BOTH sides (the model's chance for each, the price when a real
+     one exists), and the research for that game (research.py). The AI must return a decision for every opportunity:
+     recommend a side, or pass (with the side it leans to and why). Coverage is measured; anything it skips is recorded
+     as "not evaluated" (a pass), never guessed.
+  2. One more request ranks every current recommendation across the NBA and NFL slate together.
 
-A decision is never edited. When a later run (new injury news, a new price) changes it, a new line is written; the
-official decision for a bet is the last one recorded before its game started. A bet recommended earlier and not
-recommended in a later run gets a "withdrawn" line. Unchanged inputs since the last run -> no Gemini call at all.
-Nothing here changes a model, a projection or a published prediction.
+A game is asked again only when its inputs changed AND (it starts within REFRESH_SOON_H hours OR its last decision is
+older than REFRESH_STALE_H hours); at most MAX_CALLS_PER_RUN game requests per refresh and DAILY_CAP per Pacific day
+(a counter in the private bucket). A refused request (free quota) keeps the previous decision and stops the run's calls.
+
+Records (nothing is ever edited; a new decision is a new record):
+  private R2   v1/gemini/<league>/games/<date>/<game id>/run-<ts>.json   the whole game run: opportunities with the
+               ORIGINAL model numbers and prices, players' model inputs, research, the AI's evaluations, notes
+               v1/gemini/<league>/slate.json                              the newest decision for every game (the site)
+               v1/gemini/ranking.json                                     the cross-slate ranking
+  public Git   preview-ledger/gemini_decisions_day_<date>.jsonl          before each game: one commitment line per game
+               run (SHA-256 of the private record, counts) and one line per recommendation or withdrawal (side, model
+               chance, evidence quality). No lines, prices or text (the repository is public).
+Official decision for a bet = the last line recorded before its game started. Nothing here changes a model.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -39,75 +46,85 @@ from . import research as R
 from .validate import validate
 
 PT = ZoneInfo("America/Los_Angeles")
-WINDOW_H = {"nba": 30, "nfl": 30}
-MAX_CANDIDATES = 80
-TOP_BY_MODEL = 50
-VERSION = "gemini-decision-1"
+WINDOW_H = 30
+REFRESH_SOON_H = 6
+REFRESH_STALE_H = 3
+MAX_CALLS_PER_RUN = int(os.environ.get("MODELROOM_AI_MAX_CALLS", "16"))
+DAILY_CAP = int(os.environ.get("MODELROOM_AI_DAILY_CALLS", "500"))
+PARALLEL = 3
+VERSION = "ai-decision-2"
 PREFIX = "v1/gemini"
 
-SYSTEM = """You are Model Room's decision-maker for NBA and NFL bets. You decide which bets to recommend.
+SYSTEM = """You are Model Room's prediction analyst. You make the FINAL decision on every bet in one game.
 
-You receive:
-- CANDIDATES: bets with a real sportsbook line. Each has Model Room's statistical numbers (projection, the model's
-  chance for each side at that line, the no-vig market chance, edge = model minus market), the model's own pick and rank,
-  player context (recent games, minutes/targets, opponent defense) and the sportsbook price.
-- RESEARCH: items our pipeline collected (official injury report, ESPN injury and news, weather), each with an id (r1...),
-  source, time and status: confirmed / unconfirmed / conflicting / reported.
-- LESSONS: what past graded decisions showed (may be empty).
+Model Room's statistical engine is your foundation. For this game you get:
+- GAME: the model's projected score, margin, total, win chance, ratings, rest, injury adjustments, and the market lines.
+- PLAYERS: each player's model inputs (projected minutes, starter rate, usage freed by absences, teammates out,
+  opponent factors), recent games (minutes, snaps, targets, carries), season splits and the opponent's defense ranks.
+- OPPORTUNITIES (o1, o2, ...): every bet the model covers. For each: the market, the line, line_kind, the model's
+  projection and 80% range, the model's chance for BOTH sides (p_over/p_under or p_home/p_away), the price for each side
+  when a real sportsbook price exists, the player's last 10 values for that stat, and the model's own pick.
+  line_kind "book" = a real sportsbook line. line_kind "model_threshold" = the model's own threshold with NO sportsbook
+  price: Over means at least the line, Under means below it.
+- RESEARCH (r1, r2, ...): official injury report, ESPN injury and news items, weather, each with source, time and status:
+  confirmed / unconfirmed / conflicting / reported. "stale": true means old news; never treat it as current.
+- LESSONS: what earlier graded decisions showed (may be empty).
 
-How to decide:
-- Judge each bet yourself. You may agree with the model, disagree, pick the other side, or pick a bet the model ranked low.
-- Look for what the model may have missed: injuries and lineup changes, minutes restrictions, role changes, teammates
-  returning, back-to-backs, blowout risk, weather, misleading recent form, a market move with a credible reason.
-- Recommend only when several independent pieces of evidence point the same way and nothing important contradicts them.
-  Quality over quantity: zero, one or three recommendations are all fine. Never recommend to fill a quota.
-- Pass when evidence is thin, stale, unconfirmed or conflicting on something that matters. Reject when the evidence
-  points against the bet.
-- The model's probability is the calibrated number; you do not replace it. If you think it is wrong, say which way and
-  why in proposed_adjustment (a probability there is optional and will be treated as unvalidated).
-- A player listed Out on a confirmed source must never be recommended.
+Your job, for EVERY opportunity:
+- Judge both sides yourself. Do not just follow the model's pick. Ask: is the model over- or under-estimating this player?
+  Are the projected minutes or snaps believable given injuries, role changes, blowout risk, back-to-backs, coaching or
+  rotation news? Does the matchup change the outlook? Is recent form real or noise? Is the research confirmed or not?
+- Decide "recommend" (name the side) only when the evidence clearly and independently supports that side and nothing
+  important contradicts it. Otherwise "pass", still naming the side you lean to. Quality over quantity: most bets are
+  passes; zero recommendations in a game is normal. Never recommend a player listed Out on a confirmed source.
+- You may recommend a side the model does not pick, and a bet the model rates weakly, when the evidence supports it.
+- If you think the model's projection or probability is off, say which way in proposed_adjustment (a number there is
+  optional; it is recorded as unvalidated and never replaces the model's number).
 
-Rules for what you write:
-- Use ONLY the candidates and research given. Do not invent statistics, prices, probabilities, injuries, lineups,
-  quotes or sources. Every claim cites research ids and/or "model", "market" or "stats" (candidate data).
-- Every number you write must appear in the candidate data or in a research item you cite.
-- You cannot browse the web. If something important is unknown (e.g. tonight's lineup not announced), say so.
-- Plain, short sentences a sports fan understands. No hype, no guarantees.
-- Return an evaluation for EVERY candidate with model_rank 1 to 15, and for any other candidate you recommend or reject.
-  Each evaluation names the side you considered (selection) even when you pass or reject. Unmentioned candidates count
-  as Pass. Give each evaluation at least one evidence_for or evidence_against claim with citations.
-- rank: 1 = your strongest recommendation across all games."""
+Writing rules:
+- Use ONLY the data and research given. Never invent statistics, prices, probabilities, injuries, lineups or sources.
+  Every number you write must appear in the data or in a research item you cite. You cannot browse the web; if
+  something important is unknown (for example tonight's starting lineup), say so and lower your confidence.
+- reason: one short plain sentence for every opportunity.
+- For each recommend: summary (2 sentences max), evidence_for and evidence_against (each claim cites research ids
+  and/or "model", "stats", "market"), risks, and what the model may be missing.
+- quality: how solid the evidence is (high / medium / low).
+Return exactly one evaluation per opportunity id."""
 
 CLAIM = {"type": "object", "properties": {"text": {"type": "string"}, "cites": {"type": "array", "items": {"type": "string"}}}, "required": ["text", "cites"]}
 SCHEMA = {
     "type": "object",
     "properties": {
-        "slate_notes": {"type": "string"},
+        "game_notes": {"type": "string"},
         "information_gaps": {"type": "array", "items": {"type": "string"}},
         "evaluations": {"type": "array", "items": {
             "type": "object",
             "properties": {
-                "candidate_id": {"type": "string"},
-                "decision": {"type": "string", "enum": ["recommend", "pass", "reject"]},
-                "selection": {"type": "string", "enum": ["home", "away", "over", "under"]},
-                "rank": {"type": "integer"},
-                "evidence_quality": {"type": "string", "enum": ["high", "medium", "low"]},
+                "o": {"type": "string"},
+                "decision": {"type": "string", "enum": ["recommend", "pass"]},
+                "side": {"type": "string", "enum": ["home", "away", "over", "under"]},
+                "quality": {"type": "string", "enum": ["high", "medium", "low"]},
+                "reason": {"type": "string"},
                 "summary": {"type": "string"},
                 "evidence_for": {"type": "array", "items": CLAIM},
                 "evidence_against": {"type": "array", "items": CLAIM},
-                "research_findings": {"type": "array", "items": CLAIM},
                 "risks": {"type": "array", "items": {"type": "string"}},
                 "model_missing": {"type": "string"},
-                "disagrees_with_model": {"type": "boolean"},
                 "proposed_adjustment": {"type": "object", "properties": {
                     "direction": {"type": "string", "enum": ["higher", "lower", "none"]},
-                    "probability": {"type": "number"}, "reason": {"type": "string"}}, "required": ["direction", "reason"]},
+                    "projection": {"type": "number"}, "probability": {"type": "number"}, "reason": {"type": "string"}}, "required": ["direction"]},
             },
-            "required": ["candidate_id", "decision", "selection", "evidence_quality", "summary", "evidence_for", "evidence_against", "risks"],
+            "required": ["o", "decision", "side", "quality", "reason"],
         }},
     },
     "required": ["evaluations"],
 }
+
+RANK_SYSTEM = """You rank Model Room's current recommendations across the whole NBA and NFL slate, strongest first.
+Strongest = the most independent, confirmed evidence for the side, the fewest unresolved risks, and the clearest reason
+the model's view (and the market's, when there is a price) should hold. Use only the information given. Return every id
+exactly once in "order"."""
+RANK_SCHEMA = {"type": "object", "properties": {"order": {"type": "array", "items": {"type": "string"}}, "notes": {"type": "string"}}, "required": ["order"]}
 
 
 def _h(x) -> str:
@@ -129,140 +146,229 @@ def _store():
     return from_env()
 
 
+def _get_json(reader, key: str):
+    try:
+        return json.loads(reader.get(key))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def prop_views(reader, league: str, dates: list[str]) -> dict[str, dict]:
     from modelroom.archive import market_snapshots as MS
     pre = MS.PREFIX if league == "nba" else MS.NFL_PREFIX
     out = {}
     for d in dates:
         lat = MS.read_latest(reader, d, pre)
-        if lat:
-            try:
-                out[d] = json.loads(reader.get(lat["view"]))
-            except Exception:  # noqa: BLE001
-                pass
+        v = _get_json(reader, lat["view"]) if lat else None
+        if v:
+            out[d] = v
     return out
 
 
 def game_lines_view(reader, league: str) -> dict | None:
-    try:
-        p = json.loads(reader.get(f"v1/market-snapshots/{league}/game-lines/latest.json"))
-        return json.loads(reader.get(p["view"]))
-    except Exception:  # noqa: BLE001
-        return None
-
-
-def trim(cands: list[dict]) -> list[dict]:
-    """Everything the model ranks in its top TOP_BY_MODEL, then an even spread of the rest (so Gemini also sees bets
-    the model did not rank highly), at most MAX_CANDIDATES. Game lines are always kept."""
-    games = [c for c in cands if c["kind"] == "game"]
-    props = sorted([c for c in cands if c["kind"] == "prop"], key=lambda c: c["model_rank"])
-    room = max(0, MAX_CANDIDATES - len(games))
-    if len(props) <= room:
-        return games + props
-    top, rest = props[: min(TOP_BY_MODEL, room)], props[min(TOP_BY_MODEL, room):]
-    k = room - len(top)
-    step = max(1, len(rest) // max(1, k))
-    return games + top + rest[::step][:k]
+    p = _get_json(reader, f"v1/market-snapshots/{league}/game-lines/latest.json")
+    return _get_json(reader, p["view"]) if p else None
 
 
 def lessons(reader, league: str, now: datetime) -> list[str]:
-    """The last two weeks' review patterns (written by grade.py after games are graded). Words only, never numbers
-    that change a probability."""
-    out = []
-    try:
-        hist = json.loads(reader.get(f"{PREFIX}/{league}/history.json"))
-    except Exception:  # noqa: BLE001
-        return out
+    """Recent review patterns and the record by evidence quality (words and counts only; nothing that changes a probability)."""
+    hist = _get_json(reader, f"{PREFIX}/{league}/history.json") if reader else None
+    if not hist:
+        return []
     cut = (now - timedelta(days=14)).date().isoformat()
-    for r in hist.get("reviews", []):
-        if r.get("date", "") >= cut:
-            out += [p for p in r.get("patterns", [])][:3]
+    out = [p for r in hist.get("reviews", []) if r.get("date", "") >= cut for p in r.get("patterns", [])][-6:]
     s = (hist.get("summary") or {}).get("by_confidence") or {}
     for q in ("high", "medium", "low"):
         x = s.get(q)
         if x and x.get("graded"):
-            out.append(f"Graded so far at {q} evidence quality: {x['hit']}-{x['miss']}" + (f" ({x['push']} push)" if x.get("push") else ""))
+            out.append(f"Graded so far at {q} quality: {x['win']} won, {x['loss']} lost")
     return out[:10]
 
 
+# ------------------------------------------------------------------------------------------------ building the slate
 def build(league: str, now: datetime, reader) -> dict:
     board = _load(f"{league}.json")
     props_board = _load(f"{league}_props.json")
     evidence = _load(f"evidence_{league}.json")
     injuries = _load(f"injuries_live_{league}.json")
-    end = now + timedelta(hours=WINDOW_H[league])
-    games = [{"game_id": str(g["game_id"]), "start_time": g["start_time"], "home": g["home"]["abbr"], "away": g["away"]["abbr"]}
+    end = now + timedelta(hours=WINDOW_H)
+    games = [{"game_id": str(g["game_id"]), "start_time": g["start_time"], "home": g["home"]["abbr"], "away": g["away"]["abbr"],
+              "home_name": g["home"].get("name"), "away_name": g["away"].get("name")}
              for g in board.get("upcoming", []) if g.get("start_time") and now < datetime.fromisoformat(g["start_time"]) <= end]
-    gids = {g["game_id"] for g in games}
     if not games:
-        return {"games": [], "candidates": [], "research": None}
+        return {"games": [], "candidates": [], "players": {}, "research": None, "model_versions": {}}
+    gids = {g["game_id"] for g in games}
     dates = sorted({datetime.fromisoformat(g["start_time"]).astimezone(PT).date().isoformat() for g in games})
     gl = game_lines_view(reader, league) if reader else None
     cands = [c for c in C.game_candidates(league, board, gl, now) if c["game_id"] in gids]
-    pv = prop_views(reader, league, dates) if reader else {}
-    cands += [c for c in C.prop_candidates(league, props_board, pv, evidence, now) if c["game_id"] in gids]
+    props, players = C.prop_candidates(league, props_board, prop_views(reader, league, dates) if reader else {}, evidence, now)
+    cands += [c for c in props if c["game_id"] in gids]
     C.model_rank(cands)
-    cands = trim(cands)
     names = {c["player"] for c in cands if c["kind"] == "prop"}
-    team_names = {g[k]["name"] for g in board.get("upcoming", []) if str(g["game_id"]) in gids for k in ("home", "away") if g[k].get("name")}
+    team_names = {g[k] for g in games for k in ("home_name", "away_name") if g.get(k)}
     res = R.collect(league, games, injuries, evidence, names, team_names, now)
-    return {"games": games, "candidates": cands, "research": res, "model_versions": {"games": (board.get("model") or {}).get("version"),
-            "props": (props_board.get("model") or {}).get("version")}}
+    return {"games": games, "candidates": cands, "players": players, "research": res,
+            "model_versions": {"games": (board.get("model") or {}).get("version"), "props": (props_board.get("model") or {}).get("version")}}
 
 
-def _pack(league: str, b: dict, les: list[str]) -> str:
-    def c_view(c):
-        x = {k: v for k, v in c.items() if k not in ("league", "price_source", "start_time")}
-        x["start_pt"] = datetime.fromisoformat(c["start_time"]).astimezone(PT).strftime("%a %-I:%M %p PT")
-        x["price_books"] = c["price_source"].get("books")
-        return x
-    research = [{k: v for k, v in it.items() if k not in ("retrieved",) and v not in (None, [], "")} for it in b["research"]["items"]]
-    return json.dumps({"league": league.upper(), "now_utc": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-                       "CANDIDATES": [c_view(c) for c in b["candidates"]], "RESEARCH": research, "RESEARCH_ERRORS": b["research"]["errors"],
-                       "LESSONS": les}, separators=(",", ":"), default=str)
+def game_research(items: list[dict], g: dict, names: set[str]) -> list[dict]:
+    teams = {g["home"], g["away"]}
+    tn = {g.get("home_name"), g.get("away_name")} - {None}
+    out = [it for it in items if it.get("game_id") == g["game_id"] or it.get("team") in teams or it.get("player") in names
+           or any(p in names for p in it.get("players") or []) or any(t in tn for t in it.get("teams") or [])]
+    return [{**it, "id": f"r{i}"} for i, it in enumerate(out, 1)]
 
 
-def _last_run(reader, league: str) -> dict | None:
-    try:
-        p = json.loads(reader.get(f"{PREFIX}/{league}/latest.json"))
-        return json.loads(reader.get(p["run"]))
-    except Exception:  # noqa: BLE001
-        return None
+def _opp_view(c: dict, oid: str) -> dict:
+    s = c["sides"]
+    x = {"o": oid, "market": c["market"], "line": c["line"], "line_kind": c.get("line_kind"), "model_pick": c.get("model_pick")}
+    if c["kind"] == "prop":
+        m, ctx = c["model"], c.get("context") or {}
+        x.update({"player": c["player_id"], "proj": m.get("mean"), "median": m.get("median"), "range80": m.get("range_80"), "support": m.get("support"),
+                  "p_over": s["over"]["model_prob"], "p_under": s["under"]["model_prob"], "push": s["over"].get("push_prob") or None,
+                  "l10": ctx.get("last10_values"), "l5_avg": ctx.get("last5_avg"), "l10_avg": ctx.get("last10_avg"), "season_avg": ctx.get("season_avg"),
+                  "l10_over_line": ctx.get("last10_over_line")})
+        if c.get("line_kind") == "book":
+            x.update({"price_over": s["over"]["price"], "price_under": s["under"]["price"], "mkt_over": s["over"]["market_prob_novig"]})
+    else:
+        a, b = ("home", "away") if c["market"] != "total" else ("over", "under")
+        x.update({f"p_{a}": s[a]["model_prob"], f"p_{b}": s[b]["model_prob"], f"price_{a}": s[a]["price"], f"price_{b}": s[b]["price"],
+                  f"mkt_{a}": s[a]["market_prob_novig"]})
+    return {k: v for k, v in x.items() if v is not None}
 
 
-def public_rows(run: dict, key: str, sha: str, prior_recommended: set[str]) -> list[dict]:
-    """One public ledger line per explicit decision, plus 'withdrawn' for earlier recommendations dropped now."""
-    cands = {c["id"]: c for c in run["candidates"]}
-    rows, mentioned = [], set()
-    for e in run["evaluations"]:
-        c = cands[e["candidate_id"]]
-        mentioned.add(c["id"])
-        sel = e.get("selection")
-        rows.append(_row(run, c, e["decision"], sel, e.get("rank"), e["evidence_quality"], key, sha, e))
-    for cid in prior_recommended - mentioned:
-        if cid in cands:
-            rows.append(_row(run, cands[cid], "withdrawn", None, None, None, key, sha, {"candidate_id": cid}))
-    return rows
+def game_pack(league: str, g: dict, cands: list[dict], players: dict, research: list[dict], les: list[str], now: datetime) -> tuple[str, dict]:
+    ids = {f"o{i}": c["id"] for i, c in enumerate(cands, 1)}
+    rev = {v: k for k, v in ids.items()}
+    gl = next((c for c in cands if c["kind"] == "game"), None)
+    pids = sorted({c["player_id"] for c in cands if c["kind"] == "prop"})
+    pack = {"league": league.upper(), "now_utc": now.isoformat(timespec="minutes"),
+            "GAME": {"game": f"{g['away']} @ {g['home']}", "start_pt": datetime.fromisoformat(g["start_time"]).astimezone(PT).strftime("%a %-I:%M %p PT"),
+                     "model": gl["model"] if gl else None},
+            "PLAYERS": {p: players.get(p) for p in pids},
+            "OPPORTUNITIES": [_opp_view(c, rev[c["id"]]) for c in cands],
+            "RESEARCH": [{k: v for k, v in it.items() if k not in ("retrieved", "game_id") and v not in (None, [], "")} for it in research],
+            "LESSONS": les}
+    return json.dumps(pack, separators=(",", ":"), default=str), ids
 
 
-def _row(run, c, decision, sel, rank, quality, key, sha, e) -> dict:
+def _to_eval(raw: dict, ids: dict) -> dict:
+    """The compact answer (o-ids) in the validator's shape."""
+    out = []
+    for e in (raw or {}).get("evaluations", []) or []:
+        out.append({"candidate_id": ids.get(e.get("o"), f"?{e.get('o')}"), "decision": e.get("decision"), "selection": e.get("side"),
+                    "evidence_quality": e.get("quality"), "reason": e.get("reason"), "summary": e.get("summary"),
+                    "evidence_for": e.get("evidence_for"), "evidence_against": e.get("evidence_against"), "risks": e.get("risks"),
+                    "model_missing": e.get("model_missing"), "proposed_adjustment": e.get("proposed_adjustment")})
+    return {"evaluations": out}
+
+
+# ------------------------------------------------------------------------------------------------ public ledger
+def _row(league, run_at, model, c, decision, sel, quality, key, sha, e) -> dict:
     side = c["sides"].get(sel) if sel else None
-    body = {"candidate": c["id"], "decision": decision, "selection": sel, "run": run["run_at"]}
-    return {"game_id": c["id"], "model_version": f"{VERSION}/{run.get('gemini_model') or 'none'}", "inputs_hash": _h(e)[:16], "params_hash": _h(body)[:16],
-            "generated_at": run["run_at"], "game_start": c["start_time"], "league": c["league"], "event_game_id": c["game_id"],
-            "market": c["market"], "kind": c["kind"], "player": c.get("player"), "team": c.get("team"), "game": c["game"],
-            "decision": decision, "selection": sel, "rank": rank, "evidence_quality": quality,
-            "model_side_prob": None if not side else side.get("model_prob"), "model_pick": c.get("model_pick"), "model_rank": c.get("model_rank"),
+    body = {"candidate": c["id"], "decision": decision, "selection": sel, "run": run_at}
+    return {"game_id": c["id"], "model_version": f"{VERSION}/{model or 'none'}", "inputs_hash": _h(e)[:16], "params_hash": _h(body)[:16],
+            "generated_at": run_at, "game_start": c["start_time"], "league": league, "kind": c["kind"], "event_game_id": c["game_id"],
+            "market": c["market"], "line_kind": c.get("line_kind"), "player": c.get("player"), "team": c.get("team"), "game": c["game"],
+            "decision": decision, "selection": sel, "evidence_quality": quality,
+            "model_side_prob": None if not side else side.get("model_prob"), "model_pick": c.get("model_pick"),
             "agrees_with_model": None if not sel else sel == c.get("model_pick"), "private_key": key, "private_sha256": sha}
 
 
-def official(rows: list[dict], now: datetime | None = None) -> dict[str, dict]:
-    """Last public decision recorded before each bet's game started (the official one)."""
+def game_rows(league: str, g: dict, run: dict, key: str, sha: str, prior_recommended: set[str]) -> list[dict]:
+    cands = {c["id"]: c for c in run["candidates"]}
+    recs = [e for e in run["evaluations"] if e["decision"] == "recommend"]
+    rows = [{"game_id": f"gamerun|{league}|{g['game_id']}", "model_version": f"{VERSION}/{run.get('ai_model') or 'none'}", "inputs_hash": sha[:16],
+             "params_hash": run["run_at"], "generated_at": run["run_at"], "game_start": g["start_time"], "league": league, "kind": "game_run",
+             "event_game_id": g["game_id"], "game": f"{g['away']} @ {g['home']}", "decision": "evaluated", "opportunities": len(run["candidates"]),
+             "evaluated": run["coverage"]["evaluated"], "recommended": len(recs), "private_key": key, "private_sha256": sha}]
+    for e in recs:
+        rows.append(_row(league, run["run_at"], run.get("ai_model"), cands[e["candidate_id"]], "recommend", e["selection"], e["evidence_quality"], key, sha, e))
+    now_rec = {e["candidate_id"] for e in recs}
+    for cid in sorted(prior_recommended - now_rec):
+        if cid in cands:
+            rows.append(_row(league, run["run_at"], run.get("ai_model"), cands[cid], "withdrawn", None, None, key, sha, {"candidate_id": cid}))
+    return rows
+
+
+def official(rows: list[dict]) -> dict[str, dict]:
+    """Last recommendation / withdrawal line recorded before each bet's game started (the official decision)."""
     out: dict[str, dict] = {}
     for r in sorted(rows, key=lambda r: r["generated_at"]):
+        if r.get("kind") == "game_run":
+            continue
         if r["generated_at"] < r["game_start"]:
             out[r["game_id"]] = r
     return out
+
+
+# ------------------------------------------------------------------------------------------------ one game
+def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: list[dict], les: list[str], now: datetime) -> dict:
+    names = {c["player"] for c in cands if c["kind"] == "prop"}
+    research = game_research(items, g, names)
+    pack, ids = game_pack(league, g, cands, players, research, les, now)
+    o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)
+    cmap = {c["id"]: c for c in cands}
+    pl = {p: players.get(p) for p in {c.get("player_id") for c in cands} if p}
+    evals, notes = validate(_to_eval(o.json, ids), cmap, research, pl) if o.ok else ([], [])
+    got = {e["candidate_id"] for e in evals}
+    missing = [cid for cid in cmap if cid not in got]
+    for cid in missing:
+        c = cmap[cid]
+        evals.append({"candidate_id": cid, "decision": "pass", "selection": None, "evidence_quality": "low", "summary": "", "reason": "",
+                      "evidence_for": [], "evidence_against": [], "research_findings": [], "risks": [], "model_missing": "",
+                      "disagrees_with_model": False, "rank": None, "not_evaluated": True,
+                      "proposed_adjustment": {"direction": "none", "probability": None, "projection": None, "reason": "", "validated": False}})
+    for e in evals:
+        c = cmap[e["candidate_id"]]
+        e["disagrees_with_model"] = bool(e["selection"]) and e["selection"] != c.get("model_pick")
+    by_kind = {}
+    for c in cands:
+        k = "game_line" if c["kind"] == "game" else c["market"]
+        d = by_kind.setdefault(k, {"opportunities": 0, "evaluated": 0, "recommended": 0})
+        d["opportunities"] += 1
+    for e in evals:
+        c = cmap[e["candidate_id"]]
+        d = by_kind["game_line" if c["kind"] == "game" else c["market"]]
+        d["evaluated"] += not e.get("not_evaluated")
+        d["recommended"] += e["decision"] == "recommend"
+    return {"league": league, "version": VERSION, "game": g, "run_at": now.isoformat(timespec="seconds"),
+            "status": "ok" if o.ok else f"unavailable: {o.reason}", "ai_model": o.model or None, "usage": o.usage, "latency_s": o.latency_s,
+            "web_search": "on" if client.search_enabled() else "off", "candidates": cands, "players": pl, "research": research,
+            "lessons": les, "evaluations": evals, "game_notes": ((o.json or {}).get("game_notes") or "")[:600] if o.ok else "",
+            "information_gaps": [str(x)[:300] for x in ((o.json or {}).get("information_gaps") or [])][:8] if o.ok else [],
+            "validator_notes": notes,
+            "coverage": {"opportunities": len(cands), "evaluated": len(cands) - len(missing), "not_evaluated": len(missing),
+                         "both_sides_have_model_chances": sum(1 for c in cands if all(v.get("model_prob") is not None for v in c["sides"].values())),
+                         "priced": sum(1 for c in cands if any(v.get("price") is not None for v in c["sides"].values())), "by_market": by_kind},
+            "pack_chars": len(pack)}
+
+
+def input_hash(g: dict, cands: list[dict], players: dict, items: list[dict], les: list[str]) -> str:
+    names = {c["player"] for c in cands if c["kind"] == "prop"}
+    research = game_research(items, g, names)
+    return _h({"c": [[c["id"], c["line"], {k: [round(v["model_prob"] or 0, 3), v.get("price")] for k, v in c["sides"].items()}] for c in cands],
+               "p": {p: (players.get(p) or {}).get("injury_status") for p in sorted({c.get("player_id") for c in cands if c.get("player_id")})},
+               "r": sorted([it.get("text", ""), it.get("status"), it.get("published")] for it in research), "l": les})
+
+
+# ------------------------------------------------------------------------------------------------ the run
+def _usage(reader, store, now: datetime, add: int = 0) -> int:
+    key = f"{PREFIX}/usage/{now.astimezone(PT).date().isoformat()}.json"
+    n = (_get_json(reader, key) or {}).get("requests", 0)
+    if add and store is not None:
+        store.put(key, json.dumps({"requests": n + add, "updated_at": now.isoformat(timespec="seconds")}).encode())
+    return n + add
+
+
+def due(prev: dict | None, h: str, g: dict, now: datetime) -> bool:
+    if not prev or prev.get("status") != "ok":
+        return True
+    if prev.get("input_hash") == h:
+        return False
+    soon = datetime.fromisoformat(g["start_time"]) - now <= timedelta(hours=REFRESH_SOON_H)
+    stale = now - datetime.fromisoformat(prev["run_at"]) >= timedelta(hours=REFRESH_STALE_H)
+    return soon or stale
 
 
 def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=None, write: bool = True) -> dict:
@@ -270,58 +376,141 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
     now = now or datetime.now(timezone.utc)
     reader = reader if reader is not None else _reader()
     store = store if store is not None else (_store() if write else None)
-    out = {}
     pub = ledger_path("gemini_decisions")
     pub_rows = ledger.read_series(pub)
+    off = official(pub_rows)
+    used = _usage(reader, None, now)
+    out: dict = {}
+    stop = False
     for lg in leagues:
         b = build(lg, now, reader)
+        prev_slate = _get_json(reader, f"{PREFIX}/{lg}/slate.json") or {"games": {}}
         if not b["candidates"]:
-            out[lg] = {"status": "no candidates", "games": len(b["games"])}
+            out[lg] = {"status": "no games in the window", "games": len(b["games"])}
+            if write:
+                store.put(f"{PREFIX}/{lg}/slate.json", json.dumps({"league": lg, "updated_at": now.isoformat(timespec="seconds"), "games": {}}).encode())
             continue
         les = lessons(reader, lg, now)
-        pack = _pack(lg, b, les)
-        in_hash = _h({"c": [{k: c[k] for k in ("id", "line", "sides")} for c in b["candidates"]],
-                      "r": [{k: it.get(k) for k in ("text", "status", "published")} for it in b["research"]["items"]], "l": les})
-        last = _last_run(reader, lg)
-        if last and last.get("input_hash") == in_hash and last.get("status") == "ok":
-            out[lg] = {"status": "unchanged since the last run: no Gemini call", "candidates": len(b["candidates"])}
-            continue
-        o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=12000)
-        cmap = {c["id"]: c for c in b["candidates"]}
-        evals, notes = validate(o.json if o.ok else {}, cmap, b["research"]["items"]) if o.ok else ([], [])
-        run_rec = {"league": lg, "version": VERSION, "run_at": now.isoformat(timespec="seconds"), "status": "ok" if o.ok else f"unavailable: {o.reason}",
-                   "gemini_model": o.model or None, "usage": o.usage, "latency_s": o.latency_s, "input_hash": in_hash,
-                   "web_search": "on" if client.search_enabled() else "off", "grounding": o.grounding,
-                   "model_versions": b["model_versions"], "games": b["games"], "candidates": b["candidates"], "research": b["research"],
-                   "lessons": les, "evaluations": evals, "slate_notes": (o.json or {}).get("slate_notes", "")[:800] if o.ok else "",
-                   "information_gaps": [str(x)[:300] for x in ((o.json or {}).get("information_gaps") or [])][:10] if o.ok else [],
-                   "validator_notes": notes}
-        must = {c["id"] for c in b["candidates"] if c.get("model_rank", 99) <= 15}
-        missing = must - {e["candidate_id"] for e in evals}
-        if o.ok and missing:
-            notes.append(f"Gemini did not evaluate {len(missing)} of the model's top {len(must)} bets (they count as Pass)")
-            run_rec["validator_notes"] = notes
-        summary = {"status": run_rec["status"], "model": o.model, "candidates": len(b["candidates"]), "research_items": len(b["research"]["items"]),
-                   "research_errors": len(b["research"]["errors"]), "recommended": sum(e["decision"] == "recommend" for e in evals),
-                   "evaluated": len(evals), "validator_notes": len(notes), "tokens": o.usage}
-        if not write:
-            out[lg] = {**summary, "run": run_rec}
-            continue
-        body = json.dumps(run_rec, sort_keys=True, separators=(",", ":"), default=str).encode()
-        day = now.astimezone(PT).date().isoformat()
-        key = f"{PREFIX}/{lg}/runs/{day}/run-{MS.stamp(now)}.json"
-        put = MS.put_verified(store, reader, key, body)
-        if o.ok:
-            store.put(f"{PREFIX}/{lg}/latest.json", json.dumps({"run": key, "sha256": put["sha256"], "run_at": run_rec["run_at"]}).encode())
-            prior = {gid for gid, r in official([r for r in pub_rows if r.get("league") == lg]).items() if r["decision"] == "recommend" and r["game_start"] > run_rec["run_at"]}
-            rows = public_rows(run_rec, key, put["sha256"], prior)
-            res = ledger.append_daily(pub, now, rows)
-            summary["public_lines"] = res.appended
-        else:
-            # keep showing the last good run; this failed attempt is still kept privately for the audit trail
-            store.put(f"{PREFIX}/{lg}/last_attempt.json", json.dumps({"run": key, "status": run_rec["status"], "run_at": run_rec["run_at"]}).encode())
+        by_game = {}
+        for c in b["candidates"]:
+            by_game.setdefault(c["game_id"], []).append(c)
+        todo, hashes = [], {}
+        for g in sorted(b["games"], key=lambda g: g["start_time"]):
+            cands = by_game.get(g["game_id"]) or []
+            if not cands:
+                continue
+            hashes[g["game_id"]] = input_hash(g, cands, b["players"], b["research"]["items"], les)
+            if due(prev_slate["games"].get(g["game_id"]), hashes[g["game_id"]], g, now):
+                todo.append(g)
+        room = max(0, min(MAX_CALLS_PER_RUN, DAILY_CAP - used))
+        skipped_cap = todo[room:]
+        todo = [] if stop else todo[:room]
+        results: dict[str, dict] = {}
+        if todo:
+            with ThreadPoolExecutor(PARALLEL) as ex:
+                futs = {g["game_id"]: ex.submit(decide_game, lg, g, by_game[g["game_id"]], b["players"], b["research"]["items"], les, now) for g in todo}
+                results = {gid: f.result() for gid, f in futs.items()}
+        used += len(results)
+        slate = {"league": lg, "updated_at": now.isoformat(timespec="seconds"), "research_errors": b["research"]["errors"],
+                 "model_versions": b["model_versions"], "games": {}}
+        summary = {"games": len(by_game), "asked": len(results), "unchanged": len(by_game) - len(todo) - len(skipped_cap), "over_cap": len(skipped_cap),
+                   "opportunities": len(b["candidates"]), "research_items": len(b["research"]["items"]), "research_errors": len(b["research"]["errors"])}
+        cov = {"opportunities": 0, "evaluated": 0, "recommended": 0, "failed_games": 0, "models": set(), "by_market": {}}
+        for g in b["games"]:
+            gid = g["game_id"]
+            if gid not in by_game:
+                continue
+            r = results.get(gid)
+            if r is None:                              # unchanged or over the cap: keep the newest earlier decision
+                if gid in prev_slate["games"]:
+                    slate["games"][gid] = prev_slate["games"][gid]
+                continue
+            r["input_hash"] = hashes[gid]
+            if r["status"] != "ok":
+                cov["failed_games"] += 1
+                if "quota" in r["status"]:
+                    stop = True
+                if gid in prev_slate["games"]:
+                    slate["games"][gid] = prev_slate["games"][gid]
+                if write:
+                    day = now.astimezone(PT).date().isoformat()
+                    MS.put_verified(store, reader, f"{PREFIX}/{lg}/games/{day}/{gid}/attempt-{MS.stamp(now)}.json",
+                                    json.dumps({k: r[k] for k in ("run_at", "status", "ai_model", "latency_s")}).encode())
+                continue
+            cov["opportunities"] += r["coverage"]["opportunities"]
+            cov["evaluated"] += r["coverage"]["evaluated"]
+            cov["recommended"] += sum(e["decision"] == "recommend" for e in r["evaluations"])
+            cov["models"].add(r["ai_model"])
+            for k, v in r["coverage"]["by_market"].items():
+                d = cov["by_market"].setdefault(k, {"opportunities": 0, "evaluated": 0, "recommended": 0})
+                for kk in d:
+                    d[kk] += v[kk]
+            if not write:
+                slate["games"][gid] = r
+                continue
+            body = json.dumps(r, sort_keys=True, separators=(",", ":"), default=str).encode()
+            day = now.astimezone(PT).date().isoformat()
+            key = f"{PREFIX}/{lg}/games/{day}/{gid}/run-{MS.stamp(now)}.json"
+            put = MS.put_verified(store, reader, key, body)
+            slate["games"][gid] = {**r, "private_key": key, "private_sha256": put["sha256"]}
+            prior = {cid for cid, x in off.items() if x.get("league") == lg and x.get("event_game_id") == gid and x["decision"] == "recommend"}
+            res = ledger.append_daily(pub, now, game_rows(lg, g, r, key, put["sha256"], prior))
+            summary["public_lines"] = summary.get("public_lines", 0) + res.appended
+        summary["coverage_this_run"] = {**{k: v for k, v in cov.items() if k != "models"}, "models": sorted(m for m in cov["models"] if m)}
+        if write:
+            store.put(f"{PREFIX}/{lg}/slate.json", json.dumps(slate, sort_keys=True, separators=(",", ":"), default=str).encode())
         out[lg] = summary
+        out[f"_{lg}_slate"] = slate
+    if write:
+        asked = sum(out[lg].get("asked", 0) for lg in leagues if isinstance(out.get(lg), dict))
+        if asked:
+            _usage(reader, store, now, add=asked)
+    out["ranking"] = rank(out, leagues, now, reader, store, write) if not stop else {"status": "skipped: quota"}
+    for lg in leagues:
+        out.pop(f"_{lg}_slate", None)
     return out
+
+
+def current_recs(slate: dict, now: datetime) -> list[dict]:
+    out = []
+    for gid, r in (slate.get("games") or {}).items():
+        cmap = {c["id"]: c for c in r.get("candidates", [])}
+        for e in r.get("evaluations", []):
+            c = cmap.get(e["candidate_id"])
+            if e["decision"] == "recommend" and c and datetime.fromisoformat(c["start_time"]) > now:
+                out.append((c, e))
+    return out
+
+
+def rank(out: dict, leagues, now: datetime, reader, store, write: bool) -> dict:
+    """Across BOTH leagues: a league not refreshed in this run contributes its stored slate."""
+    slates = {lg: out.get(f"_{lg}_slate") or (_get_json(reader, f"{PREFIX}/{lg}/slate.json") if reader else None) or {} for lg in ("nba", "nfl")}
+    recs = [x for lg in ("nba", "nfl") for x in current_recs(slates[lg], now)]
+    if not recs:
+        if write:
+            store.put(f"{PREFIX}/ranking.json", json.dumps({"updated_at": now.isoformat(timespec="seconds"), "order": []}).encode())
+        return {"status": "no recommendations", "n": 0}
+    sig = _h(sorted([c["id"], e["selection"], e["evidence_quality"]] for c, e in recs))
+    prev = _get_json(reader, f"{PREFIX}/ranking.json") if reader else None
+    if prev and prev.get("signature") == sig:
+        return {"status": "unchanged", "n": len(recs)}
+    ids = {f"k{i}": c["id"] for i, (c, _) in enumerate(recs, 1)}
+    pack = [{"id": f"k{i}", "league": c["league"], "game": c["game"], "bet": f"{c.get('player') or ''} {c['market']} {e['selection']} {c['line'] if c['line'] is not None else ''}".strip(),
+             "line_kind": c.get("line_kind"), "model_chance": c["sides"][e["selection"]]["model_prob"], "price": c["sides"][e["selection"]].get("price"),
+             "quality": e["evidence_quality"], "summary": e.get("summary") or e.get("reason"), "for": [x["text"] for x in e["evidence_for"]][:3],
+             "against": [x["text"] for x in e["evidence_against"]][:3], "risks": e.get("risks", [])[:2]} for i, (c, e) in enumerate(recs, 1)]
+    o = client.generate_json(RANK_SYSTEM, json.dumps({"recommendations": pack}, default=str), RANK_SCHEMA, max_tokens=2000)
+    order = []
+    if o.ok:
+        order = list(dict.fromkeys(ids[k] for k in (o.json or {}).get("order", []) if k in ids))
+    order += [cid for cid in ids.values() if cid not in order]                 # anything the ranking left out goes last, in model order
+    res = {"updated_at": now.isoformat(timespec="seconds"), "signature": sig, "status": "ok" if o.ok else f"unavailable: {o.reason}",
+           "ai_model": o.model or None, "order": order, "notes": ((o.json or {}).get("notes") or "")[:400] if o.ok else ""}
+    if write:
+        store.put(f"{PREFIX}/ranking.json", json.dumps(res).encode())
+        if o.ok:
+            _usage(reader, store, now, add=1)
+    return {"status": res["status"], "n": len(order)}
 
 
 def main(argv=None) -> int:
