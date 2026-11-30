@@ -31,7 +31,7 @@ const ICON: Record<string, React.ReactNode> = {
   "/nfl-props": PERSON,
   "/nba": BALL,
   "/nfl": FOOTBALL,
-  "/pick-of-the-day": <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 16.6 6.6 19.6l1.2-6.1L3.3 9.3l6.1-.7z" />,
+  "/picks": <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 16.6 6.6 19.6l1.2-6.1L3.3 9.3l6.1-.7z" />,
   "/performance": <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />,
   "/parlay": <path d="M4 6h16M4 12h16M4 18h10M18 16v4M16 18h4" />,
 };
@@ -61,7 +61,7 @@ export function MobileTabs({ extra = [] }: { extra?: readonly { href: string; la
                 <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {ICON[item.href]}
                 </svg>
-                {item.href === "/pick-of-the-day" ? "Pick" : item.href === "/parlay" ? "Parlay" : item.label}
+                {item.href === "/picks" ? "Picks" : item.href === "/parlay" ? "Parlay" : item.label}
               </Link>
             </li>
           );

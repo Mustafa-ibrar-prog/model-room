@@ -7,6 +7,8 @@ import { GameCard, PropsCard, ProvDot, RecordPanel } from "@/components/results/
 import { PageHeader, TableSkeleton, Unavailable } from "@/components/ui/primitives";
 import { isDate, longDate, nowMs } from "@/lib/dates";
 import { getPicksDay, getPicksSummary } from "@/server/data/history";
+import { GeminiResults } from "@/components/gemini/GeminiResults";
+import { getGeminiHistory } from "@/server/gemini/data";
 import type { League } from "@/types/domain";
 import type { PickRecord } from "@/types/history";
 
@@ -34,7 +36,18 @@ async function Results({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
   const raw = one(sp.tab) ?? (one(sp.sport) === "nfl" ? "nfl" : one(sp.sport) === "nba" ? "nba" : "nba-props");
-  const tab: Exclude<PerfTab, "stats"> = raw === "nfl-props" || raw === "nba" || raw === "nfl" ? raw : "nba-props";
+  if (raw === "gemini") {
+    // Gemini-assisted decisions (TEST, Moose 2026-11-30): their own record, same layout; the model tabs are unchanged.
+    const gl = one(sp.league) === "nfl" ? "nfl" : "nba";
+    const d = one(sp.date);
+    return (
+      <>
+        <PerformanceTabs active="gemini" />
+        <GeminiResults league={gl} h={await getGeminiHistory(gl)} date={isDate(d) ? d : undefined} />
+      </>
+    );
+  }
+  const tab: Exclude<PerfTab, "stats" | "gemini"> = raw === "nfl-props" || raw === "nba" || raw === "nfl" ? raw : "nba-props";
   const league: League = tab.startsWith("nfl") ? "nfl" : "nba";
   const isProps = tab.endsWith("-props");
   const rec = (d: { games: PickRecord; props: PickRecord }) => (isProps ? d.props : d.games);

@@ -360,6 +360,32 @@ jobs:
           pip install -q -e . boto3
           python -m modelroom.sources.gamelines_r2 --league nba,nfl
 
+      # Gemini-assisted decisions (TEST, Moose 2026-11-30): grade earlier official decisions, then let Gemini decide on
+      # the games in the next 30 hours from the model's numbers, the sportsbook prices and the research this step
+      # fetches (official injury report, ESPN injuries/news/game notes, NWS wind). Free tier only; no web search (the
+      # free key is refused for it). The whole run goes to the private bucket; the public ledger gets one line per
+      # decision with no line, price or text. Unchanged inputs -> no Gemini call. Never fails the refresh; counts only.
+      - name: Gemini decisions and grading (TEST, free tier)
+        if: steps.data.outcome == 'success'
+        continue-on-error: true
+        working-directory: modeling
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_READ_ACCESS_KEY_ID: ${{ secrets.R2_READ_ACCESS_KEY_ID }}
+          R2_READ_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET_ACCESS_KEY }}
+          NBA_OK: ${{ steps.data.outputs.nba_ok }}
+          NFL_OK: ${{ steps.data.outputs.nfl_ok }}
+        run: |
+          pip install -q -e . boto3
+          LG=$( { [ "$NBA_OK" = 1 ] && echo nba; [ "$NFL_OK" = 1 ] && echo nfl; } | paste -sd, -)
+          [ -n "$LG" ] || { echo "no league data ready: Gemini step skipped"; exit 0; }
+          python -m modelroom.gemini grade --league "$LG" || echo "::warning::Gemini grading did not finish"
+          python -m modelroom.gemini decide --league "$LG" || echo "::warning::Gemini decisions not made this refresh"
+
       - name: Keep the last good projections if anything failed
         if: steps.data.outcome == 'failure'
         run: git checkout -- modeling/data/published modeling/preview-ledger 2>/dev/null || true

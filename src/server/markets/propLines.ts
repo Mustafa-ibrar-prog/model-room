@@ -63,6 +63,23 @@ async function getObject(s: NonNullable<ReturnType<typeof settings>>, key: strin
   return Buffer.from(await res.arrayBuffer());
 }
 
+/**
+ * Any private JSON object by key (TEST, Moose 2026-11-30: the Gemini decision runs and history). Read-only token,
+ * server side only; null when R2 is not configured, in production, or the object is missing or unreadable.
+ * When `sha256` is given the bytes must match it.
+ */
+export async function readPrivateJson<T>(key: string, sha256?: string): Promise<T | null> {
+  const s = settings();
+  if (!s || isProduction()) return null;
+  try {
+    const b = await getObject(s, key);
+    if (!b || (sha256 && sha(b) !== sha256)) return null;
+    return JSON.parse(b.toString("utf8")) as T;
+  } catch {
+    return null;
+  }
+}
+
 /** The day's view (Pacific game date), verified against the SHA-256 in latest.json; null when unavailable. */
 export async function loadPropLines(date: string, prefix: string = PREFIX): Promise<DayView | null> {
   const s = settings();
