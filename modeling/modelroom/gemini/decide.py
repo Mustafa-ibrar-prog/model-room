@@ -322,6 +322,12 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
     for e in evals:
         c = cmap[e["candidate_id"]]
         e["disagrees_with_model"] = bool(e["selection"]) and e["selection"] != c.get("model_pick")
+    raw = (o.json or {}).get("evaluations", []) if o.ok else []
+    diag = {"raw_recommended": sum(1 for x in raw if x.get("decision") == "recommend"),
+            "downgraded_no_evidence": sum("no supported evidence" in n for n in notes),
+            "downgraded_out_player": sum("confirmed Out" in n for n in notes),
+            "claims_dropped": sum("dropped a claim" in n for n in notes),
+            "raw_quality": {q: sum(1 for x in raw if x.get("quality") == q) for q in ("high", "medium", "low")}}
     by_kind = {}
     for c in cands:
         k = "game_line" if c["kind"] == "game" else c["market"]
@@ -341,7 +347,7 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
             "coverage": {"opportunities": len(cands), "evaluated": len(cands) - len(missing), "not_evaluated": len(missing),
                          "both_sides_have_model_chances": sum(1 for c in cands if all(v.get("model_prob") is not None for v in c["sides"].values())),
                          "priced": sum(1 for c in cands if any(v.get("price") is not None for v in c["sides"].values())), "by_market": by_kind},
-            "pack_chars": len(pack)}
+            "diagnostics": diag, "pack_chars": len(pack)}
 
 
 def input_hash(g: dict, cands: list[dict], players: dict, items: list[dict], les: list[str]) -> str:
@@ -415,7 +421,8 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
                  "model_versions": b["model_versions"], "games": {}}
         summary = {"games": len(by_game), "asked": len(results), "unchanged": len(by_game) - len(todo) - len(skipped_cap), "over_cap": len(skipped_cap),
                    "opportunities": len(b["candidates"]), "research_items": len(b["research"]["items"]), "research_errors": len(b["research"]["errors"])}
-        cov = {"opportunities": 0, "evaluated": 0, "recommended": 0, "failed_games": 0, "models": set(), "by_market": {}}
+        cov = {"opportunities": 0, "evaluated": 0, "recommended": 0, "failed_games": 0, "failures": {}, "models": set(), "by_market": {},
+               "raw_recommended": 0, "downgraded_no_evidence": 0, "downgraded_out_player": 0, "claims_dropped": 0, "raw_quality": {"high": 0, "medium": 0, "low": 0}}
         for g in b["games"]:
             gid = g["game_id"]
             if gid not in by_game:
@@ -428,6 +435,7 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
             r["input_hash"] = hashes[gid]
             if r["status"] != "ok":
                 cov["failed_games"] += 1
+                cov["failures"][r["status"]] = cov["failures"].get(r["status"], 0) + 1
                 if "quota" in r["status"]:
                     stop = True
                 if gid in prev_slate["games"]:
@@ -441,6 +449,10 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
             cov["evaluated"] += r["coverage"]["evaluated"]
             cov["recommended"] += sum(e["decision"] == "recommend" for e in r["evaluations"])
             cov["models"].add(r["ai_model"])
+            for k in ("raw_recommended", "downgraded_no_evidence", "downgraded_out_player", "claims_dropped"):
+                cov[k] += r["diagnostics"][k]
+            for q, n in r["diagnostics"]["raw_quality"].items():
+                cov["raw_quality"][q] += n
             for k, v in r["coverage"]["by_market"].items():
                 d = cov["by_market"].setdefault(k, {"opportunities": 0, "evaluated": 0, "recommended": 0})
                 for kk in d:
