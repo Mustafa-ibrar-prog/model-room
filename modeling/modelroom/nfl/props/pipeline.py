@@ -356,14 +356,15 @@ def run(*, days: int = 10, now: datetime | None = None, write_ledger: bool = Tru
     inputs_hash = hash_obj({"base": base_hash, "availability": avail_hash}) if p.settings.injury_context else base_hash
     params_hash = hash_obj(p.to_json())
     if write_ledger and projs:
-        # Weekly ledger files (nfl_props_week_<YYYY>-W<ww>.jsonl, each its own hash chain); nfl_props.jsonl keeps every
-        # earlier record exactly as written. Duplicates are checked against the whole series.
-        appended = ledger.append_weekly(ledger_path("nfl_props"), now, records(version, p, projs, seeds))
+        # Daily ledger files from 2026-11-30 (nfl_props_day_<YYYY-MM-DD>.jsonl, each its own hash chain): the weekly
+        # file passed GitHub's 100 MB limit on 2026-11-28. nfl_props.jsonl and the weekly files keep every earlier record
+        # exactly as written. Duplicates are checked against the whole series.
+        appended = ledger.append_daily(ledger_path("nfl_props"), now, records(version, p, projs, seeds))
         for v, (pv, px, sd) in shadows.items():
             if px:
                 if pv.settings.injury_context and feed is not None:
                     _attach_availability(px, feed)
-                shadow_appended[v] = ledger.append_weekly(ledger_path("nfl_props"), now, records(v, pv, px, sd)).__dict__
+                shadow_appended[v] = ledger.append_daily(ledger_path("nfl_props"), now, records(v, pv, px, sd)).__dict__
 
     last_ingest = state.read().get("nflverse_games", {}).get("last_success")
     pgr = inp.player_games.assign(rush_rec_yds=inp.player_games["rush_yds"] + inp.player_games["rec_yds"],
