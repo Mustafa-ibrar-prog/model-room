@@ -52,7 +52,7 @@ REFRESH_STALE_H = 3
 MAX_CALLS_PER_RUN = int(os.environ.get("MODELROOM_AI_MAX_CALLS", "16"))
 DAILY_CAP = int(os.environ.get("MODELROOM_AI_DAILY_CALLS", "500"))
 PARALLEL = 3
-VERSION = "ai-decision-2"
+VERSION = "ai-decision-3"          # 3: statistical evidence counts (2026-11-30, after 1 raw recommendation in 911)
 PREFIX = "v1/gemini"
 
 SYSTEM = """You are Model Room's prediction analyst. You make the FINAL decision on every bet in one game.
@@ -74,9 +74,15 @@ Your job, for EVERY opportunity:
 - Judge both sides yourself. Do not just follow the model's pick. Ask: is the model over- or under-estimating this player?
   Are the projected minutes or snaps believable given injuries, role changes, blowout risk, back-to-backs, coaching or
   rotation news? Does the matchup change the outlook? Is recent form real or noise? Is the research confirmed or not?
-- Decide "recommend" (name the side) only when the evidence clearly and independently supports that side and nothing
-  important contradicts it. Otherwise "pass", still naming the side you lean to. Quality over quantity: most bets are
-  passes; zero recommendations in a game is normal. Never recommend a player listed Out on a confirmed source.
+- What counts as evidence: the model's chance for the side and its edge over the market (when priced), whether the
+  player's recent games and minutes/snaps support the projection, a stable role, the opponent's defense rank for that
+  stat, confirmed injuries to teammates or opponents that change usage, rest, and weather. Outside news is NOT required:
+  several independent statistical factors that agree, with nothing important against them, are a valid case.
+- Decide "recommend" (name the side) when at least three independent factors point the same way, the model's chance
+  for that side is clearly better than a coin flip (or, when priced, better than the price implies), and nothing
+  important is unresolved (questionable status, unclear minutes, conflicting reports). Otherwise "pass", still naming
+  the side you lean to. Quality over quantity: most bets are passes and a game with no recommendation is normal, but
+  do recommend the cases that genuinely meet this bar. Never recommend a player listed Out on a confirmed source.
 - You may recommend a side the model does not pick, and a bet the model rates weakly, when the evidence supports it.
 - If you think the model's projection or probability is off, say which way in proposed_adjustment (a number there is
   optional; it is recorded as unvalidated and never replaces the model's number).
@@ -355,7 +361,7 @@ def input_hash(g: dict, cands: list[dict], players: dict, items: list[dict], les
     research = game_research(items, g, names)
     return _h({"c": [[c["id"], c["line"], {k: [round(v["model_prob"] or 0, 3), v.get("price")] for k, v in c["sides"].items()}] for c in cands],
                "p": {p: (players.get(p) or {}).get("injury_status") for p in sorted({c.get("player_id") for c in cands if c.get("player_id")})},
-               "r": sorted([it.get("text", ""), it.get("status"), it.get("published")] for it in research), "l": les})
+               "r": sorted([it.get("text", ""), it.get("status"), it.get("published")] for it in research), "l": les, "v": VERSION})
 
 
 # ------------------------------------------------------------------------------------------------ the run
