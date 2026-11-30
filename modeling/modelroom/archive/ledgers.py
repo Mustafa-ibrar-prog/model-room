@@ -1,7 +1,8 @@
 """Copy CLOSED prediction-ledger files (the hash-chained .jsonl ledgers on the preview branch) into the private archive,
 byte for byte, zstd-compressed, verified (TEST; Moose 2026-11-23). Git keeps them as they are: this is a copy, not a move.
 
-A file is closed when it is a weekly file of an earlier ISO week (`<name>_week_YYYY-Www.jsonl`): nothing is ever
+A file is closed when it is a weekly file of an earlier ISO week (`<name>_week_YYYY-Www.jsonl`) or a daily file of an
+earlier UTC day (`<name>_day_YYYY-MM-DD.jsonl`): nothing is ever
 appended to it again. The open week and the original non-weekly files are copied only when explicitly asked (they can
 still grow). Each copy is checked before upload (its own hash chain verifies) and after (decompressed bytes are
 identical, SHA-256 of the original file matches).
@@ -22,9 +23,13 @@ from modelroom.common import ledger as L
 from .store import sha256
 
 WEEKLY = re.compile(r"_(?:week_)?(\d{4})-W(\d{2})\.jsonl$")   # <name>_week_YYYY-Www and shadow <name>_YYYY-Www
+DAILY = re.compile(r"_day_(\d{4}-\d{2}-\d{2})\.jsonl$")       # <name>_day_YYYY-MM-DD (UTC; from 2026-11-30)
 
 
 def is_closed(name: str, now: datetime) -> bool:
+    d = DAILY.search(name)
+    if d:
+        return d.group(1) < now.astimezone(timezone.utc).strftime("%Y-%m-%d")
     m = WEEKLY.search(name)
     if not m:
         return False

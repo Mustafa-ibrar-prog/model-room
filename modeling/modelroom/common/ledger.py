@@ -10,6 +10,9 @@ Rules
 - A ledger can be a series: the original file plus one file per ISO week (<name>_week_<YYYY>-W<ww>.jsonl), each its
   own hash chain. New records go to the current week's file, deduplicated against every file in the series, so
   no single file outgrows GitHub's 100 MB limit while the earlier files stay exactly as written.
+- A busy ledger can instead write one file per UTC day (<name>_day_<YYYY-MM-DD>.jsonl; Moose 2026-11-30, after the NFL
+  props weekly file passed 100 MB on 2026-11-28 and every push was refused). Same rules; the series reads the original,
+  then the weekly files, then the daily files, so nothing already written moves.
 """
 from __future__ import annotations
 
@@ -125,10 +128,16 @@ def weekly_path(base: Path, now) -> Path:
     return base.with_name(f"{base.stem}_week_{week_tag(now)}.jsonl")
 
 
+def daily_path(base: Path, now) -> Path:
+    d = datetime.fromisoformat(str(now)) if isinstance(now, str) else now
+    return base.with_name(f"{base.stem}_day_{d.strftime('%Y-%m-%d')}.jsonl")
+
+
 def series_files(base: Path) -> list[Path]:
-    """The original file (if any) then the weekly files, oldest first."""
+    """The original file (if any), then the weekly files, then the daily files, oldest first."""
     weekly = sorted(base.parent.glob(f"{base.stem}_week_*.jsonl"))
-    return ([base] if base.exists() else []) + weekly
+    daily = sorted(base.parent.glob(f"{base.stem}_day_*.jsonl"))
+    return ([base] if base.exists() else []) + weekly + daily
 
 
 def read_series(base: Path) -> list[dict]:
@@ -149,5 +158,12 @@ def verify_series(base: Path) -> dict:
 def append_weekly(base: Path, now, predictions: Iterable[dict]) -> AppendResult:
     """Append to the current week's file, skipping anything already recorded anywhere in the series."""
     target = weekly_path(base, now)
+    others = {_key(r) for f in series_files(base) if f != target for r in read(f)}
+    return append(target, predictions, also_seen=others)
+
+
+def append_daily(base: Path, now, predictions: Iterable[dict]) -> AppendResult:
+    """Append to today's (UTC) file, skipping anything already recorded anywhere in the series."""
+    target = daily_path(base, now)
     others = {_key(r) for f in series_files(base) if f != target for r in read(f)}
     return append(target, predictions, also_seen=others)
