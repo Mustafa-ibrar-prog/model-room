@@ -111,15 +111,18 @@ def test_run_decides_every_opportunity_per_game_and_records(tmp_path, monkeypatc
                                                                   "research": {"items": [dict(x, team="AAA") for x in RESEARCH], "errors": [], "counts": {}}, "model_versions": {}}
                         if lg == "nba" else {"games": [], "candidates": [], "players": {}, "research": None, "model_versions": {}})
     answer = {"evaluations": [
-        {"o": "o2", "decision": "recommend", "side": "under", "quality": "medium", "reason": "Minutes down.", "summary": "Coach expects 34 minutes.",
+        {"o": "rebounds", "decision": "recommend", "side": "under", "quality": "medium", "reason": "Minutes down.", "summary": "Coach expects 34 minutes.",
          "evidence_for": [{"text": "Coach expects 34 minutes.", "cites": ["r2"]}], "evidence_against": [], "risks": ["role"]},
-        {"o": "o1", "decision": "pass", "side": "over", "quality": "low", "reason": "Fair price."}]}          # o3 left out on purpose
+        {"o": "points", "decision": "pass", "side": "over", "quality": "low", "reason": "Fair price."}]}          # assists left out on purpose
     seen_packs = []
 
     def fake_post(model, body):
         seen_packs.append(body["contents"][0]["parts"][0]["text"])
         assert "test-key-not-real" not in json.dumps(body)
-        txt = json.dumps(answer) if "OPPORTUNITIES" in seen_packs[-1] else json.dumps({"order": ["k1"]})
+        txt = json.dumps({"order": ["k1"]})
+        if "OPPORTUNITIES" in seen_packs[-1]:
+            oid = {o["market"]: o["o"] for o in json.loads(seen_packs[-1])["OPPORTUNITIES"]}       # answer by market, whatever the o-ids
+            txt = json.dumps({"evaluations": [dict(e, o=oid[e["o"]]) for e in answer["evaluations"]]})
         return 200, {"candidates": [{"content": {"parts": [{"text": txt}]}}], "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5}}
     orig = client.generate_json
     monkeypatch.setattr(client, "generate_json", lambda *a, **k: orig(*a, **{**k, "post": fake_post}))
@@ -129,7 +132,8 @@ def test_run_decides_every_opportunity_per_game_and_records(tmp_path, monkeypatc
     pack = json.loads(seen_packs[0])
     assert {o["line_kind"] for o in pack["OPPORTUNITIES"]} == {"book", "model_threshold"}      # unpriced markets are sent too
     assert all("p_over" in o and "p_under" in o for o in pack["OPPORTUNITIES"])               # both sides, every time
-    assert "price_over" not in pack["OPPORTUNITIES"][1]                                        # no price invented for model-only
+    by_m = {o["market"]: o for o in pack["OPPORTUNITIES"]}
+    assert "price_over" not in by_m["rebounds"] and by_m["points"]["price_over"] == -115          # no price invented for model-only
     slate = json.loads(store.get("v1/gemini/nba/slate.json"))
     ev = {e["candidate_id"]: e for e in slate["games"]["g1"]["evaluations"]}
     assert ev["g1|p1|rebounds"]["decision"] == "recommend" and ev["g1|p1|rebounds"]["disagrees_with_model"] is True
@@ -146,7 +150,7 @@ def test_run_decides_every_opportunity_per_game_and_records(tmp_path, monkeypatc
     decide.run(("nba",), now=NOW, store=store, reader=store)
     assert len([p for p in seen_packs[n:] if "OPPORTUNITIES" in p]) == 0
     # inputs change near tip and the AI drops the pick: a 'withdrawn' line becomes the official decision
-    answer["evaluations"] = [{"o": "o2", "decision": "pass", "side": "under", "quality": "low", "reason": "Unclear."}]
+    answer["evaluations"] = [{"o": "rebounds", "decision": "pass", "side": "under", "quality": "low", "reason": "Unclear."}]
     RESEARCH.append({"id": "r4", "kind": "news", "status": "reported", "text": "New update.", "team": "AAA"})
     try:
         decide.run(("nba",), now=datetime(2026, 11, 30, 20, tzinfo=timezone.utc), store=store, reader=store)
@@ -197,3 +201,22 @@ def test_quota_falls_back_then_reports(monkeypatch):
         return 429, {}
     o = client.generate_json("s", "u", {"type": "object"}, post=post)
     assert not o.ok and o.reason == "quota" and tried == [client.DEFAULT_MODEL, client.MIDDLE_MODEL, client.FALLBACK_MODEL]
+
+
+def test_large_games_are_split_without_splitting_a_player(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    g = {"game_id": "g1", "start_time": "2026-12-01T00:00:00+00:00", "home": "AAA", "away": "BBB"}
+    cands = [{**_cand(f"g1|p{i}|{m}", player_id=f"p{i}"), "market": m, "player": f"P{i}", "line_kind": "model_threshold"}
+             for i in range(20) for m in ("points", "rebounds", "assists", "threes")]          # 80 opportunities, 4 per player
+    sizes = []
+
+    def post(model, body):
+        opps = json.loads(body["contents"][0]["parts"][0]["text"])["OPPORTUNITIES"]
+        sizes.append([o["player"] for o in opps])
+        return 200, {"candidates": [{"content": {"parts": [{"text": json.dumps({"evaluations": [
+            {"o": o["o"], "decision": "pass", "side": "over", "quality": "low", "reason": "x"} for o in opps]})}]}}]}
+    orig = client.generate_json
+    monkeypatch.setattr(client, "generate_json", lambda *a, **k: orig(*a, **{**k, "post": post}))
+    r = decide.decide_game("nba", g, cands, {}, [], [], NOW)
+    assert len(sizes) == 2 and r["coverage"]["evaluated"] == 80 and r["diagnostics"]["requests"] == 2
+    assert not set(sizes[0]) & set(sizes[1])                                                 # each player in one request only

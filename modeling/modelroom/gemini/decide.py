@@ -309,14 +309,49 @@ def official(rows: list[dict]) -> dict[str, dict]:
 
 
 # ------------------------------------------------------------------------------------------------ one game
+CHUNK = 60   # opportunities per request: Flash-Lite answered only a handful of 115-122 in one request (2026-11-30)
+
+
 def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: list[dict], les: list[str], now: datetime) -> dict:
     names = {c["player"] for c in cands if c["kind"] == "prop"}
     research = game_research(items, g, names)
-    pack, ids = game_pack(league, g, cands, players, research, les, now)
-    o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)
     cmap = {c["id"]: c for c in cands}
     pl = {p: players.get(p) for p in {c.get("player_id") for c in cands} if p}
-    evals, notes = validate(_to_eval(o.json, ids), cmap, research, pl) if o.ok else ([], [])
+    # game lines first, then each player's markets together, cut into chunks (a player never split across requests)
+    order = [c for c in cands if c["kind"] == "game"] + sorted([c for c in cands if c["kind"] == "prop"], key=lambda c: (c["player_id"], c["market"]))
+    chunks, cur = [], []
+    for c in order:
+        if cur and len(cur) >= CHUNK and (c["kind"] == "game" or c.get("player_id") != cur[-1].get("player_id")):
+            chunks.append(cur)
+            cur = []
+        cur.append(c)
+    if cur:
+        chunks.append(cur)
+    gl = [c for c in cands if c["kind"] == "game"]
+    evals, notes, raws, outs, packs = [], [], [], [], 0
+    for part in chunks:
+        ctx = part if any(c["kind"] == "game" for c in part) else gl[:1] + part        # every request sees the game model
+        pack, ids = game_pack(league, g, ctx, players, research, les, now)
+        packs += len(pack)
+        o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)
+        outs.append(o)
+        if not o.ok:
+            if o.reason == "quota":
+                break
+            continue
+        want = {c["id"] for c in part}
+        ev, nt = validate(_to_eval(o.json, ids), {k: cmap[k] for k in want}, research, pl)
+        evals += ev
+        notes += nt
+        raws += [x for x in (o.json or {}).get("evaluations", []) if ids.get(x.get("o")) in want]
+    ok = [o for o in outs if o.ok]
+    o = ok[0] if ok else (outs[-1] if outs else client.Outcome(False, "", reason="error"))
+    o.usage = {k: sum((x.usage or {}).get(k, 0) for x in outs) for k in ("prompt", "output", "thinking")}
+    gnotes = " ".join(((x.json or {}).get("game_notes") or "") for x in ok)[:600]
+    gaps = [str(y)[:300] for x in ok for y in ((x.json or {}).get("information_gaps") or [])][:8]
+    recs = sorted([e for e in evals if e["decision"] == "recommend"], key=lambda e: e.get("rank") or 999)
+    for i, e in enumerate(recs, 1):
+        e["rank"] = i
     got = {e["candidate_id"] for e in evals}
     missing = [cid for cid in cmap if cid not in got]
     for cid in missing:
@@ -328,8 +363,8 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
     for e in evals:
         c = cmap[e["candidate_id"]]
         e["disagrees_with_model"] = bool(e["selection"]) and e["selection"] != c.get("model_pick")
-    raw = (o.json or {}).get("evaluations", []) if o.ok else []
-    diag = {"raw_recommended": sum(1 for x in raw if x.get("decision") == "recommend"),
+    raw = raws
+    diag = {"requests": len(outs), "failed_requests": sum(not x.ok for x in outs),"raw_recommended": sum(1 for x in raw if x.get("decision") == "recommend"),
             "downgraded_no_evidence": sum("no supported evidence" in n for n in notes),
             "downgraded_out_player": sum("confirmed Out" in n for n in notes),
             "claims_dropped": sum("dropped a claim" in n for n in notes),
@@ -345,15 +380,15 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
         d["evaluated"] += not e.get("not_evaluated")
         d["recommended"] += e["decision"] == "recommend"
     return {"league": league, "version": VERSION, "game": g, "run_at": now.isoformat(timespec="seconds"),
-            "status": "ok" if o.ok else f"unavailable: {o.reason}", "ai_model": o.model or None, "usage": o.usage, "latency_s": o.latency_s,
+            "status": "ok" if ok else f"unavailable: {o.reason}", "ai_model": ",".join(sorted({x.model for x in ok})) or None, "usage": o.usage,
+            "latency_s": round(sum(x.latency_s for x in outs), 1),
             "web_search": "on" if client.search_enabled() else "off", "candidates": cands, "players": pl, "research": research,
-            "lessons": les, "evaluations": evals, "game_notes": ((o.json or {}).get("game_notes") or "")[:600] if o.ok else "",
-            "information_gaps": [str(x)[:300] for x in ((o.json or {}).get("information_gaps") or [])][:8] if o.ok else [],
+            "lessons": les, "evaluations": evals, "game_notes": gnotes, "information_gaps": gaps,
             "validator_notes": notes,
             "coverage": {"opportunities": len(cands), "evaluated": len(cands) - len(missing), "not_evaluated": len(missing),
                          "both_sides_have_model_chances": sum(1 for c in cands if all(v.get("model_prob") is not None for v in c["sides"].values())),
                          "priced": sum(1 for c in cands if any(v.get("price") is not None for v in c["sides"].values())), "by_market": by_kind},
-            "diagnostics": diag, "pack_chars": len(pack)}
+            "diagnostics": diag, "pack_chars": packs}
 
 
 def input_hash(g: dict, cands: list[dict], players: dict, items: list[dict], les: list[str]) -> str:
@@ -376,6 +411,9 @@ def _usage(reader, store, now: datetime, add: int = 0) -> int:
 def due(prev: dict | None, h: str, g: dict, now: datetime) -> bool:
     if not prev or prev.get("status") != "ok":
         return True
+    cov = prev.get("coverage") or {}
+    if cov.get("opportunities") and cov.get("evaluated", 0) < 0.9 * cov["opportunities"]:
+        return True                                    # the last answer left too much unevaluated: ask again
     if prev.get("input_hash") == h:
         return False
     soon = datetime.fromisoformat(g["start_time"]) - now <= timedelta(hours=REFRESH_SOON_H)
@@ -422,10 +460,10 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
             with ThreadPoolExecutor(PARALLEL) as ex:
                 futs = {g["game_id"]: ex.submit(decide_game, lg, g, by_game[g["game_id"]], b["players"], b["research"]["items"], les, now) for g in todo}
                 results = {gid: f.result() for gid, f in futs.items()}
-        used += len(results)
+        used += sum(r.get("diagnostics", {}).get("requests", 1) for r in results.values())
         slate = {"league": lg, "updated_at": now.isoformat(timespec="seconds"), "research_errors": b["research"]["errors"],
                  "model_versions": b["model_versions"], "games": {}}
-        summary = {"games": len(by_game), "asked": len(results), "unchanged": len(by_game) - len(todo) - len(skipped_cap), "over_cap": len(skipped_cap),
+        summary = {"games": len(by_game), "asked": len(results), "requests": sum(r.get("diagnostics", {}).get("requests", 1) for r in results.values()), "unchanged": len(by_game) - len(todo) - len(skipped_cap), "over_cap": len(skipped_cap),
                    "opportunities": len(b["candidates"]), "research_items": len(b["research"]["items"]), "research_errors": len(b["research"]["errors"])}
         cov = {"opportunities": 0, "evaluated": 0, "recommended": 0, "failed_games": 0, "failures": {}, "models": set(), "by_market": {},
                "raw_recommended": 0, "downgraded_no_evidence": 0, "downgraded_out_player": 0, "claims_dropped": 0, "raw_quality": {"high": 0, "medium": 0, "low": 0}}
@@ -480,7 +518,7 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
         out[lg] = summary
         out[f"_{lg}_slate"] = slate
     if write:
-        asked = sum(out[lg].get("asked", 0) for lg in leagues if isinstance(out.get(lg), dict))
+        asked = sum(out[lg].get("requests", 0) for lg in leagues if isinstance(out.get(lg), dict))
         if asked:
             _usage(reader, store, now, add=asked)
     out["ranking"] = rank(out, leagues, now, reader, store, write) if not stop else {"status": "skipped: quota"}
