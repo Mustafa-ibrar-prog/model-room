@@ -63,18 +63,6 @@
  },
  "recent_failures": [
   {
-   "slot": "afternoon:2026-11-27",
-   "status": "failed",
-   "at": "2026-11-28T01:08:39+00:00",
-   "note": "supabase run 46090835043; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_DEN_PIT']"
-  },
-  {
-   "slot": "manual:2026-11-28T01:19Z",
-   "status": "failed",
-   "at": "2026-11-28T01:19:24+00:00",
-   "note": "push run 46091943153; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_DEN_PIT']"
-  },
-  {
    "slot": "manual:2026-11-28T01:35Z",
    "status": "failed",
    "at": "2026-11-28T01:35:32+00:00",
@@ -121,6 +109,18 @@
    "status": "failed",
    "at": "2026-11-29T22:03:17+00:00",
    "note": "supabase run 46314794594; nfl data delayed: every final game in those seasons has play-by-play  6 missing, e.g. ['2026_12_ATL_MIN', '2026_12_BAL_HOU', '2026_12_NO_CIN']"
+  },
+  {
+   "slot": "inactives:nfl:2026-11-30T01:20:00+00:00",
+   "status": "failed",
+   "at": "2026-11-30T00:21:56+00:00",
+   "note": "supabase run 46327754594; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_NE_LAC']"
+  },
+  {
+   "slot": "afternoon:2026-11-29",
+   "status": "failed",
+   "at": "2026-11-30T00:21:56+00:00",
+   "note": "supabase run 46327754594; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_12_NE_LAC']"
   }
  ],
  "missed": [
@@ -130,6 +130,8 @@
   "lines:2026-11-29",
   "morning:2026-11-29",
   "linesretry:2026-11-29",
+  "gamelines:2026-11-29",
+  "midday:2026-11-29",
   "inactives:nfl:2026-11-29T18:00:00+00:00",
   "pregame:nfl:2026-11-29T18:00:00+00:00",
   "inactives:nfl:2026-11-29T21:05:00+00:00",
@@ -141,6 +143,6 @@
   "pregame:nba:2026-11-29T01:30:00+00:00"
  ],
  "schedule": "5:30 AM player points, 7:00 AM, 9:30 AM player-points retry, 12:00 PM game lines, 12:30 PM and 4:00 PM PT, NFL kickoff \u2212 90 min, every game \u2212 30 min",
- "next_check": "2026-11-29T22:13:17+00:00",
+ "next_check": "2026-11-30T00:31:56+00:00",
  "triggers": "Supabase wakes a run only when a slot is due (pg_cron checks every 5 min inside Postgres); GitHub's own schedule every 6 hours is the backup"
 }
