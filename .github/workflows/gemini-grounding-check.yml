@@ -1,0 +1,81 @@
+name: Gemini search grounding check (TEST, manual, at most 4 requests per run)
+
+# Moose 2026-11-30 (Gemini decision system, step 1): verify with OUR key whether Google Search grounding actually works
+# before anything is built on it. At most 4 generateContent requests: one plain grounded request and one grounded
+# request asking for JSON, on each of two candidate models. The key goes only in the x-goog-api-key header and is never
+# printed; no billing is enabled here (a free-tier project is refused, not charged). Output: HTTP status, whether
+# grounding metadata came back, how many sources and their domains, the search queries Gemini ran, token usage.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gemini-verify
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Grounded requests
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+          from urllib.parse import urlparse
+          key = os.environ.get("KEY", "").strip()
+          if not key:
+              print("GEMINI_API_KEY: MISSING"); sys.exit(1)
+          base = "https://generativelanguage.googleapis.com/v1beta"
+          def call(path, body=None):
+              req = urllib.request.Request(base + path, data=None if body is None else json.dumps(body).encode(),
+                                           headers={"x-goog-api-key": key, "Content-Type": "application/json"}, method="GET" if body is None else "POST")
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as r:
+                      return r.status, json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  return e.code, {"_error": e.read().decode("utf-8", "replace").replace(key, "***")[:1500]}
+          models, tok = [], ""
+          for _ in range(5):
+              st, d = call("/models?pageSize=200" + (f"&pageToken={tok}" if tok else ""))
+              if st != 200:
+                  print("model list failed", st); sys.exit(1)
+              models += d.get("models", []); tok = d.get("nextPageToken", "")
+              if not tok: break
+          names = {m["name"].split("/")[-1] for m in models if "generateContent" in (m.get("supportedGenerationMethods") or [])}
+          print("generateContent models:", ", ".join(sorted(n for n in names if n.startswith("gemini"))))
+          # Round 2 (2026-11-30): round 1 got HTTP 429 on grounded gemini-3.5-flash-lite and 404 on 2.5 (closed to new users).
+          # Three requests: an UNGROUNDED control (is the general quota fine?), grounded on gemini-3.8-flash, and grounded
+          # through the Interactions API that Google's grounding page now documents.
+          q = ("Today is " + __import__("datetime").date.today().isoformat() + ". Using a web search, list the players currently ruled out "
+               "on the latest NBA injury report for tonight's games. Name each source and when it was published.")
+          def show(label, st, d):
+              print(f"\n== {label} | HTTP {st}")
+              if st != 200:
+                  e = d.get("_error", "")
+                  try:
+                      j = json.loads(e)["error"]; print("error:", j.get("status"), "|", j.get("message", "")[:300]); print("details:", json.dumps(j.get("details", []))[:900])
+                  except Exception:
+                      print("error:", e[:600])
+                  return
+              c = (d.get("candidates") or [{}])[0]
+              gm = c.get("groundingMetadata") or {}
+              chunks = gm.get("groundingChunks") or []
+              print("grounding metadata:", bool(gm), "| queries:", gm.get("webSearchQueries"), "| sources:", len(chunks),
+                    "| domains:", sorted({(ch.get("web") or {}).get("title", "") for ch in chunks})[:12])
+              print("usage:", json.dumps(d.get("usageMetadata", {})))
+              text = "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts", []))
+              print("answer first 200 chars:", text[:200].replace("\n", " "))
+          # Round 3: the URL context tool (Gemini reads a page we name; no search). One request, a public ESPN news feed.
+          st, d = call("/models/gemini-3.5-flash-lite:generateContent", {"contents": [{"role": "user", "parts": [{"text":
+              "Read https://www.espn.com/nba/injuries and name three players listed Out, with the page's update time if shown."}]}],
+              "tools": [{"url_context": {}}], "generationConfig": {"maxOutputTokens": 400}})
+          show("gemini-3.5-flash-lite, url_context tool", st, d)
+          if st == 200:
+              c = (d.get("candidates") or [{}])[0]
+              print("url context metadata:", json.dumps(c.get("urlContextMetadata") or c.get("url_context_metadata") or {})[:600])
+          PY
