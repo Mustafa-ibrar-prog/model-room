@@ -145,7 +145,12 @@ def test_run_decides_every_opportunity_per_game_and_records(tmp_path, monkeypatc
     assert [r["kind"] for r in rows] == ["game_run", "prop"] and rows[0]["evaluated"] == 2
     pub = json.dumps(rows)
     assert "24.5" not in pub and "-115" not in pub and "Coach" not in pub
-    # unchanged inputs: no new game request
+    # the last answer left a third unevaluated: same inputs are asked again, and this time it answers everything
+    answer["evaluations"].append({"o": "assists", "decision": "pass", "side": "over", "quality": "low", "reason": "Thin."})
+    n = len(seen_packs)
+    decide.run(("nba",), now=NOW, store=store, reader=store)
+    assert len([p for p in seen_packs[n:] if "OPPORTUNITIES" in p]) == 1
+    # unchanged inputs and full coverage: no new game request
     n = len(seen_packs)
     decide.run(("nba",), now=NOW, store=store, reader=store)
     assert len([p for p in seen_packs[n:] if "OPPORTUNITIES" in p]) == 0
