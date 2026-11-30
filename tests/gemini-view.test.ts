@@ -44,3 +44,40 @@ describe("Gemini picks view", () => {
     expect(fromPick(p)).toMatchObject({ result: "win", actual: 31, units: 0.87, selectionText: "Over 24.5 points", versions: 2 });
   });
 });
+
+describe("Gemini pick card", () => {
+  it("renders the beginner view and every expandable section", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { PickCard } = await import("@/components/gemini/PickCard");
+    const run = { candidates: [cand("a", "2026-12-01T00:00:00Z")], evaluations: [{ ...ev("a", "recommend", 1), research_findings: [{ text: "Teammate ruled out.", cites: ["r1"] }], risks: ["Blowout"] }],
+      research: { items: [{ id: "r1", kind: "injury", source: "NBA official injury report", url: "https://example.com/r.pdf", published: "2026-11-30T15:00:00Z", retrieved: "2026-11-30T15:05:00Z", status: "confirmed" as const, text: "Teammate X: Out." }] },
+      run_at: "2026-11-30T19:30:00Z", gemini_model: "gemini-3.5-flash-lite" };
+    const d = liveRecommendations(run, Date.parse("2026-11-30T20:00:00Z"))[0];
+    const html = renderToStaticMarkup(createElement(PickCard, { d }));
+    for (const s of ["Over 24.5 points", "27 points", "62%", "-115", "Research sources", "Model details", "Market details", "Evidence against", "Advanced analysis", "NBA official injury report", "Confirmed", "Main risk: Blowout"]) {
+      expect(html).toContain(s);
+    }
+  });
+});
+
+describe("Performance Gemini tab", () => {
+  it("renders the records, date navigation and graded cards", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { GeminiResults } = await import("@/components/gemini/GeminiResults");
+    const R = (win: number, loss: number) => ({ win, loss, push: 0, void: 0, pending: 0, cancelled: 0, graded: win + loss, hit_rate: win / (win + loss), ci95: [0.3, 0.9] as [number, number], expected: 0.6, units: 1.2, priced: win + loss, roi: 0.1 });
+    const pick = { ...cand("a", "2026-12-01T00:00:00Z"), date: "2026-11-30", selection: "over", price: -115, price_captured_at: null, price_books: 7, decided_at: "2026-11-30T23:30:00Z",
+      first_recommended_at: "t", decision_versions: 1, gemini_model: "m", model_prob: 0.62, market_prob: 0.52, edge: 0.1, agrees_with_model: true, rank: 1, evidence_quality: "high",
+      summary: "Usage up.", evidence_for: [], evidence_against: [], research_findings: [], risks: [], model_missing: "", proposed_adjustment: null, sources: [], result: "win", actual: 31,
+      final: { home: 110, away: 101 }, units: 0.87, clv: null };
+    const h = { league: "nba", generated_at: "t", note: "", reviews: [{ date: "2026-11-30", status: "ok", patterns: ["Official reports beat rumors."], items: [] }],
+      summary: { gemini: R(3, 1), model_same: R(3, 1), model_rule: R(5, 5), by_market: { points: R(3, 1) }, by_confidence: { high: R(3, 1) }, by_probability: { "60-65%": R(3, 1) },
+        by_agreement: { "agrees with model": R(3, 1) }, clv: { n: 0, mean: null }, target: { strong: 0.7, acceptable: 0.6, note: "" } },
+      by_date: [{ date: "2026-11-30", gemini: R(3, 1), model_same: R(3, 1), model_rule: R(5, 5) }], picks: [pick] };
+    const html = renderToStaticMarkup(createElement(GeminiResults, { league: "nba", h: h as never }));
+    for (const s of ["Gemini picks", "75.0%", "Model&#x27;s own picks (edge 4+ points)", "50.0%", "Breakdown", "What Gemini learned from this day", "Official reports beat rumors.", "Over 24.5 points", "Actual:", "+0.87 units"]) {
+      expect(html).toContain(s);
+    }
+  });
+});
