@@ -225,3 +225,25 @@ def test_large_games_are_split_without_splitting_a_player(monkeypatch):
     r = decide.decide_game("nba", g, cands, {}, [], [], NOW)
     assert len(sizes) == 2 and r["coverage"]["evaluated"] == 80 and r["diagnostics"]["requests"] == 2
     assert not set(sizes[0]) & set(sizes[1])                                                 # each player in one request only
+
+
+def test_a_recommendation_without_evidence_gets_one_follow_up(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    g = {"game_id": "g1", "start_time": "2026-12-01T00:00:00+00:00", "home": "AAA", "away": "BBB"}
+    cands = [{**_cand(), "player": "P", "line_kind": "book"}]
+    calls = []
+
+    def post(model, body):
+        follow = "FOLLOW-UP" in body["systemInstruction"]["parts"][0]["text"]
+        calls.append(follow)
+        o = json.loads(body["contents"][0]["parts"][0]["text"])["OPPORTUNITIES"][0]["o"]
+        e = {"o": o, "decision": "recommend", "side": "over", "quality": "medium", "reason": "Form."}
+        if follow:
+            e.update(summary="Steady role.", evidence_for=[{"text": "Averages 26.1 over his last 10.", "cites": ["stats"]}], evidence_against=[], risks=["blowout"])
+        return 200, {"candidates": [{"content": {"parts": [{"text": json.dumps({"evaluations": [e]})}]}}]}
+    orig = client.generate_json
+    monkeypatch.setattr(client, "generate_json", lambda *a, **k: orig(*a, **{**k, "post": post}))
+    r = decide.decide_game("nba", g, cands, {}, [], [], NOW)
+    assert calls == [False, True]
+    e = r["evaluations"][0]
+    assert e["decision"] == "recommend" and e["evidence_for"][0]["text"].startswith("Averages")
