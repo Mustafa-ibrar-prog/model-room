@@ -1,8 +1,9 @@
 import Link from "next/link";
 
-export type PerfTab = "nba-props" | "nfl-props" | "nba" | "nfl" | "stats";
+export type PerfTab = "gemini" | "nba-props" | "nfl-props" | "nba" | "nfl" | "stats";
 
 const TABS: { key: PerfTab; href: string; label: string }[] = [
+  { key: "gemini", href: "/performance?tab=gemini", label: "Gemini Picks" },
   { key: "nba-props", href: "/performance?tab=nba-props", label: "NBA Props" },
   { key: "nfl-props", href: "/performance?tab=nfl-props", label: "NFL Props" },
   { key: "nba", href: "/performance?tab=nba", label: "NBA Games" },

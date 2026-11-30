@@ -1,22 +1,31 @@
 import Link from "next/link";
+import { nowMs } from "@/lib/dates";
 import { Suspense } from "react";
 import { HowItWorks } from "@/components/marketing/HowItWorks";
 import { DataSources } from "@/components/marketing/DataSources";
 import { GameList } from "@/components/league/Browse";
 import { TableSkeleton } from "@/components/ui/primitives";
 import { getExplorer } from "@/server/data/explorer";
+import { getLatestRun } from "@/server/gemini/data";
+import { american, liveRecommendations, pct, ptTime } from "@/lib/gemini/view";
 import { getViewer } from "@/server/viewer";
 import type { League } from "@/types/domain";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 /**
- * The home page is the day's games and nothing else. Pick one and you are in the players; everything
+ * Gemini's strongest current picks come first (TEST, Moose 2026-11-30: they replace Pick of the Day's prominence),
+ * then the day's games. Pick one and you are in the players; everything
  * deeper is behind that. The explainers stay underneath for a first-time visitor.
  */
 export default function HomePage({ searchParams }: { searchParams: SP }) {
   return (
     <>
+      <div className="mx-auto w-full max-w-5xl px-4 pt-8 sm:px-6">
+        <Suspense fallback={<TableSkeleton rows={3} />}>
+          <TopPicks />
+        </Suspense>
+      </div>
       <div className="mx-auto w-full max-w-5xl px-4 pb-12 pt-8 sm:px-6">
         <Suspense fallback={<TableSkeleton rows={6} />}>
           <Today searchParams={searchParams} />
@@ -104,5 +113,42 @@ async function Today({ searchParams }: { searchParams: SP }) {
         Model Room projects players and games. It does not tell you what to bet, and it does not claim to beat the market.
       </p>
     </div>
+  );
+}
+
+/** Up to three of Gemini's current recommendations across NBA and NFL; nothing is shown when there are none. */
+async function TopPicks() {
+  const [nba, nfl] = await Promise.all([getLatestRun("nba"), getLatestRun("nfl")]);
+  const now = nowMs();
+  const all = [...(nba ? liveRecommendations(nba, now) : []), ...(nfl ? liveRecommendations(nfl, now) : [])]
+    .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || Date.parse(a.start_time) - Date.parse(b.start_time))
+    .slice(0, 3);
+  const quality = { high: "Strong evidence", medium: "Some evidence", low: "Thin evidence" } as const;
+  return (
+    <section aria-labelledby="top-picks" className="rounded-2xl bg-navy-900 p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="top-picks" className="font-display text-2xl font-700 text-ink">Gemini&apos;s picks</h2>
+        <Link href="/picks" className="text-sm font-500 text-mute hover:text-ink">All picks and the research behind them</Link>
+      </div>
+      {all.length ? (
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {all.map((d) => (
+            <li key={d.id}>
+              <Link href={`/picks#${encodeURIComponent(d.id)}`} className="block h-full rounded-xl bg-navy-850 p-4 hover:bg-navy-800">
+                <span className="block text-xs text-faint">{d.league.toUpperCase()} · {d.game} · {ptTime(d.start_time)}</span>
+                <span className="mt-1 block font-600 text-ink">{d.kind === "prop" ? d.title : d.marketLabel}</span>
+                <span className="mt-0.5 block font-display text-lg font-700 leading-tight text-ink">{d.selectionText}</span>
+                <span className="mt-2 block text-xs text-mute">
+                  Model <span className="text-model">{pct(d.modelProb)}</span>
+                  {d.price != null ? <> · price <span className="text-market">{american(d.price)}</span></> : null} · {quality[d.quality]}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 text-mute">No recommendation right now. Gemini only recommends a bet when the evidence supports it.</p>
+      )}
+    </section>
   );
 }
