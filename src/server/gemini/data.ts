@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { readPrivateJson } from "@/server/markets/propLines";
 import type { GeminiHistory, GeminiRun } from "@/lib/gemini/types";
 
@@ -13,6 +14,7 @@ const runs = new Map<string, { at: number; v: GeminiRun | null }>();
 const hist = new Map<string, { at: number; v: GeminiHistory | null }>();
 
 export async function getLatestRun(league: "nba" | "nfl"): Promise<GeminiRun | null> {
+  await connection();                       // request time: the newest run, never a prerendered one
   const hit = runs.get(league);
   if (hit && Date.now() - hit.at < TTL) return hit.v;
   const p = await readPrivateJson<Pointer>(`v1/gemini/${league}/latest.json`);
@@ -22,6 +24,7 @@ export async function getLatestRun(league: "nba" | "nfl"): Promise<GeminiRun | n
 }
 
 export async function getGeminiHistory(league: "nba" | "nfl"): Promise<GeminiHistory | null> {
+  await connection();
   const hit = hist.get(league);
   if (hit && Date.now() - hit.at < TTL) return hit.v;
   const v = await readPrivateJson<GeminiHistory>(`v1/gemini/${league}/history.json`);
