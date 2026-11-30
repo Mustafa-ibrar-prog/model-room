@@ -309,6 +309,12 @@ def official(rows: list[dict]) -> dict[str, dict]:
 
 
 # ------------------------------------------------------------------------------------------------ one game
+FOLLOW_UP = """
+
+FOLLOW-UP: in your previous answer you recommended the opportunities below but gave no sourced evidence. For each one,
+either give the full case (summary, evidence_for and evidence_against with citations, risks, model_missing) and keep
+"recommend", or change it to "pass" if the case does not hold up. Evaluate only these opportunities."""
+
 CHUNK = 60   # opportunities per request: Flash-Lite answered only a handful of 115-122 in one request (2026-11-30)
 
 
@@ -328,12 +334,14 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
     if cur:
         chunks.append(cur)
     gl = [c for c in cands if c["kind"] == "game"]
-    evals, notes, raws, outs, packs = [], [], [], [], 0
+    evals, notes, raws, outs, packs, all_ids = [], [], [], [], 0, {}
     for part in chunks:
         ctx = part if any(c["kind"] == "game" for c in part) else gl[:1] + part        # every request sees the game model
         pack, ids = game_pack(league, g, ctx, players, research, les, now)
         packs += len(pack)
         o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)
+        if o.ok and not (o.json or {}).get("evaluations"):
+            o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)          # one retry when a chunk comes back empty
         outs.append(o)
         if not o.ok:
             if o.reason == "quota":
@@ -343,7 +351,26 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
         ev, nt = validate(_to_eval(o.json, ids), {k: cmap[k] for k in want}, research, pl)
         evals += ev
         notes += nt
-        raws += [x for x in (o.json or {}).get("evaluations", []) if ids.get(x.get("o")) in want]
+        chunk_raw = [dict(x, o=f"{len(all_ids)}:{x.get('o')}") for x in (o.json or {}).get("evaluations", []) if ids.get(x.get("o")) in want]
+        all_ids.update({f"{len(all_ids)}:{k}": v for k, v in ids.items()})
+        raws += chunk_raw
+    # A recommendation that came back without any sourced evidence: ask once for the case (or a change to Pass) instead
+    # of silently dropping it. The answer goes through the same validator.
+    bare = [e["candidate_id"] for e in evals if e["decision"] == "pass" and any(x.get("decision") == "recommend" and ids_all.get(x.get("o")) == e["candidate_id"]
+                                                                                  for x in raws for ids_all in [all_ids])]
+    if bare:
+        part = [cmap[c] for c in bare][:20]
+        ctx = gl[:1] + [c for c in part if c["kind"] != "game"] if gl and all(c["kind"] != "game" for c in part) else part
+        pack, ids = game_pack(league, g, ctx, players, research, les, now)
+        fo = client.generate_json(SYSTEM + FOLLOW_UP, pack, SCHEMA, max_tokens=12000)
+        outs.append(fo)
+        if fo.ok:
+            want = {c["id"] for c in part}
+            ev2, nt2 = validate(_to_eval(fo.json, ids), {k: cmap[k] for k in want}, research, pl)
+            fixed = {e["candidate_id"]: e for e in ev2}
+            evals = [fixed.get(e["candidate_id"], e) for e in evals]
+            notes += [f"follow-up: {n}" for n in nt2]
+            notes.append(f"follow-up asked for the evidence behind {len(part)} recommendation(s); {sum(e['decision'] == 'recommend' for e in ev2)} kept")
     ok = [o for o in outs if o.ok]
     o = ok[0] if ok else (outs[-1] if outs else client.Outcome(False, "", reason="error"))
     o.usage = {k: sum((x.usage or {}).get(k, 0) for x in outs) for k in ("prompt", "output", "thinking")}
@@ -364,7 +391,11 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
         c = cmap[e["candidate_id"]]
         e["disagrees_with_model"] = bool(e["selection"]) and e["selection"] != c.get("model_pick")
     raw = raws
-    diag = {"requests": len(outs), "failed_requests": sum(not x.ok for x in outs),"raw_recommended": sum(1 for x in raw if x.get("decision") == "recommend"),
+    fails: dict = {}
+    for x in outs:
+        if not x.ok:
+            fails[x.reason] = fails.get(x.reason, 0) + 1
+    diag = {"requests": len(outs), "failed_requests": sum(not x.ok for x in outs), "request_failures": fails,"raw_recommended": sum(1 for x in raw if x.get("decision") == "recommend"),
             "downgraded_no_evidence": sum("no supported evidence" in n for n in notes),
             "downgraded_out_player": sum("confirmed Out" in n for n in notes),
             "claims_dropped": sum("dropped a claim" in n for n in notes),
@@ -495,6 +526,9 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
             cov["models"].add(r["ai_model"])
             for k in ("raw_recommended", "downgraded_no_evidence", "downgraded_out_player", "claims_dropped"):
                 cov[k] += r["diagnostics"][k]
+            for k, n in r["diagnostics"].get("request_failures", {}).items():
+                cov["failures"][f"request {k}"] = cov["failures"].get(f"request {k}", 0) + n
+            cov["follow_up_kept"] = cov.get("follow_up_kept", 0) + sum(int(n.split("; ")[1].split(" ")[0]) for n in r["validator_notes"] if n.startswith("follow-up asked"))
             for q, n in r["diagnostics"]["raw_quality"].items():
                 cov["raw_quality"][q] += n
             for k, v in r["coverage"]["by_market"].items():
