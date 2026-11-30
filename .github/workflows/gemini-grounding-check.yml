@@ -70,17 +70,12 @@ jobs:
               print("usage:", json.dumps(d.get("usageMetadata", {})))
               text = "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts", []))
               print("answer first 200 chars:", text[:200].replace("\n", " "))
-          st, d = call("/models/gemini-3.5-flash-lite:generateContent", {"contents": [{"role": "user", "parts": [{"text": "Reply with one word: ready"}]}], "generationConfig": {"maxOutputTokens": 8}})
-          show("control: gemini-3.5-flash-lite, NO grounding", st, d)
-          st, d = call("/models/gemini-3.8-flash:generateContent", {"contents": [{"role": "user", "parts": [{"text": q}]}], "tools": [{"google_search": {}}], "generationConfig": {"maxOutputTokens": 700}})
-          show("gemini-3.8-flash, grounded", st, d)
-          st, d = call("/interactions", {"model": "gemini-3.5-flash-lite", "input": q, "tools": [{"type": "google_search"}]})
-          print("\n== interactions API, gemini-3.5-flash-lite, grounded | HTTP", st)
-          if st != 200:
-              print("error:", d.get("_error", "")[:900])
-          else:
-              steps = d.get("steps") or d.get("outputs") or []
-              print("top-level keys:", sorted(d.keys()))
-              print("step types:", [s.get("type") for s in steps][:20] if isinstance(steps, list) else type(steps).__name__)
-              print("raw (first 1200 chars, text only):", json.dumps(d)[:1200])
+          # Round 3: the URL context tool (Gemini reads a page we name; no search). One request, a public ESPN news feed.
+          st, d = call("/models/gemini-3.5-flash-lite:generateContent", {"contents": [{"role": "user", "parts": [{"text":
+              "Read https://www.espn.com/nba/injuries and name three players listed Out, with the page's update time if shown."}]}],
+              "tools": [{"url_context": {}}], "generationConfig": {"maxOutputTokens": 400}})
+          show("gemini-3.5-flash-lite, url_context tool", st, d)
+          if st == 200:
+              c = (d.get("candidates") or [{}])[0]
+              print("url context metadata:", json.dumps(c.get("urlContextMetadata") or c.get("url_context_metadata") or {})[:600])
           PY
