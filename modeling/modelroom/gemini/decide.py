@@ -315,7 +315,7 @@ FOLLOW-UP: in your previous answer you recommended the opportunities below but g
 either give the full case (summary, evidence_for and evidence_against with citations, risks, model_missing) and keep
 "recommend", or change it to "pass" if the case does not hold up. Evaluate only these opportunities."""
 
-CHUNK = 60   # opportunities per request: Flash-Lite answered only a handful of 115-122 in one request (2026-11-30)
+CHUNK = 45   # opportunities per request: Flash-Lite answered only a handful of 115-122 in one request, and cut off some 60s (2026-11-30)
 
 
 def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: list[dict], les: list[str], now: datetime) -> dict:
@@ -340,8 +340,8 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
         pack, ids = game_pack(league, g, ctx, players, research, les, now)
         packs += len(pack)
         o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)
-        if o.ok and not (o.json or {}).get("evaluations"):
-            o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)          # one retry when a chunk comes back empty
+        if (o.ok and not (o.json or {}).get("evaluations")) or (not o.ok and o.reason in ("format", "timeout", "error")):
+            o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)          # one retry: empty, cut-off or failed answer
         outs.append(o)
         if not o.ok:
             if o.reason == "quota":
