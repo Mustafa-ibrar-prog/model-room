@@ -52,7 +52,7 @@ REFRESH_STALE_H = 3
 MAX_CALLS_PER_RUN = int(os.environ.get("MODELROOM_AI_MAX_CALLS", "16"))
 DAILY_CAP = int(os.environ.get("MODELROOM_AI_DAILY_CALLS", "500"))
 PARALLEL = 3
-VERSION = "ai-decision-3"          # 3: statistical evidence counts (2026-11-30, after 1 raw recommendation in 911)
+VERSION = "ai-decision-4"          # 4: evidence follow-up and chunk retry (2026-11-30); 3: statistical evidence counts
 PREFIX = "v1/gemini"
 
 SYSTEM = """You are Model Room's prediction analyst. You make the FINAL decision on every bet in one game.
