@@ -154,4 +154,4 @@ def test_quota_falls_back_then_reports(monkeypatch):
         tried.append(model)
         return 429, {}
     o = client.generate_json("s", "u", {"type": "object"}, post=post)
-    assert not o.ok and o.reason == "quota" and tried == [client.DEFAULT_MODEL, client.FALLBACK_MODEL]
+    assert not o.ok and o.reason == "quota" and tried == [client.DEFAULT_MODEL, client.MIDDLE_MODEL, client.FALLBACK_MODEL]

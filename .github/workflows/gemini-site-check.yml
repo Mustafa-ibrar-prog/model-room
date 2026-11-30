@@ -1,0 +1,38 @@
+name: Gemini Picks site check (TEST, manual, read-only)
+
+# Loads the TEST Gemini Picks page, the homepage, the Performance Gemini tab and the paused Pick of the Day page
+# (Moose, 2026-11-30). Prints yes/no checks and counts only: no lines, prices or player names. Never calls Gemini.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://model-room-git-preview-computer-citi.vercel.app
+    steps:
+      - name: Pages
+        run: |
+          for p in "picks" "home:" "perf_nba:performance?tab=gemini" "perf_nfl:performance?tab=gemini&league=nfl" "perf_props:performance?tab=nba-props" "potd:pick-of-the-day"; do
+            name=${p%%:*}; path=${p#*:}; [ "$name" = "$p" ] && path=$p
+            curl -sS -L --max-time 90 -o "/tmp/$name.html" -w "$name HTTP %{http_code}\n" "$SITE/$path"
+          done
+          python3 - <<'PY'
+          import re
+          def page(n): return open(f"/tmp/{n}.html", encoding="utf-8", errors="replace").read()
+          picks, home, pn, pf, pp, potd = (page(n) for n in ("picks", "home", "perf_nba", "perf_nfl", "perf_props", "potd"))
+          print("picks: heading", "Gemini Picks" in picks, "| NBA section", ">NBA<" in picks, "| NFL section", ">NFL<" in picks)
+          print("picks: recommendation cards", picks.count("<article"), "| 'No recommendation right now'", picks.count("No recommendation right now"),
+                "| passed list", "Bets Gemini passed on" in picks, "| reviewed stamp", picks.count("Reviewed "))
+          print("picks: expandable sections", {k: picks.count(k) for k in ("Research sources", "Model details", "Market details", "Evidence against", "Advanced analysis")})
+          print("home: Gemini section", "Gemini&#x27;s picks" in home or "Gemini's picks" in home, "| nav has Gemini Picks", "Gemini Picks" in home, "| nav links Pick of the Day", 'href="/pick-of-the-day"' in home)
+          print("performance gemini tab: tab present", "Gemini Picks" in pn, "| NBA page", "Gemini picks" in pn or "No Gemini NBA picks graded yet" in pn, "| NFL page", "No Gemini NFL picks graded yet" in pf or "Gemini picks" in pf)
+          print("performance props tab unchanged: date nav", 'aria-label="Date"' in pp, "| record panel", "player picks" in pp)
+          print("pick of the day page still loads:", "Pick of the Day" in potd)
+          for s in ("GEMINI_API_KEY", "AIza", "x-goog-api-key", "R2_", "r2.cloudflarestorage.com", "private_key"):
+              print(f"secret marker {s!r} anywhere:", any(s in x for x in (picks, home, pn, pf)))
+          PY
