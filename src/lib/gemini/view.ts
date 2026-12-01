@@ -116,7 +116,6 @@ function details(c: { kind: string; market?: string; model: Record<string, unkno
     const od = (((c.player ?? {}) as Record<string, unknown>).opp_defense ?? {}) as Record<string, string>;
     if (c.market && od[c.market]) out.push({ label: "Opponent defense", value: `${String((c.player as Record<string, unknown>).opp ?? "Opponent")} ${od[c.market]}` });
     else if (x.opp_defense) out.push({ label: "Opponent defense", value: String(x.opp_defense) });
-    if (m.model_version) out.push({ label: "Model version", value: String(m.model_version) });
   } else {
     if (num(m.margin) != null) out.push({ label: "Projected margin (home)", value: signed(Math.round(num(m.margin)! * 10) / 10) });
     if (num(m.total) != null) out.push({ label: "Projected total", value: String(Math.round(num(m.total)! * 10) / 10) });

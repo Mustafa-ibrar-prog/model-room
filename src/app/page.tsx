@@ -116,7 +116,7 @@ async function Today({ searchParams }: { searchParams: SP }) {
   );
 }
 
-/** Up to three of the AI's current recommendations across NBA and NFL (its own cross-slate ranking). */
+/** Up to three current Model Picks across NBA and NFL (the cross-slate ranking). */
 async function TopPicks() {
   const [nba, nfl, ranking] = await Promise.all([getSlate("nba"), getSlate("nfl"), getRanking()]);
   const all = recommendations(slateDecisions([nba, nfl], ranking, nowMs())).slice(0, 3);
@@ -124,7 +124,7 @@ async function TopPicks() {
   return (
     <section aria-labelledby="top-picks" className="rounded-2xl bg-navy-900 p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="top-picks" className="font-display text-2xl font-700 text-ink">AI Picks</h2>
+        <h2 id="top-picks" className="font-display text-2xl font-700 text-ink">Model Picks</h2>
         <Link href="/picks" className="text-sm font-500 text-mute hover:text-ink">Every pick and the research behind it</Link>
       </div>
       {all.length ? (
@@ -144,7 +144,7 @@ async function TopPicks() {
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-mute">No recommendation right now. The AI only recommends a bet when the evidence supports it.</p>
+        <p className="mt-2 text-mute">No Model Pick right now. Model Room only picks a bet when the evidence supports it.</p>
       )}
     </section>
   );

@@ -314,7 +314,7 @@ function Slip({ slip, price, pricing, onRemove, onClear, onAnalyze, analyzing, a
             {analyzing ? "Analyzing…" : "Analyze My Parlay"}
           </button>
           <p className="mt-2 text-center text-[0.82rem] text-faint">
-            {ai.enabled ? `Plain-English notes from ${ai.model}. ${ai.perDay} a day. It explains the numbers; it never changes them.` : "AI notes aren't switched on yet. The numbers work without them."}
+            {ai.enabled ? `Plain-English Model Analysis, ${ai.perDay} a day. It explains the numbers; it never changes them.` : "Model Analysis isn't switched on yet. The numbers work without it."}
           </p>
           {analysis ? <Analysis a={analysis} price={price} evidence={evidence} /> : null}
         </div>
@@ -400,7 +400,7 @@ function Analysis({ a, price, evidence }: { a: AiState<ParlayAi>; price: ParlayP
     return (
       <li key={l.id} className="rounded-md bg-navy-900 px-2.5 py-2">
         <p className="flex justify-between gap-3"><span className="text-ink">{l.label}</span><span className="font-mono text-model">{pct(l.p)}</span></p>
-        {n?.assessment ? <p className="mt-0.5 text-[0.72rem] text-faint">AI assessment: <span className="text-mute">{n.assessment}</span></p> : null}
+        {n?.assessment ? <p className="mt-0.5 text-[0.72rem] text-faint">Model assessment: <span className="text-mute">{n.assessment}</span></p> : null}
         {n?.hit.text ? <p className="mt-1 text-mute"><span className="font-600 text-good">Could hit: </span>{n.hit.text}{cite(n.hit).length ? <span className="text-[0.7rem] text-faint"> ({[...new Set(cite(n.hit))].join("; ")})</span> : null}</p> : null}
         {n?.miss.text ? <p className="mt-0.5 text-mute"><span className="font-600 text-edge">Could miss: </span>{n.miss.text}{cite(n.miss).length ? <span className="text-[0.7rem] text-faint"> ({[...new Set(cite(n.miss))].join("; ")})</span> : null}</p> : null}
         {n?.gap ? <p className="mt-0.5 text-[0.75rem] text-pending">Missing: {n.gap}</p> : null}
@@ -448,7 +448,7 @@ function Analysis({ a, price, evidence }: { a: AiState<ParlayAi>; price: ParlayP
   return (
     <div className="mt-3 space-y-3 rounded-lg border border-navy-700 bg-navy-850 p-3 text-sm">
       {ok ? (
-        <p className="text-[0.72rem] text-faint">AI explanation · {ok.model}{ok.cached ? " · saved answer" : ""} · ranking, numbers and evidence come from Model Room; the AI picks and words the reasons</p>
+        <p className="text-[0.72rem] text-faint">Model Analysis{ok.cached ? " · saved answer" : ""} · ranking, numbers and evidence come from the statistical model; the analysis picks and words the reasons</p>
       ) : (
         <p className="text-mute">{a.status === "unavailable" ? a.message : ""} The evidence below is Model Room&apos;s own data.</p>
       )}
@@ -517,13 +517,13 @@ function Picks({ slipIds, onAdd, ai, history }: { slipIds: string[]; onAdd: (l: 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-700 px-4 py-3">
         <div>
           <h2 className="font-display text-xl font-700 text-ink">Picks to consider</h2>
-          <p className="text-xs text-mute">Where the model and a stored sportsbook price disagree most. Ranked by the model, not by AI.</p>
+          <p className="text-xs text-mute">Where the model and a stored sportsbook price disagree most. Ranked by the statistical model.</p>
         </div>
         {picks === null ? (
           <button onClick={load} className="rounded-md border border-navy-600 px-3 py-1.5 text-sm font-600 text-ink hover:border-model">{loading ? "Loading…" : "Show picks"}</button>
         ) : picks.length && ai.enabled ? (
           <button onClick={explain} disabled={reviewing} className="rounded-md border border-navy-600 px-3 py-1.5 text-sm font-600 text-ink hover:border-model disabled:opacity-50">
-            {reviewing ? "Reviewing…" : "Explain with AI"}
+            {reviewing ? "Reviewing…" : "Model Analysis"}
           </button>
         ) : null}
       </div>
@@ -534,7 +534,7 @@ function Picks({ slipIds, onAdd, ai, history }: { slipIds: string[]; onAdd: (l: 
       ) : null}
       {picks !== null && picks.length === 0 ? <p className="p-4 text-sm text-mute">No legs with both a model probability and a stored sportsbook price right now.</p> : null}
       {review && review.status !== "ok" ? <p className="px-4 pt-3 text-sm text-mute">{review.message}</p> : null}
-      {review?.status === "ok" && review.text.overview ? <p className="px-4 pt-3 text-sm text-mute"><span className="text-faint">AI ({review.model}, unvalidated): </span>{review.text.overview}</p> : null}
+      {review?.status === "ok" && review.text.overview ? <p className="px-4 pt-3 text-sm text-mute"><span className="text-faint">Model Analysis (unvalidated): </span>{review.text.overview}</p> : null}
       {picks?.length ? (
         <ol className="divide-y divide-navy-700">
           {picks.map((p, i) => {
@@ -557,7 +557,7 @@ function Picks({ slipIds, onAdd, ai, history }: { slipIds: string[]; onAdd: (l: 
                 </div>
                 <p className="mt-1 text-xs text-mute">{p.why.join(" ")}</p>
                 <p className="mt-0.5 text-xs text-faint">Could change it: {p.invalidators.join(" ")}</p>
-                {n ? <p className="mt-1 text-xs text-mute"><span className="text-faint">AI note: </span>{[n.why, n.check].filter(Boolean).join(" ")}</p> : null}
+                {n ? <p className="mt-1 text-xs text-mute"><span className="text-faint">Model note: </span>{[n.why, n.check].filter(Boolean).join(" ")}</p> : null}
               </li>
             );
           })}
@@ -575,7 +575,7 @@ function Method({ validation, asOf, ai }: { validation: Validation | null; asOf:
       <div className="mt-3 space-y-3 text-mute">
         <p>Each leg&apos;s chance comes from the same model as the props and game pages. Legs are joined with correlations measured from past box scores: same player, teammates, opponents, and player vs game result and total. Legs in different games are treated as unrelated after testing that on every night of past seasons.</p>
         <p>When there isn&apos;t enough history to measure a link, you get a range that holds whatever the link, not a guess. Sportsbook prices are shown only when stored; nothing is estimated.</p>
-        <p>AI ({ai.model}) only explains these numbers in words. It can&apos;t add legs, change a probability or see anything beyond what&apos;s on this page{ai.enabled ? "" : ", and it isn't switched on yet"}.</p>
+        <p>Model Analysis only explains these numbers in words. It can&apos;t add legs, change a probability or see anything beyond what&apos;s on this page{ai.enabled ? "" : ", and it isn't switched on yet"}.</p>
         {validation?.parlay.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[30rem] text-left text-xs">

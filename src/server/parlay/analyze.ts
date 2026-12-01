@@ -28,7 +28,7 @@ export async function explainParlay(price: ParlayPrice, evidence: Record<string,
   const key = hash(`parlay:${GEMINI_MODEL}:${JSON.stringify(pack)}`);
   const hit = cacheGet<ParlayAi>(key);
   if (hit) return { status: "ok", model: PUBLIC_AI_NAME, cached: true, text: hit };
-  if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "AI explanations aren't switched on for this site yet. The numbers above are complete." };
+  if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "Model Analysis isn't switched on for this site yet. The numbers above are complete." };
   const cap = takeQuota(who.id, who.net);
   if (!cap.ok) return { status: "unavailable", reason: cap.scope, message: cap.message };
   const out = await generateJson({
@@ -49,7 +49,7 @@ export async function explainParlay(price: ParlayPrice, evidence: Record<string,
   });
   if (!out.ok) return { status: "unavailable", reason: out.reason, message: `${out.message} The numbers above are complete.` };
   const v = validateParlayAi(out.json, pack);
-  if (!v) return { status: "unavailable", reason: "rejected", message: "The AI answer didn't pass our checks, so it isn't shown. The numbers above are complete." };
+  if (!v) return { status: "unavailable", reason: "rejected", message: "The Model Analysis answer didn't pass our checks, so it isn't shown. The numbers above are complete." };
   cacheSet(key, v);
   return { status: "ok", model: PUBLIC_AI_NAME, cached: false, text: v };
 }
@@ -60,7 +60,7 @@ export async function reviewPicks(picks: Pick[], catalogs: Catalog[], who: { id:
   const key = hash(`picks:${GEMINI_MODEL}:${JSON.stringify(pack)}`);
   const hit = cacheGet<PicksAi>(key);
   if (hit) return { status: "ok", model: PUBLIC_AI_NAME, cached: true, text: hit };
-  if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "AI review isn't switched on for this site yet." };
+  if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "Model Analysis isn't switched on for this site yet." };
   const cap = takeQuota(who.id, who.net);
   if (!cap.ok) return { status: "unavailable", reason: cap.scope, message: cap.message };
   const out = await generateJson({
@@ -70,7 +70,7 @@ export async function reviewPicks(picks: Pick[], catalogs: Catalog[], who: { id:
   });
   if (!out.ok) return { status: "unavailable", reason: out.reason, message: out.message };
   const v = validatePicksAi(out.json, pack);
-  if (!v) return { status: "unavailable", reason: "rejected", message: "The AI answer didn't pass our checks, so it isn't shown." };
+  if (!v) return { status: "unavailable", reason: "rejected", message: "The Model Analysis answer didn't pass our checks, so it isn't shown." };
   cacheSet(key, v);
   return { status: "ok", model: PUBLIC_AI_NAME, cached: false, text: v };
 }
@@ -81,7 +81,7 @@ export async function reviewWithAi(pack: ReviewPack, who: { id: string; net: str
   const key = hash(`review:${GEMINI_MODEL}:${JSON.stringify(pack)}`);
   const hit = cacheGet<ReviewAi>(key);
   if (hit) return { status: "ok", model: PUBLIC_AI_NAME, cached: true, text: hit };
-  if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "AI review isn't switched on for this site yet. The evidence counts are complete." };
+  if (!geminiEnabled()) return { status: "unavailable", reason: "disabled", message: "Model Analysis isn't switched on for this site yet. The evidence counts are complete." };
   const cap = takeQuota(who.id, who.net);
   if (!cap.ok) return { status: "unavailable", reason: cap.scope, message: cap.message };
   const out = await generateJson({
@@ -98,7 +98,7 @@ export async function reviewWithAi(pack: ReviewPack, who: { id: string; net: str
   });
   if (!out.ok) return { status: "unavailable", reason: out.reason, message: out.message };
   const v = validateReviewAi(out.json, pack);
-  if (!v) return { status: "unavailable", reason: "rejected", message: "The AI answer didn't pass our checks, so it isn't shown." };
+  if (!v) return { status: "unavailable", reason: "rejected", message: "The Model Analysis answer didn't pass our checks, so it isn't shown." };
   cacheSet(key, v);
   return { status: "ok", model: PUBLIC_AI_NAME, cached: false, text: v };
 }

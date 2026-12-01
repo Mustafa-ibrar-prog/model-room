@@ -42,7 +42,7 @@ export function BoardReview({ slipIds, onAdd, ai }: { slipIds: string[]; onAdd: 
           {data === null ? (
             <button onClick={() => run(false)} disabled={busy} className="rounded-md border border-navy-600 px-3 py-1.5 text-sm font-600 text-ink hover:border-model disabled:opacity-50">{busy ? "Checking…" : "Check the boards"}</button>
           ) : ai.enabled && data.ai?.status !== "ok" ? (
-            <button onClick={() => run(true)} disabled={busy} className="rounded-md border border-navy-600 px-3 py-1.5 text-sm font-600 text-ink hover:border-model disabled:opacity-50">{busy ? "Reviewing…" : "Review with AI"}</button>
+            <button onClick={() => run(true)} disabled={busy} className="rounded-md border border-navy-600 px-3 py-1.5 text-sm font-600 text-ink hover:border-model disabled:opacity-50">{busy ? "Reviewing…" : "Model Analysis"}</button>
           ) : null}
         </div>
       </div>
@@ -79,7 +79,7 @@ export function BoardReview({ slipIds, onAdd, ai }: { slipIds: string[]; onAdd: 
                         </div>
                         {n ? (
                           <div className="mt-1 space-y-0.5 text-mute">
-                            <p className="text-[0.72rem] text-faint">AI: {n.verdict}</p>
+                            <p className="text-[0.72rem] text-faint">Model Analysis: {n.verdict}</p>
                             {n.why.text ? <p><span className="font-600 text-good">Why: </span>{n.why.text}</p> : null}
                             {n.risk.text ? <p><span className="font-600 text-edge">Risk: </span>{n.risk.text}</p> : null}
                           </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 export type PerfTab = "ai" | "nba-props" | "nfl-props" | "nba" | "nfl" | "stats";
 
 const TABS: { key: PerfTab; href: string; label: string }[] = [
-  { key: "ai", href: "/performance?tab=ai", label: "AI Picks" },
+  { key: "ai", href: "/performance?tab=model-picks", label: "Model Picks" },
   { key: "nba-props", href: "/performance?tab=nba-props", label: "NBA Props" },
   { key: "nfl-props", href: "/performance?tab=nfl-props", label: "NFL Props" },
   { key: "nba", href: "/performance?tab=nba", label: "NBA Games" },
