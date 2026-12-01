@@ -159,7 +159,8 @@ def _load_run(reader, key: str, cache: dict) -> dict | None:
 
 
 def _research_view(run: dict, ev: dict) -> list[dict]:
-    items = {it["id"]: it for it in (run.get("research") or {}).get("items", [])}
+    res = run.get("research") or []
+    items = {it["id"]: it for it in (res.get("items", []) if isinstance(res, dict) else res)}     # per-game runs store a list
     ids = {i for k in ("evidence_for", "evidence_against", "research_findings") for x in ev.get(k, []) for i in x["cites"] if i in items}
     return [{k: items[i].get(k) for k in ("id", "kind", "source", "url", "published", "retrieved", "status", "text")} for i in sorted(ids, key=lambda s: int(s[1:]))]
 
@@ -343,5 +344,11 @@ def main(argv=None) -> int:
     ap.add_argument("--league", default="nba,nfl")
     ap.add_argument("--no-review", action="store_true")
     a = ap.parse_args(argv)
-    print(json.dumps(run(tuple(a.league.split(",")), do_review=not a.no_review), default=str))
+    lg = tuple(a.league.split(","))
+    print(json.dumps(run(lg, do_review=not a.no_review), default=str))
+    try:                                   # shadow comparison (Moose 2026-11-30): read-only, counts only in the log
+        from . import shadow_compare
+        print(json.dumps({"shadow_comparison": shadow_compare.run(leagues=lg)}, default=str))
+    except Exception as e:  # noqa: BLE001
+        print(f"shadow comparison not available: {type(e).__name__}")
     return 0

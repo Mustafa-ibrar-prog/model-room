@@ -29,10 +29,14 @@ FACTORS = {
 }
 
 
+COMMON = {"The", "He", "His", "Model", "Season", "Hit", "Averages", "Averaging", "Recent", "Opponent", "Over", "Under", "Projected",
+          "Minutes", "Blowout", "Steals", "Blocks", "Shooting", "Limited", "Strong", "High", "Solid", "Has", "Is", "With", "In", "A", "No"}
+
+
 def mask(t: str) -> str:
+    """Numbers -> '#', every capitalised word -> 'X' unless it is a common sentence word (names never reach the logs)."""
     t = re.sub(r"\d+(?:\.\d+)?%?", "#", t)
-    w = t.split()
-    return " ".join([w[0]] + [("X" if x[:1].isupper() else x) for x in w[1:]]) if w else ""
+    return " ".join("X" if x[:1].isupper() and x.strip(".,;:") not in COMMON else x for x in t.split())
 
 
 def bucket(p):
@@ -178,6 +182,10 @@ def run(since: str) -> dict:
         res[lg] = {"ai": pick(s.get("gemini")), "model_same_bets": pick(s.get("model_same")), "model_rule": pick(s.get("model_rule")),
                    "by_price": {k: pick(v) for k, v in (s.get("by_price") or {}).items()}}
     out["graded"] = res
+    try:
+        out["shadow_comparison"] = json.loads(rd.get("v1/gemini/shadow/comparison.json"))
+    except Exception:  # noqa: BLE001
+        out["shadow_comparison"] = "not written yet"
     return out
 
 
