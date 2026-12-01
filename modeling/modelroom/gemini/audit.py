@@ -183,9 +183,109 @@ def run(since: str) -> dict:
                    "by_price": {k: pick(v) for k, v in (s.get("by_price") or {}).items()}}
     out["graded"] = res
     try:
+        out["investigation"] = investigate(rd, since)
+    except Exception as e:  # noqa: BLE001
+        out["investigation"] = f"failed: {type(e).__name__}"
+    try:
         out["shadow_comparison"] = json.loads(rd.get("v1/gemini/shadow/comparison.json"))
     except Exception:  # noqa: BLE001
         out["shadow_comparison"] = "not written yet"
+    return out
+
+
+def investigate(rd, since: str) -> dict:
+    """Moose 2026-12-01: why B makes no picks, whether its bar is reachable with free sources, why A never disagrees,
+    and whether C's median thresholds give better opportunities or just more Overs. Same-moment runs only."""
+    runs = defaultdict(dict)                                     # (league, game, run_at) -> version -> run
+    for v, pre in (("live", "v1/gemini/{lg}/games/"), ("A", "v1/gemini/shadow/A/{lg}/games/"), ("B", "v1/gemini/shadow/B/{lg}/games/"),
+                   ("C", "v1/gemini/shadow/C/{lg}/games/")):
+        for lg in ("nba", "nfl"):
+            for k in rd.list(pre.format(lg=lg)):
+                parts = k.split("/")
+                d = next((x for x in parts if len(x) == 10 and x[4] == "-"), "")
+                if d < since or "/run-" not in k:
+                    continue
+                try:
+                    r = json.loads(rd.get(k))
+                except Exception:  # noqa: BLE001
+                    continue
+                if v == "live" and str(r.get("version", "")) < "ai-decision-4":
+                    continue
+                runs[(lg, r["game"]["game_id"], r["run_at"])][v] = r
+    same = [x for x in runs.values() if all(v in x for v in ("live", "A", "B", "C"))]
+    out: dict = {"same_moment_game_runs": len(same)}
+
+    # ---- B
+    notes = Counter()
+    ncat = Counter()
+    counter = Counter()
+    raw = 0
+    research_kinds = Counter()
+    players_with_news, players = 0, 0
+    for x in same:
+        b = x["B"]
+        raw += (b.get("diagnostics") or {}).get("raw_recommended", 0)
+        for n in b.get("validator_notes", []):
+            m = re.search(r"B: (\d+) evidence categories", n)
+            if m:
+                notes["fewer than 3 categories"] += 1
+                ncat[int(m.group(1))] += 1
+            elif "no evaluated counter-argument" in n:
+                notes["no counter-argument"] += 1
+            elif "high without independent research" in n:
+                notes["high lowered (no independent research)"] += 1
+            elif "no supported evidence" in n:
+                notes["no supported evidence"] += 1
+        downgraded = {n.split(":")[0] for n in b.get("validator_notes", []) if ": B: " in n}
+        for e in b["evaluations"]:
+            if e["candidate_id"] in downgraded:
+                counter["counter given" if e.get("strongest_counter") else "no counter"] += 1
+        for it in b.get("research", []):
+            research_kinds[it.get("kind")] += 1
+        names = {c.get("player") for c in b["candidates"] if c["kind"] == "prop"}
+        news_names = {p for it in b.get("research", []) if it.get("kind") == "news" for p in it.get("players") or []} | \
+                     {it.get("player") for it in b.get("research", []) if it.get("kind") == "injury"}
+        players += len(names)
+        players_with_news += len(names & news_names)
+    tags = Counter(cat for x in same for e in x["B"]["evaluations"] for cat in (e.get("categories") or []))
+    out["B"] = {"raw_recommendations": raw, "downgrade_reasons": dict(notes), "counter_argument_on_downgraded": dict(counter), "categories_found_on_downgraded": dict(ncat),
+                "category_tags_used_on_all_claims": dict(tags), "research_items_per_game_run": round(sum(research_kinds.values()) / len(same), 1) if same else None,
+                "research_kinds": dict(research_kinds), "players_with_any_news_or_injury_item": f"{players_with_news}/{players}",
+                "recommendations_after_checks": sum(e["decision"] == "recommend" for x in same for e in x["B"]["evaluations"])}
+
+    # ---- A
+    lean_hi, n_ev, rec_lowp = 0, 0, 0
+    a_rate, l_rate = Counter(), Counter()
+    for x in same:
+        for v, tgt in (("A", a_rate), ("live", l_rate)):
+            cm = {c["id"]: c for c in x[v]["candidates"]}
+            for e in x[v]["evaluations"]:
+                c = cm.get(e["candidate_id"])
+                if not c or e.get("not_evaluated") or not e.get("selection"):
+                    continue
+                hi = max(c["sides"], key=lambda k: c["sides"][k].get("model_prob") or 0)
+                p = c["sides"][e["selection"]].get("model_prob")
+                tgt[(bucket(c["sides"][hi].get("model_prob")), "opp")] += 1
+                tgt[(bucket(c["sides"][hi].get("model_prob")), "rec")] += e["decision"] == "recommend"
+                if v == "A":
+                    n_ev += 1
+                    lean_hi += e["selection"] == hi
+                    rec_lowp += e["decision"] == "recommend" and (p or 0) < 0.5
+    rate = lambda t: {b: f"{t[(b, 'rec')]}/{t[(b, 'opp')]}" for b in ("<50%", "50%+", "55%+", "60%+", "65%+", "70%+", "80%+") if t[(b, "opp")]}  # noqa: E731
+    out["A"] = {"evaluated": n_ev, "lean_equals_higher_model_probability_side": lean_hi, "recommended_a_side_under_50pct": rec_lowp,
+                "recommend_rate_by_model_probability_A": rate(a_rate), "recommend_rate_by_model_probability_live": rate(l_rate)}
+
+    # ---- C
+    def offer(v):
+        ps = [max(s.get("model_prob") or 0 for s in c["sides"].values()) for x in same for c in x[v]["candidates"] if c.get("line_kind") == "model_threshold"]
+        sides = Counter(c.get("model_pick") for x in same for c in x[v]["candidates"] if c.get("line_kind") == "model_threshold")
+        recs = [(c, e) for x in same for c in x[v]["candidates"] for e in x[v]["evaluations"] if e["candidate_id"] == c["id"] and e["decision"] == "recommend" and c.get("line_kind") == "model_threshold"]
+        return {"model_only_offered": len(ps), "model_side_split": dict(sides),
+                "mean_model_side_prob": round(sum(ps) / len(ps), 3) if ps else None,
+                "offered_with_model_side_60pct_plus": sum(p >= 0.6 for p in ps),
+                "model_only_recommended": len(recs), "recommended_sides": dict(Counter(e["selection"] for _, e in recs)),
+                "mean_model_prob_of_recommended": round(sum(c["sides"][e["selection"]]["model_prob"] for c, e in recs) / len(recs), 3) if recs else None}
+    out["C_vs_live_model_only"] = {"live": offer("live"), "C": offer("C")}
     return out
 
 
