@@ -1,0 +1,39 @@
+name: AI decision audit (TEST, manual, read-only)
+
+# Moose 2026-11-30: independence, Over/Under balance and evidence quality of the AI decisions. Reads the private runs
+# with the READ-ONLY R2 token and the public ledger; changes nothing and calls no AI. Prints counts, rates and
+# number-masked text patterns only (public logs): no lines, prices or player names.
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "First Pacific date of runs to read"
+        default: "2026-11-30"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: The public decision ledger from the preview branch (read only)
+        run: |
+          git fetch -q --depth 1 origin preview
+          mkdir -p /tmp/pl && git archive FETCH_HEAD modeling/preview-ledger | tar -x -C /tmp/pl
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit
+        working-directory: modeling
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_READ_ACCESS_KEY_ID: ${{ secrets.R2_READ_ACCESS_KEY_ID }}
+          R2_READ_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET_ACCESS_KEY }}
+          MODELROOM_LEDGER_DIR: /tmp/pl/modeling/preview-ledger
+        run: |
+          pip install -q -e . boto3
+          python -m modelroom.gemini.audit --since "${{ inputs.since }}"
