@@ -202,18 +202,24 @@ def build(league: str, now: datetime, reader) -> dict:
               "home_name": g["home"].get("name"), "away_name": g["away"].get("name")}
              for g in board.get("upcoming", []) if g.get("start_time") and now < datetime.fromisoformat(g["start_time"]) <= end]
     if not games:
-        return {"games": [], "candidates": [], "players": {}, "research": None, "model_versions": {}}
+        return {"games": [], "candidates": [], "candidates_median": [], "players": {}, "research": None, "model_versions": {}}
     gids = {g["game_id"] for g in games}
     dates = sorted({datetime.fromisoformat(g["start_time"]).astimezone(PT).date().isoformat() for g in games})
     gl = game_lines_view(reader, league) if reader else None
     cands = [c for c in C.game_candidates(league, board, gl, now) if c["game_id"] in gids]
-    props, players = C.prop_candidates(league, props_board, prop_views(reader, league, dates) if reader else {}, evidence, now)
+    pv0 = prop_views(reader, league, dates) if reader else {}
+    props, players = C.prop_candidates(league, props_board, pv0, evidence, now)
     cands += [c for c in props if c["game_id"] in gids]
     C.model_rank(cands)
+    # shadow C only: the same game lines and priced props; model-only props at the median threshold
+    med, _ = C.prop_candidates(league, props_board, pv0, evidence, now, threshold="median")
+    cands_med = [dict(c) for c in cands if c["kind"] == "game" or c.get("line_kind") == "book"] + \
+        [c for c in med if c["game_id"] in gids and c.get("line_kind") == "model_threshold"]
+    C.model_rank(cands_med)
     names = {c["player"] for c in cands if c["kind"] == "prop"}
     team_names = {g[k] for g in games for k in ("home_name", "away_name") if g.get(k)}
     res = R.collect(league, games, injuries, evidence, names, team_names, now)
-    return {"games": games, "candidates": cands, "players": players, "research": res,
+    return {"games": games, "candidates": cands, "candidates_median": cands_med, "players": players, "research": res,
             "model_versions": {"games": (board.get("model") or {}).get("version"), "props": (props_board.get("model") or {}).get("version")}}
 
 
@@ -225,9 +231,9 @@ def game_research(items: list[dict], g: dict, names: set[str]) -> list[dict]:
     return [{**it, "id": f"r{i}"} for i, it in enumerate(out, 1)]
 
 
-def _opp_view(c: dict, oid: str) -> dict:
+def _opp_view(c: dict, oid: str, hide_pick: bool = False) -> dict:
     s = c["sides"]
-    x = {"o": oid, "market": c["market"], "line": c["line"], "line_kind": c.get("line_kind"), "model_pick": c.get("model_pick")}
+    x = {"o": oid, "market": c["market"], "line": c["line"], "line_kind": c.get("line_kind"), "model_pick": None if hide_pick else c.get("model_pick")}
     if c["kind"] == "prop":
         m, ctx = c["model"], c.get("context") or {}
         x.update({"player": c["player_id"], "proj": m.get("mean"), "median": m.get("median"), "range80": m.get("range_80"), "support": m.get("support"),
@@ -243,7 +249,8 @@ def _opp_view(c: dict, oid: str) -> dict:
     return {k: v for k, v in x.items() if v is not None}
 
 
-def game_pack(league: str, g: dict, cands: list[dict], players: dict, research: list[dict], les: list[str], now: datetime) -> tuple[str, dict]:
+def game_pack(league: str, g: dict, cands: list[dict], players: dict, research: list[dict], les: list[str], now: datetime,
+              hide_pick: bool = False) -> tuple[str, dict]:
     ids = {f"o{i}": c["id"] for i, c in enumerate(cands, 1)}
     rev = {v: k for k, v in ids.items()}
     gl = next((c for c in cands if c["kind"] == "game"), None)
@@ -252,7 +259,7 @@ def game_pack(league: str, g: dict, cands: list[dict], players: dict, research: 
             "GAME": {"game": f"{g['away']} @ {g['home']}", "start_pt": datetime.fromisoformat(g["start_time"]).astimezone(PT).strftime("%a %-I:%M %p PT"),
                      "model": gl["model"] if gl else None},
             "PLAYERS": {p: players.get(p) for p in pids},
-            "OPPORTUNITIES": [_opp_view(c, rev[c["id"]]) for c in cands],
+            "OPPORTUNITIES": [_opp_view(c, rev[c["id"]], hide_pick) for c in cands],
             "RESEARCH": [{k: v for k, v in it.items() if k not in ("retrieved", "game_id") and v not in (None, [], "")} for it in research],
             "LESSONS": les}
     return json.dumps(pack, separators=(",", ":"), default=str), ids
@@ -270,10 +277,10 @@ def _to_eval(raw: dict, ids: dict) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ public ledger
-def _row(league, run_at, model, c, decision, sel, quality, key, sha, e) -> dict:
+def _row(league, run_at, model, c, decision, sel, quality, key, sha, e, version: str = VERSION) -> dict:
     side = c["sides"].get(sel) if sel else None
     body = {"candidate": c["id"], "decision": decision, "selection": sel, "run": run_at}
-    return {"game_id": c["id"], "model_version": f"{VERSION}/{model or 'none'}", "inputs_hash": _h(e)[:16], "params_hash": _h(body)[:16],
+    return {"game_id": c["id"], "model_version": f"{version}/{model or 'none'}", "inputs_hash": _h(e)[:16], "params_hash": _h(body)[:16],
             "generated_at": run_at, "game_start": c["start_time"], "league": league, "kind": c["kind"], "event_game_id": c["game_id"],
             "market": c["market"], "line_kind": c.get("line_kind"), "player": c.get("player"), "team": c.get("team"), "game": c["game"],
             "decision": decision, "selection": sel, "evidence_quality": quality,
@@ -284,16 +291,17 @@ def _row(league, run_at, model, c, decision, sel, quality, key, sha, e) -> dict:
 def game_rows(league: str, g: dict, run: dict, key: str, sha: str, prior_recommended: set[str]) -> list[dict]:
     cands = {c["id"]: c for c in run["candidates"]}
     recs = [e for e in run["evaluations"] if e["decision"] == "recommend"]
-    rows = [{"game_id": f"gamerun|{league}|{g['game_id']}", "model_version": f"{VERSION}/{run.get('ai_model') or 'none'}", "inputs_hash": sha[:16],
+    ver = run.get("version", VERSION)
+    rows = [{"game_id": f"gamerun|{league}|{g['game_id']}", "model_version": f"{ver}/{run.get('ai_model') or 'none'}", "inputs_hash": sha[:16],
              "params_hash": run["run_at"], "generated_at": run["run_at"], "game_start": g["start_time"], "league": league, "kind": "game_run",
              "event_game_id": g["game_id"], "game": f"{g['away']} @ {g['home']}", "decision": "evaluated", "opportunities": len(run["candidates"]),
              "evaluated": run["coverage"]["evaluated"], "recommended": len(recs), "private_key": key, "private_sha256": sha}]
     for e in recs:
-        rows.append(_row(league, run["run_at"], run.get("ai_model"), cands[e["candidate_id"]], "recommend", e["selection"], e["evidence_quality"], key, sha, e))
+        rows.append(_row(league, run["run_at"], run.get("ai_model"), cands[e["candidate_id"]], "recommend", e["selection"], e["evidence_quality"], key, sha, e, ver))
     now_rec = {e["candidate_id"] for e in recs}
     for cid in sorted(prior_recommended - now_rec):
         if cid in cands:
-            rows.append(_row(league, run["run_at"], run.get("ai_model"), cands[cid], "withdrawn", None, None, key, sha, {"candidate_id": cid}))
+            rows.append(_row(league, run["run_at"], run.get("ai_model"), cands[cid], "withdrawn", None, None, key, sha, {"candidate_id": cid}, ver))
     return rows
 
 
@@ -318,7 +326,11 @@ either give the full case (summary, evidence_for and evidence_against with citat
 CHUNK = 45   # opportunities per request: Flash-Lite answered only a handful of 115-122 in one request, and cut off some 60s (2026-11-30)
 
 
-def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: list[dict], les: list[str], now: datetime) -> dict:
+def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: list[dict], les: list[str], now: datetime,
+                variant: dict | None = None) -> dict:
+    """variant (shadow tests only): system / schema / hide_pick / post (extra checks) / version / name. None = live."""
+    v = variant or {}
+    system, schema, hide = v.get("system", SYSTEM), v.get("schema", SCHEMA), bool(v.get("hide_pick"))
     names = {c["player"] for c in cands if c["kind"] == "prop"}
     research = game_research(items, g, names)
     cmap = {c["id"]: c for c in cands}
@@ -334,14 +346,14 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
     if cur:
         chunks.append(cur)
     gl = [c for c in cands if c["kind"] == "game"]
-    evals, notes, raws, outs, packs, all_ids = [], [], [], [], 0, {}
+    evals, notes, raws, outs, packs, all_ids, raw_by_cid = [], [], [], [], 0, {}, {}
     for part in chunks:
         ctx = part if any(c["kind"] == "game" for c in part) else gl[:1] + part        # every request sees the game model
-        pack, ids = game_pack(league, g, ctx, players, research, les, now)
+        pack, ids = game_pack(league, g, ctx, players, research, les, now, hide)
         packs += len(pack)
-        o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)
+        o = client.generate_json(system, pack, schema, max_tokens=24000)
         if (o.ok and not (o.json or {}).get("evaluations")) or (not o.ok and o.reason in ("format", "timeout", "error")):
-            o = client.generate_json(SYSTEM, pack, SCHEMA, max_tokens=24000)          # one retry: empty, cut-off or failed answer
+            o = client.generate_json(system, pack, schema, max_tokens=24000)          # one retry: empty, cut-off or failed answer
         outs.append(o)
         if not o.ok:
             if o.reason == "quota":
@@ -351,9 +363,11 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
         ev, nt = validate(_to_eval(o.json, ids), {k: cmap[k] for k in want}, research, pl)
         evals += ev
         notes += nt
-        chunk_raw = [dict(x, o=f"{len(all_ids)}:{x.get('o')}") for x in (o.json or {}).get("evaluations", []) if ids.get(x.get("o")) in want]
-        all_ids.update({f"{len(all_ids)}:{k}": v for k, v in ids.items()})
+        base = len(all_ids)
+        chunk_raw = [dict(x, o=f"{base}:{x.get('o')}") for x in (o.json or {}).get("evaluations", []) if ids.get(x.get("o")) in want]
+        all_ids.update({f"{base}:{k}": cid for k, cid in ids.items()})
         raws += chunk_raw
+        raw_by_cid.update({ids[x["o"]]: x for x in (o.json or {}).get("evaluations", []) if ids.get(x.get("o")) in want})
     # A recommendation that came back without any sourced evidence: ask once for the case (or a change to Pass) instead
     # of silently dropping it. The answer goes through the same validator.
     bare = [e["candidate_id"] for e in evals if e["decision"] == "pass" and any(x.get("decision") == "recommend" and ids_all.get(x.get("o")) == e["candidate_id"]
@@ -361,16 +375,19 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
     if bare:
         part = [cmap[c] for c in bare][:20]
         ctx = gl[:1] + [c for c in part if c["kind"] != "game"] if gl and all(c["kind"] != "game" for c in part) else part
-        pack, ids = game_pack(league, g, ctx, players, research, les, now)
-        fo = client.generate_json(SYSTEM + FOLLOW_UP, pack, SCHEMA, max_tokens=12000)
+        pack, ids = game_pack(league, g, ctx, players, research, les, now, hide)
+        fo = client.generate_json(system + FOLLOW_UP, pack, schema, max_tokens=12000)
         outs.append(fo)
         if fo.ok:
             want = {c["id"] for c in part}
+            raw_by_cid.update({ids[x["o"]]: x for x in (fo.json or {}).get("evaluations", []) if ids.get(x.get("o")) in want})
             ev2, nt2 = validate(_to_eval(fo.json, ids), {k: cmap[k] for k in want}, research, pl)
             fixed = {e["candidate_id"]: e for e in ev2}
             evals = [fixed.get(e["candidate_id"], e) for e in evals]
             notes += [f"follow-up: {n}" for n in nt2]
             notes.append(f"follow-up asked for the evidence behind {len(part)} recommendation(s); {sum(e['decision'] == 'recommend' for e in ev2)} kept")
+    if v.get("post"):
+        evals = v["post"](evals, raw_by_cid, cmap, research, pl, notes)
     ok = [o for o in outs if o.ok]
     o = ok[0] if ok else (outs[-1] if outs else client.Outcome(False, "", reason="error"))
     o.usage = {k: sum((x.usage or {}).get(k, 0) for x in outs) for k in ("prompt", "output", "thinking")}
@@ -410,7 +427,7 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
         d = by_kind["game_line" if c["kind"] == "game" else c["market"]]
         d["evaluated"] += not e.get("not_evaluated")
         d["recommended"] += e["decision"] == "recommend"
-    return {"league": league, "version": VERSION, "game": g, "run_at": now.isoformat(timespec="seconds"),
+    return {"league": league, "version": v.get("version", VERSION), "variant": v.get("name", "live"), "game": g, "run_at": now.isoformat(timespec="seconds"),
             "status": "ok" if ok else f"unavailable: {o.reason}", "ai_model": ",".join(sorted({x.model for x in ok})) or None, "usage": o.usage,
             "latency_s": round(sum(x.latency_s for x in outs), 1),
             "web_search": "on" if client.search_enabled() else "off", "candidates": cands, "players": pl, "research": research,
@@ -431,11 +448,12 @@ def input_hash(g: dict, cands: list[dict], players: dict, items: list[dict], les
 
 
 # ------------------------------------------------------------------------------------------------ the run
-def _usage(reader, store, now: datetime, add: int = 0) -> int:
+def _usage(reader, store, now: datetime, add: int = 0, field: str = "requests") -> int:
     key = f"{PREFIX}/usage/{now.astimezone(PT).date().isoformat()}.json"
-    n = (_get_json(reader, key) or {}).get("requests", 0)
+    cur = _get_json(reader, key) or {}
+    n = cur.get(field, 0)
     if add and store is not None:
-        store.put(key, json.dumps({"requests": n + add, "updated_at": now.isoformat(timespec="seconds")}).encode())
+        store.put(key, json.dumps({**cur, field: n + add, "updated_at": now.isoformat(timespec="seconds")}).encode())
     return n + add
 
 
@@ -547,6 +565,9 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
             res = ledger.append_daily(pub, now, game_rows(lg, g, r, key, put["sha256"], prior))
             summary["public_lines"] = summary.get("public_lines", 0) + res.appended
         summary["coverage_this_run"] = {**{k: v for k, v in cov.items() if k != "models"}, "models": sorted(m for m in cov["models"] if m)}
+        if not stop and os.environ.get("MODELROOM_AI_SHADOWS", "on") == "on":
+            summary["shadows"], stop = run_shadows(lg, b, results, les, now, reader, store, write, used)
+            used += summary["shadows"].get("requests", 0)
         if write:
             store.put(f"{PREFIX}/{lg}/slate.json", json.dumps(slate, sort_keys=True, separators=(",", ":"), default=str).encode())
         out[lg] = summary
@@ -609,3 +630,55 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     print(json.dumps(run(tuple(a.league.split(","))), default=str))
     return 0
+
+
+# ------------------------------------------------------------------------------------------------ shadow tests
+def run_shadows(lg: str, b: dict, results: dict, les: list[str], now: datetime, reader, store, write: bool, used_live: int) -> tuple[dict, bool]:
+    """Shadows A, B and C on exactly the games the live engine just decided (same moment, same inputs)."""
+    from modelroom.archive import market_snapshots as MS
+    from . import shadow as S
+    V = S.variants(SYSTEM, SCHEMA)
+    games = {g["game_id"]: g for g in b["games"]}
+    due_games = [gid for gid, r in results.items() if r.get("status") == "ok"
+                 and datetime.fromisoformat(games[gid]["start_time"]) - now <= timedelta(hours=S.SHADOW_WINDOW_H)]
+    sh_used = _usage(reader, None, now, field="shadow_requests")
+    room = max(0, min(S.SHADOW_DAILY_CAP - sh_used, S.TOTAL_DAILY_CAP - used_live - sh_used)) // (S.REQUESTS_PER_GAME * len(V))
+    due_games = due_games[:room]
+    out = {"games": len(due_games), "requests": 0, "skipped_for_budget": len([gid for gid, r in results.items() if r.get("status") == "ok"]) - len(due_games)}
+    if not due_games:
+        return out, False
+    by_game = {gid: [c for c in b["candidates"] if c["game_id"] == gid] for gid in due_games}
+    by_game_med = {gid: [c for c in b.get("candidates_median", []) if c["game_id"] == gid] for gid in due_games}
+    jobs = [(name, gid) for gid in due_games for name in V]
+    with ThreadPoolExecutor(PARALLEL) as ex:
+        futs = {(name, gid): ex.submit(decide_game, lg, games[gid], by_game_med[gid] if V[name].get("candidates") == "median" else by_game[gid],
+                                       b["players"], b["research"]["items"], les, now, V[name]) for name, gid in jobs}
+        res = {k: f.result() for k, f in futs.items()}
+    stop = False
+    pub = ledger_path("gemini_shadow_decisions")
+    prior_rows = ledger.read_series(pub)
+    day = now.astimezone(PT).date().isoformat()
+    for (name, gid), r in res.items():
+        n = r.get("diagnostics", {}).get("requests", 1)
+        out["requests"] += n
+        d = out.setdefault(name, {"games": 0, "opportunities": 0, "evaluated": 0, "recommended": 0, "failed": 0})
+        if r["status"] != "ok":
+            d["failed"] += 1
+            stop = stop or "quota" in r["status"]
+            continue
+        d["games"] += 1
+        d["opportunities"] += r["coverage"]["opportunities"]
+        d["evaluated"] += r["coverage"]["evaluated"]
+        d["recommended"] += sum(e["decision"] == "recommend" for e in r["evaluations"])
+        if not write:
+            continue
+        body = json.dumps(r, sort_keys=True, separators=(",", ":"), default=str).encode()
+        key = f"{PREFIX}/shadow/{name}/{lg}/games/{day}/{gid}/run-{MS.stamp(now)}.json"
+        put = MS.put_verified(store, reader, key, body)
+        ver = V[name]["version"]
+        prior = {cid for cid, x in official([x for x in prior_rows if str(x.get("model_version", "")).startswith(ver + "/")]).items()
+                 if x.get("event_game_id") == gid and x["decision"] == "recommend"}
+        ledger.append_daily(pub, now, game_rows(lg, games[gid], r, key, put["sha256"], prior))
+    if write and out["requests"]:
+        _usage(reader, store, now, add=out["requests"], field="shadow_requests")
+    return out, stop

@@ -344,5 +344,11 @@ def main(argv=None) -> int:
     ap.add_argument("--league", default="nba,nfl")
     ap.add_argument("--no-review", action="store_true")
     a = ap.parse_args(argv)
-    print(json.dumps(run(tuple(a.league.split(",")), do_review=not a.no_review), default=str))
+    lg = tuple(a.league.split(","))
+    print(json.dumps(run(lg, do_review=not a.no_review), default=str))
+    try:                                   # shadow comparison (Moose 2026-11-30): read-only, counts only in the log
+        from . import shadow_compare
+        print(json.dumps({"shadow_comparison": shadow_compare.run(leagues=lg)}, default=str))
+    except Exception as e:  # noqa: BLE001
+        print(f"shadow comparison not available: {type(e).__name__}")
     return 0

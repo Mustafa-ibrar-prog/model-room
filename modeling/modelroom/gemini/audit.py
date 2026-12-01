@@ -182,6 +182,10 @@ def run(since: str) -> dict:
         res[lg] = {"ai": pick(s.get("gemini")), "model_same_bets": pick(s.get("model_same")), "model_rule": pick(s.get("model_rule")),
                    "by_price": {k: pick(v) for k, v in (s.get("by_price") or {}).items()}}
     out["graded"] = res
+    try:
+        out["shadow_comparison"] = json.loads(rd.get("v1/gemini/shadow/comparison.json"))
+    except Exception:  # noqa: BLE001
+        out["shadow_comparison"] = "not written yet"
     return out
 
 

@@ -94,6 +94,7 @@ def test_record_has_interval_expected_and_roi():
 
 
 def test_run_decides_every_opportunity_per_game_and_records(tmp_path, monkeypatch):
+    monkeypatch.setenv("MODELROOM_AI_SHADOWS", "off")
     monkeypatch.setenv("MODELROOM_LEDGER_DIR", str(tmp_path / "ledger"))
     monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
     store = LocalStore(tmp_path / "r2")
@@ -254,3 +255,86 @@ def test_research_view_reads_both_run_formats():
     item = {"id": "r1", "kind": "news", "source": "ESPN news", "url": None, "published": None, "retrieved": "t", "status": "reported", "text": "t"}
     assert grade._research_view({"research": [item]}, ev)[0]["source"] == "ESPN news"               # per-game runs
     assert grade._research_view({"research": {"items": [item]}}, ev)[0]["source"] == "ESPN news"    # league runs
+
+
+def test_shadows_run_on_the_same_games_and_never_touch_live(tmp_path, monkeypatch):
+    from modelroom.gemini import shadow as S
+    monkeypatch.setenv("MODELROOM_LEDGER_DIR", str(tmp_path / "ledger"))
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    store = LocalStore(tmp_path / "r2")
+    g = {"game_id": "g1", "start_time": "2026-11-30T20:00:00+00:00", "home": "AAA", "away": "BBB", "home_name": "A", "away_name": "B"}
+    base = {**_cand(), "league": "nba", "home": "AAA", "away": "BBB", "game": "BBB @ AAA", "player": "P One", "team": "AAA", "line_kind": "model_threshold",
+            "start_time": g["start_time"], "line": 20.0, "price_source": {"books": 0},
+            "sides": {"over": {"model_prob": 0.66, "price": None, "market_prob_novig": None, "edge": None},
+                      "under": {"model_prob": 0.34, "price": None, "market_prob_novig": None, "edge": None}}}
+    med = {**base, "line": 27.0, "sides": {"over": {"model_prob": 0.5, "price": None, "market_prob_novig": None, "edge": None},
+                                           "under": {"model_prob": 0.5, "price": None, "market_prob_novig": None, "edge": None}}}
+    C.model_rank([base])
+    C.model_rank([med])
+    monkeypatch.setattr(decide, "build", lambda lg, now, reader: {"games": [g], "candidates": [base], "candidates_median": [med], "players": {"p1": {}},
+                                                                  "research": {"items": [dict(RESEARCH[1], team="AAA")], "errors": [], "counts": {}}, "model_versions": {}}
+                        if lg == "nba" else {"games": [], "candidates": [], "candidates_median": [], "players": {}, "research": None, "model_versions": {}})
+    seen = {}
+
+    def post(model, body):
+        sysmsg = body["systemInstruction"]["parts"][0]["text"]
+        pack = json.loads(body["contents"][0]["parts"][0]["text"]) if body["contents"][0]["parts"][0]["text"].startswith("{\"league") else None
+        if not pack:
+            return 200, {"candidates": [{"content": {"parts": [{"text": json.dumps({"order": ["k1"]})}]}}]}
+        o = pack["OPPORTUNITIES"][0]
+        tag = "B" if "Evidence categories" in sysmsg else "A" if "deliberately NOT given" in sysmsg else ("C" if o["line"] == 27.0 else "live")
+        seen[tag] = o
+        e = {"o": o["o"], "decision": "recommend", "side": "over", "quality": "high", "reason": "Minutes up.", "summary": "Coach expects 34 minutes.",
+             "evidence_for": [{"text": "Coach expects 34 minutes.", "cites": ["r1"], "category": "minutes_role"},
+                              {"text": "Model is confident.", "cites": ["model"], "category": "model"},
+                              {"text": "Form is strong.", "cites": ["stats"], "category": "model"}],
+             "evidence_against": [], "risks": ["x"]}
+        if tag == "B":
+            e["strongest_counter"] = {"text": "No credible argument against.", "cites": [], "credible": False}
+        return 200, {"candidates": [{"content": {"parts": [{"text": json.dumps({"evaluations": [e]})}]}}]}
+    orig = client.generate_json
+    monkeypatch.setattr(client, "generate_json", lambda *a, **k: orig(*a, **{**k, "post": post}))
+    out = decide.run(("nba",), now=datetime(2026, 11, 30, 16, tzinfo=timezone.utc), store=store, reader=store)
+    assert set(seen) == {"live", "A", "B", "C"}
+    assert "model_pick" in seen["live"] and "model_pick" not in seen["A"]                          # A: the model's side hidden
+    assert seen["A"]["p_over"] == 0.66 and seen["A"]["p_under"] == 0.34                           # ... its numbers are not
+    assert seen["C"]["line"] == 27.0 and seen["live"]["line"] == 20.0                             # C: median threshold only in C
+    assert out["nba"]["shadows"]["A"]["recommended"] == 1 and out["nba"]["shadows"]["C"]["recommended"] == 1
+    assert out["nba"]["shadows"]["B"]["recommended"] == 0                                         # B: model + minutes = 2 categories
+    from modelroom.common import ledger
+    from modelroom.common.paths import ledger_path
+    live_rows = ledger.read_series(ledger_path("gemini_decisions"))
+    sh_rows = ledger.read_series(ledger_path("gemini_shadow_decisions"))
+    assert all(r["model_version"].startswith("ai-decision") for r in live_rows)
+    assert {r["model_version"].split("/")[0] for r in sh_rows} == {"shadow-A-1", "shadow-B-1", "shadow-C-1"}
+    assert json.loads(store.get("v1/gemini/nba/slate.json"))["games"]["g1"]["variant"] == "live"  # the site still reads live only
+    assert S.SHADOW_WINDOW_H == 8
+
+
+def test_shadow_comparison_uses_only_games_decided_at_the_same_moment(tmp_path, monkeypatch):
+    from modelroom.gemini import shadow_compare as SC
+    monkeypatch.setenv("MODELROOM_LEDGER_DIR", str(tmp_path / "ledger"))
+    store = LocalStore(tmp_path / "r2")
+    from modelroom.common import ledger
+    from modelroom.common.paths import ledger_path
+    cand = {**_cand(), "line_kind": "model_threshold", "model_pick": "over", "game": "BBB @ AAA"}
+    t = "2026-11-30T20:00:00+00:00"
+    rows_live, rows_sh = [], []
+    for v, ver in SC.VERSIONS.items():
+        key = f"k/{v}.json"
+        sel = "under" if v == "A" else "over"
+        store.put(key, json.dumps({"candidates": [cand], "evaluations": [{"candidate_id": cand["id"], "decision": "recommend", "selection": sel,
+                                   "evidence_quality": "medium", "evidence_for": [{"text": "Model is confident.", "cites": ["model"]}], "evidence_against": []}]}).encode())
+        run = {"run_at": t, "version": ver, "ai_model": "m", "candidates": [cand], "coverage": {"evaluated": 1},
+               "evaluations": [{"candidate_id": cand["id"], "decision": "recommend", "selection": sel, "evidence_quality": "medium"}]}
+        rows = decide.game_rows("nba", {"game_id": "g1", "start_time": cand["start_time"], "home": "AAA", "away": "BBB"}, run, key, "s" * 64, set())
+        (rows_live if v == "live" else rows_sh).extend(rows)
+    ledger.append_daily(ledger_path("gemini_decisions"), datetime(2026, 11, 30, 20, tzinfo=timezone.utc), rows_live)
+    ledger.append_daily(ledger_path("gemini_shadow_decisions"), datetime(2026, 11, 30, 20, tzinfo=timezone.utc), rows_sh)
+    monkeypatch.setattr(grade, "finals", lambda lg: ({"g1": {"home": 100, "away": 90}}, {("g1", "p1"): {"played": True, "points": 30.0}}))
+    out = SC.compare("nba", store)
+    assert out["matched_games"] == 1
+    v = out["versions"]
+    assert v["live"]["record"]["win"] == 1 and v["A"]["record"]["loss"] == 1        # 30 >= 24.5: over wins, under loses
+    assert v["A"]["disagrees_with_model"] == 1 and v["A"]["disagreements_record"]["loss"] == 1
+    assert v["live"]["by_price"]["model-only"]["graded"] == 1

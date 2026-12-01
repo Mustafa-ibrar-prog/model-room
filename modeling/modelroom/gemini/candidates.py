@@ -144,6 +144,15 @@ def _player_context(ev_player: dict | None, stat_key: str, line: float, strict: 
     return ctx
 
 
+def _median_threshold(m: dict) -> float | None:
+    """Shadow C (Moose 2026-11-30): the whole-number threshold nearest the model's MEDIAN (at least 1), so a model-only
+    bet sits near the middle of the model's own distribution instead of on the coarse published list."""
+    med = m.get("median") if m.get("median") is not None else m.get("mean")
+    if med is None:
+        return None
+    return float(max(1, int(math.floor(med + 0.5))))
+
+
 def _threshold(m: dict) -> float | None:
     """The model's own threshold for a player-stat with no sportsbook line: the published threshold nearest the
     projection (ties: the lower one), the same rule the model's recorded player picks use (picks.prop_picks), so the AI
@@ -175,7 +184,8 @@ def player_block(league: str, pl: dict, ev_player: dict | None, dfn: dict) -> di
     return out
 
 
-def prop_candidates(league: str, props_board: dict, day_views: dict[str, dict], evidence: dict, now: datetime) -> tuple[list[dict], dict]:
+def prop_candidates(league: str, props_board: dict, day_views: dict[str, dict], evidence: dict, now: datetime,
+                    threshold: str = "published") -> tuple[list[dict], dict]:
     """EVERY player-stat the active model publishes for games not yet started (Moose 2026-11-30: all supported markets).
     With a stored sportsbook line (NBA points, NFL receiving yards): that line, its consensus price and the model's
     chance at it. Without one: the model's own threshold (line_kind "model_threshold": Over = at least the threshold,
@@ -218,8 +228,10 @@ def prop_candidates(league: str, props_board: dict, day_views: dict[str, dict], 
                                 "price_source": {"name": "The Odds API", "kind": "consensus line; price = median of the books at that line", "books": len(at),
                                                  "captured_at": gl.get("captured_at")}})
                     continue
-                K = _threshold(m)
+                K = _median_threshold(m) if threshold == "median" else _threshold(m)
                 ge = grid_ge(m["grid"], K) if K is not None else None
+                if ge is not None and threshold == "median" and not 0.03 <= ge <= 0.97:
+                    continue                               # a median threshold that is a near-certainty is no bet
                 if ge is None:
                     continue
                 out.append({**base, "line": K, "line_kind": "model_threshold",
