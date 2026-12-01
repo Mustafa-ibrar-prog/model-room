@@ -159,7 +159,8 @@ def _load_run(reader, key: str, cache: dict) -> dict | None:
 
 
 def _research_view(run: dict, ev: dict) -> list[dict]:
-    items = {it["id"]: it for it in (run.get("research") or {}).get("items", [])}
+    res = run.get("research") or []
+    items = {it["id"]: it for it in (res.get("items", []) if isinstance(res, dict) else res)}     # per-game runs store a list
     ids = {i for k in ("evidence_for", "evidence_against", "research_findings") for x in ev.get(k, []) for i in x["cites"] if i in items}
     return [{k: items[i].get(k) for k in ("id", "kind", "source", "url", "published", "retrieved", "status", "text")} for i in sorted(ids, key=lambda s: int(s[1:]))]
 

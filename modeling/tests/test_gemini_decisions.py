@@ -247,3 +247,10 @@ def test_a_recommendation_without_evidence_gets_one_follow_up(monkeypatch):
     assert calls == [False, True]
     e = r["evaluations"][0]
     assert e["decision"] == "recommend" and e["evidence_for"][0]["text"].startswith("Averages")
+
+
+def test_research_view_reads_both_run_formats():
+    ev = {"evidence_for": [{"text": "x", "cites": ["r1"]}], "evidence_against": [], "research_findings": []}
+    item = {"id": "r1", "kind": "news", "source": "ESPN news", "url": None, "published": None, "retrieved": "t", "status": "reported", "text": "t"}
+    assert grade._research_view({"research": [item]}, ev)[0]["source"] == "ESPN news"               # per-game runs
+    assert grade._research_view({"research": {"items": [item]}}, ev)[0]["source"] == "ESPN news"    # league runs

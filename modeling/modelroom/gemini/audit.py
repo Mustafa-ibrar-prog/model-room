@@ -29,10 +29,14 @@ FACTORS = {
 }
 
 
+COMMON = {"The", "He", "His", "Model", "Season", "Hit", "Averages", "Averaging", "Recent", "Opponent", "Over", "Under", "Projected",
+          "Minutes", "Blowout", "Steals", "Blocks", "Shooting", "Limited", "Strong", "High", "Solid", "Has", "Is", "With", "In", "A", "No"}
+
+
 def mask(t: str) -> str:
+    """Numbers -> '#', every capitalised word -> 'X' unless it is a common sentence word (names never reach the logs)."""
     t = re.sub(r"\d+(?:\.\d+)?%?", "#", t)
-    w = t.split()
-    return " ".join([w[0]] + [("X" if x[:1].isupper() else x) for x in w[1:]]) if w else ""
+    return " ".join("X" if x[:1].isupper() and x.strip(".,;:") not in COMMON else x for x in t.split())
 
 
 def bucket(p):
