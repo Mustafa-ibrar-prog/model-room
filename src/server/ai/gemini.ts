@@ -12,7 +12,7 @@ import { isProduction } from "@/lib/auth-config";
  */
 export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 /** What the public site calls the AI (Moose 2026-11-30: never "Gemini" or "Google" on the website). */
-export const PUBLIC_AI_NAME = "Model Room AI";
+export const PUBLIC_AI_NAME = "Model Analysis";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const TIMEOUT_MS = 15_000;
 
@@ -43,8 +43,8 @@ export function pauseForTests(until: number) {
 }
 
 export async function generateJson(opts: { system: string; user: string; schema: object; maxOutputTokens: number; fetchImpl?: typeof fetch }): Promise<GeminiOutcome> {
-  if (!geminiEnabled()) return { ok: false, reason: "disabled", message: "AI analysis isn't switched on for this site." };
-  if (geminiPaused()) return { ok: false, reason: "quota", message: "Today's free AI allowance is used up. It resets at midnight Pacific." };
+  if (!geminiEnabled()) return { ok: false, reason: "disabled", message: "Model Analysis isn't switched on for this site." };
+  if (geminiPaused()) return { ok: false, reason: "quota", message: "Today's Model Analysis allowance is used up. It resets at midnight Pacific." };
   const doFetch = opts.fetchImpl ?? fetch;
   let res: Response;
   try {
@@ -61,26 +61,26 @@ export async function generateJson(opts: { system: string; user: string; schema:
     });
   } catch (e) {
     const timeout = e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
-    return { ok: false, reason: timeout ? "timeout" : "error", message: timeout ? "The AI service took too long to answer." : "The AI service couldn't be reached." };
+    return { ok: false, reason: timeout ? "timeout" : "error", message: timeout ? "Model Analysis took too long to answer." : "Model Analysis couldn't be reached." };
   }
   if (res.status === 429) {
     pausedUntil = nextPacificMidnight();
-    return { ok: false, reason: "quota", message: "Today's free AI allowance is used up. It resets at midnight Pacific." };
+    return { ok: false, reason: "quota", message: "Today's Model Analysis allowance is used up. It resets at midnight Pacific." };
   }
-  if (!res.ok) return { ok: false, reason: "error", message: `The AI service returned an error (${res.status}).` };
+  if (!res.ok) return { ok: false, reason: "error", message: `Model Analysis returned an error (${res.status}).` };
   let body: { candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[]; usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number }; promptFeedback?: { blockReason?: string } };
   try {
     body = await res.json();
   } catch {
-    return { ok: false, reason: "error", message: "The AI service sent an unreadable answer." };
+    return { ok: false, reason: "error", message: "Model Analysis sent an unreadable answer." };
   }
-  if (body.promptFeedback?.blockReason) return { ok: false, reason: "blocked", message: "The AI service declined this request." };
+  if (body.promptFeedback?.blockReason) return { ok: false, reason: "blocked", message: "Model Analysis declined this request." };
   const text = body.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
   let json: unknown;
   try {
     json = JSON.parse(text);
   } catch {
-    return { ok: false, reason: "error", message: "The AI answer wasn't in the expected format." };
+    return { ok: false, reason: "error", message: "The Model Analysis answer wasn't in the expected format." };
   }
   return { ok: true, json, usage: { prompt: body.usageMetadata?.promptTokenCount ?? 0, output: body.usageMetadata?.candidatesTokenCount ?? 0 } };
 }

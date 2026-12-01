@@ -115,7 +115,7 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
         <span className={`rounded-full border px-2.5 py-1 font-500 ${q.cls}`}>{q.label}</span>
         <span className="rounded-full border border-navy-700 px-2.5 py-1 text-mute">
-          {d.agrees ? "Agrees with the model" : "Disagrees with the model"}
+          {d.agrees ? "Agrees with the statistical model" : "Differs from the statistical model"}
         </span>
         <span className={`rounded-full border px-2.5 py-1 ${d.priced ? "border-market/40 text-market" : "border-navy-600 text-faint"}`}>
           {d.priced ? "Sportsbook price" : "Model-only: no sportsbook line"}
@@ -124,7 +124,7 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
       </div>
 
       <div className="mt-3">
-        <Fold title="Research sources" count={d.sources.length}>
+        <Fold title="Research & Evidence" count={d.sources.length}>
           {d.sources.length ? (
             <ul className="space-y-2.5">
               {d.sources.map((s) => (
@@ -147,7 +147,7 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             <dt className="text-faint">Model chance for this side</dt><dd className="text-model">{pct(d.modelProb)}</dd>
             {d.pushProb ? (<><dt className="text-faint">Chance of a push</dt><dd className="text-model">{pct(d.pushProb)}</dd></>) : null}
-            <dt className="text-faint">The model&apos;s own side</dt><dd>{d.modelPick ? (d.agrees ? "Same side" : "The other side") : "—"}</dd>
+            <dt className="text-faint">Statistical model&apos;s side</dt><dd>{d.modelPick ? (d.agrees ? "Same side" : "The other side") : "—"}</dd>
             <dt className="text-faint">Model rank on the slate</dt><dd>#{d.modelRank}</dd>
             {d.modelDetails.map((x) => (<Fragment key={x.label}><dt className="text-faint">{x.label}</dt><dd>{x.value}</dd></Fragment>))}
           </dl>
@@ -171,7 +171,7 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
           <p className="mt-2 text-xs text-faint">Prices are the consensus of US sportsbooks from The Odds API. A price is never estimated.</p>
         </Fold>
         <Fold title="Evidence against" count={d.evidenceAgainst.length + d.risks.length}>
-          <Claims items={d.evidenceAgainst} sources={d.sources} empty="The AI found nothing that points the other way." />
+          <Claims items={d.evidenceAgainst} sources={d.sources} empty="Nothing found that points the other way." />
           {d.risks.length ? (
             <>
               <p className="mt-2.5 text-xs text-faint">Risks</p>
@@ -179,13 +179,13 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
             </>
           ) : null}
         </Fold>
-        <Fold title="Advanced analysis">
-          <p className="text-xs text-faint">Why the AI likes it</p>
+        <Fold title="Model Analysis">
+          <p className="text-xs text-faint">Why it&apos;s a pick</p>
           <Claims items={d.evidenceFor} sources={d.sources} empty="—" />
           {d.modelMissing ? (<><p className="mt-2.5 text-xs text-faint">What the model may be missing</p><p>{d.modelMissing}</p></>) : null}
           {d.adjustment && d.adjustment.direction !== "none" ? (
             <>
-              <p className="mt-2.5 text-xs text-faint">The AI&apos;s view of the model&apos;s number (not validated, not used)</p>
+              <p className="mt-2.5 text-xs text-faint">View on the statistical model&apos;s number (not validated, not used)</p>
               <p>
                 Thinks the model is {d.adjustment.direction === "higher" ? "too low" : "too high"}
                 {d.adjustment.projection != null ? `; its own projection: ${Math.round(d.adjustment.projection)}` : ""}
@@ -194,8 +194,8 @@ export function PickCard({ d, showResult = false }: { d: CardData; showResult?: 
             </>
           ) : null}
           <p className="mt-2.5 text-xs text-faint">
-            Decided {ptStamp(d.decidedAt)}{d.versions && d.versions > 1 ? ` (latest of ${d.versions} decisions before the start)` : ""} by Model Room AI.
-            The model&apos;s probability is the calibrated number; the AI&apos;s decision is recorded separately.
+            Model Decision made {ptStamp(d.decidedAt)}{d.versions && d.versions > 1 ? ` (latest of ${d.versions} decisions before the start)` : ""}.
+            The statistical model&apos;s probability is the calibrated number; the Model Decision is recorded separately.
           </p>
         </Fold>
       </div>

@@ -55,10 +55,10 @@ export function takeQuota(who: string, net: string, now = new Date()): CapCheck 
   roll(now);
   const L = limits();
   const site = counts.get("site") ?? 0;
-  if (site >= L.site) return { ok: false, scope: "site", message: "The site's AI allowance for today is used up. It resets at midnight Pacific; the numbers still work." };
+  if (site >= L.site) return { ok: false, scope: "site", message: "Today's Model Analysis allowance is used up. It resets at midnight Pacific; the numbers still work." };
   const u = counts.get(`u:${who}`) ?? 0;
   const n = counts.get(`n:${net}`) ?? 0;
-  if (u >= L.user || n >= L.user * 3) return { ok: false, scope: "user", message: `You've used today's ${L.user} AI explanations. They reset at midnight Pacific; the numbers still work.` };
+  if (u >= L.user || n >= L.user * 3) return { ok: false, scope: "user", message: `You've used today's ${L.user} Model Analysis explanations. They reset at midnight Pacific; the numbers still work.` };
   counts.set("site", site + 1);
   counts.set(`u:${who}`, u + 1);
   counts.set(`n:${net}`, n + 1);

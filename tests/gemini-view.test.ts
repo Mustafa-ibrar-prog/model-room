@@ -77,10 +77,10 @@ describe("Gemini pick card", () => {
       research: [{ id: "r1", kind: "injury", source: "NBA official injury report", url: "https://example.com/r.pdf", published: "2026-11-30T15:00:00Z", retrieved: "2026-11-30T15:05:00Z", status: "confirmed", text: "Teammate X: Out." }] } } };
     const d = recommendations(slateDecisions([sl], null, Date.parse("2026-11-30T20:00:00Z")))[0];
     const html = renderToStaticMarkup(createElement(PickCard, { d }));
-    for (const s of ["Over 24.5 points", "27 points", "62%", "-115", "Sportsbook price", "Research sources", "Model details", "Market details", "Evidence against", "Advanced analysis", "NBA official injury report", "Confirmed", "Main risk: Blowout", "Model Room AI"]) {
+    for (const s of ["Over 24.5 points", "27 points", "62%", "-115", "Sportsbook price", "Research &amp; Evidence", "Model details", "Market details", "Evidence against", "Model Analysis", "NBA official injury report", "Confirmed", "Main risk: Blowout", "Model Decision made"]) {
       expect(html).toContain(s);
     }
-    expect(html).not.toMatch(/gemini|google/i);
+    expect(html).not.toMatch(/gemini|google|\bAI\b/i);
   });
 });
 
@@ -99,8 +99,8 @@ describe("Performance Gemini tab", () => {
         by_agreement: { "agrees with model": R(3, 1) }, clv: { n: 0, mean: null }, target: { strong: 0.7, acceptable: 0.6, note: "" } },
       by_date: [{ date: "2026-11-30", gemini: R(3, 1), model_same: R(3, 1), model_rule: R(5, 5) }], picks: [pick] };
     const html = renderToStaticMarkup(createElement(GeminiResults, { league: "nba", h: h as never }));
-    expect(html).not.toMatch(/gemini|google/i);
-    for (const s of ["AI picks", "75.0%", "Model&#x27;s own picks (edge 4+ points)", "50.0%", "Breakdown", "What the AI learned from this day", "Official reports beat rumors.", "Over 24.5 points", "Actual:", "+0.87 units"]) {
+    expect(html).not.toMatch(/gemini|google|\bAI\b/i);
+    for (const s of ["Model Picks", "75.0%", "Statistical model&#x27;s own picks (edge 4+)", "50.0%", "Breakdown", "What Model Room learned from this day", "Official reports beat rumors.", "Over 24.5 points", "Actual:", "+0.87 units"]) {
       expect(html).toContain(s);
     }
   });

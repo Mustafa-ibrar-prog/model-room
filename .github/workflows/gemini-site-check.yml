@@ -1,6 +1,6 @@
-name: AI Picks site check (TEST, manual, read-only)
+name: Model Picks site check (TEST, manual, read-only)
 
-# Loads the TEST AI Picks dashboard (with filters and one game's full decision list), the homepage, the Performance AI
+# Loads the TEST Model Picks dashboard (with filters and one game's full decision list), the homepage, the Performance AI
 # tab, the Parlay Builder and the paused Pick of the Day page (Moose, 2026-11-30). Prints yes/no checks and counts only:
 # no lines, prices or player names. Never calls the AI. Also checks that no AI vendor name appears on the pages.
 on:
@@ -18,16 +18,16 @@ jobs:
     steps:
       - name: Pages
         run: |
-          for p in "picks" "home:" "perf_nba:performance?tab=ai" "perf_nfl:performance?tab=ai&league=nfl" "perf_props:performance?tab=nba-props" "potd:pick-of-the-day" "parlay:parlay" "props_filter:picks?market=props&league=nba" "lines_filter:picks?market=game_lines"; do
+          for p in "picks" "home:" "perf_nba:performance?tab=model-picks" "perf_nfl:performance?tab=model-picks&league=nfl" "nba_props:nba-props" "nfl_props:nfl-props" "nba:nba" "nfl:nfl" "yesterday:yesterday" "stats:performance/stats" "injuries:injuries" "props:props" "ratings:ratings" "pricing:pricing" "mvm:model-vs-market" "perf_props:performance?tab=nba-props" "potd:pick-of-the-day" "parlay:parlay" "props_filter:picks?market=props&league=nba" "lines_filter:picks?market=game_lines"; do
             name=${p%%:*}; path=${p#*:}; [ "$name" = "$p" ] && path=$p
             curl -sS -L --max-time 90 -o "/tmp/$name.html" -w "$name HTTP %{http_code}\n" "$SITE/$path"
           done
           python3 - <<'PY'
           import re
           def page(n): return open(f"/tmp/{n}.html", encoding="utf-8", errors="replace").read()
-          P = {n: page(n) for n in ("picks", "home", "perf_nba", "perf_nfl", "perf_props", "potd", "parlay", "props_filter", "lines_filter")}
+          P = {n: page(n) for n in ("picks", "home", "perf_nba", "perf_nfl", "perf_props", "potd", "parlay", "props_filter", "lines_filter", "nba_props", "nfl_props", "nba", "nfl", "yesterday", "stats", "injuries", "props", "ratings", "pricing", "mvm")}
           picks = P["picks"]
-          print("picks: heading AI Picks", "AI Picks" in picks, "| filter form", 'aria-label="Filter picks"' in picks, "| cards", picks.count("<article"))
+          print("picks: heading Model Picks", "Model Picks" in picks, "| filter form", 'aria-label="Filter picks"' in picks, "| cards", picks.count("<article"))
           m = re.findall(r"([\d,]+) of ([\d,]+) bets evaluated across (\d+) games", picks)
           print("picks: coverage lines (evaluated, total, games):", m)
           print("picks: model-only label shown", "Model-only: no sportsbook line" in picks or "no sportsbook price" in picks, "| sportsbook label", "Sportsbook price" in picks)
@@ -39,14 +39,17 @@ jobs:
               h = urllib.request.urlopen(f"{os.environ['SITE']}/picks?game={urllib.parse.quote(gid)}", timeout=90).read().decode("utf-8", "replace")
               rows = h.count("Leans:") + h.count("Pick:")
               print(f"one game's full decision list: rows {rows} | recommend {h.count('>Recommend<')} | pass {h.count('>Pass<')} | not evaluated {h.count('>Not evaluated<')} | model-only rows {h.count('no sportsbook price')} | markets {len(set(re.findall(r'· (Points|Rebounds|Assists|Threes|Steals|Blocks|Pts \+ Reb \+ Ast|Winner|Spread|Total|Passing yards|Receiving yards|Rushing yards|Receptions|Anytime TD|Passing TDs)<', h)))}")
-          print("home: AI Picks section", "AI Picks" in P["home"], "| nav links Pick of the Day", 'href="/pick-of-the-day"' in P["home"])
-          print("performance: AI tab", "AI Picks" in P["perf_nba"], "| props tab unchanged: date nav", 'aria-label="Date"' in P["perf_props"])
+          print("home: Model Picks section", "Model Picks" in P["home"], "| nav label Model Picks", ">Model Picks<" in P["home"], "| nav links Pick of the Day", 'href="/pick-of-the-day"' in P["home"])
+          print("performance: Model Picks tab", "Model Picks" in P["perf_nba"], "| props tab unchanged: date nav", 'aria-label="Date"' in P["perf_props"])
           print("pick of the day page still loads:", "Pick of the Day" in P["potd"], "| parlay builder loads:", "Build a parlay" in P["parlay"])
           for n, x in P.items():
               if n == "potd":
                   continue
-              hits = sorted(set(w.lower() for w in re.findall(r"gemini|google", x, re.I)))
-              print(f"vendor name on {n}:", hits or "none")
+              vis = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S)       # visible markup only for 'AI'
+              vis = re.sub(r"<[^>]+>", " ", vis)
+              hits = sorted(set(w.lower() for w in re.findall(r"gemini|google|gemini-[\w.-]+|flash-lite|ai-decision-\d|shadow-[abc]-\d", x, re.I)))
+              ai = len(re.findall(r"\bAI\b|AI Picks|Model Room AI", vis))
+              print(f"{n}: vendor/internal names:", hits or "none", "| visible 'AI' words:", ai)
           for s in ("GEMINI_API_KEY", "AIza", "x-goog-api-key", "R2_", "r2.cloudflarestorage.com", "private_key"):
               print(f"secret marker {s!r} anywhere:", any(s in x for x in P.values()))
           PY
