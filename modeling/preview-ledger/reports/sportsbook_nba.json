@@ -1,25 +1,25 @@
 {
  "league": "nba",
- "generated_at": "2026-12-02T20:37:36+00:00",
+ "generated_at": "2026-12-03T15:07:13+00:00",
  "notice": "Historical sportsbook record and unvalidated model-vs-book comparisons. Lines are the earliest and latest observed by Model Room's 7 AM / noon PT fetches; they are not opening or closing lines. No profitability, return or betting edge is claimed. Summary statistics appear only once a league and market has 250 settled games.",
  "accumulation": {
-  "snapshot_rows": 12551,
-  "fetches": 54,
+  "snapshot_rows": 12707,
+  "fetches": 55,
   "first_collected_at": "2026-11-10T22:53:37+00:00",
-  "last_collected_at": "2026-12-02T20:03:39+00:00",
-  "days_of_history": 21.88,
-  "calendar_days_with_fetches": 23,
+  "last_collected_at": "2026-12-03T15:03:46+00:00",
+  "days_of_history": 22.67,
+  "calendar_days_with_fetches": 24,
   "books": 9,
-  "games": 176,
-  "games_matched_to_schedule": 176,
-  "series_game_book_market": 4617,
+  "games": 179,
+  "games_matched_to_schedule": 179,
+  "series_game_book_market": 4698,
   "rows_by_market": {
-   "moneyline": 4134,
-   "spread": 4201,
-   "total": 4216
+   "moneyline": 4181,
+   "spread": 4255,
+   "total": 4271
   },
   "comparisons": {
-   "matched": 11831,
+   "matched": 11987,
    "not_matched": {
     "post_start": 438,
     "not_matched_to_schedule": 0,
@@ -30,7 +30,7 @@
   },
   "games_with_comparisons": {
    "settled": 157,
-   "upcoming_or_unsettled": 15
+   "upcoming_or_unsettled": 18
   },
   "settled_events_by_market": {
    "spread": 155,
@@ -52,13 +52,13 @@
    }
   },
   "odds_api": {
-   "calls_logged": 46,
-   "calls_this_month": 4,
-   "credits_used_this_month_logged": 12,
-   "credits_remaining_last_reported": "456",
-   "as_of": "2026-12-02T20:03:39+00:00"
+   "calls_logged": 47,
+   "calls_this_month": 5,
+   "credits_used_this_month_logged": 15,
+   "credits_remaining_last_reported": "450",
+   "as_of": "2026-12-03T15:03:46+00:00"
   },
-  "stored_comparisons": 11831
+  "stored_comparisons": 11987
  },
  "coverage": {
   "fetches": [
@@ -709,12 +709,24 @@
     "stale_rows": 0,
     "unmatched_to_schedule_rows": 0,
     "unchanged_since_previous_fetch_rows": 105
+   },
+   {
+    "collected_at": "2026-12-03T15:03:46+00:00",
+    "rows": 156,
+    "games": 7,
+    "books": 9,
+    "game_book_pairs_missing_a_book": 8,
+    "missing_market_slots": 9,
+    "scheduled_games_next_72h_without_lines": 0,
+    "stale_rows": 0,
+    "unmatched_to_schedule_rows": 0,
+    "unchanged_since_previous_fetch_rows": 17
    }
   ],
-  "rows_total": 12551,
+  "rows_total": 12707,
   "stale_rows_total": 0,
   "stale_rule": "book's own update time older than 6 h when collected",
-  "unchanged_rows_total": 3203,
+  "unchanged_rows_total": 3220,
   "unchanged_rule": "same line and prices as the previous observation of that game, book and market (not necessarily stale)",
   "post_start_rows_excluded": 438,
   "markets_seen": [
@@ -723,49 +735,49 @@
    "total"
   ],
   "rows_by_market": {
-   "moneyline": 4134,
-   "spread": 4201,
-   "total": 4216
+   "moneyline": 4181,
+   "spread": 4255,
+   "total": 4271
   }
  },
  "movement": {
   "overall": {
-   "series": 4617,
+   "series": 4698,
    "series_with_2plus_observations": 4308,
-   "moved": 3070,
-   "mean_abs_line_change": 0.783,
+   "moved": 3090,
+   "mean_abs_line_change": 0.792,
    "mean_abs_novig_change_pp": 0.93
   },
   "by_market": {
    "moneyline": {
-    "series": 1536,
+    "series": 1563,
     "series_with_2plus_observations": 1432,
-    "moved": 948,
+    "moved": 953,
     "mean_abs_line_change": null,
-    "mean_abs_novig_change_pp": 1.71
+    "mean_abs_novig_change_pp": 1.72
    },
    "spread": {
-    "series": 1538,
+    "series": 1565,
     "series_with_2plus_observations": 1434,
-    "moved": 1030,
-    "mean_abs_line_change": 0.665,
+    "moved": 1037,
+    "mean_abs_line_change": 0.671,
     "mean_abs_novig_change_pp": 0.65
    },
    "total": {
-    "series": 1543,
+    "series": 1570,
     "series_with_2plus_observations": 1442,
-    "moved": 1092,
-    "mean_abs_line_change": 0.901,
+    "moved": 1100,
+    "mean_abs_line_change": 0.912,
     "mean_abs_novig_change_pp": 0.43
    }
   },
   "by_team": {
    "Atlanta Hawks": {
-    "moved_toward": 101,
-    "moved_against": 46
+    "moved_toward": 100,
+    "moved_against": 52
    },
    "Boston Celtics": {
-    "moved_toward": 70,
+    "moved_toward": 71,
     "moved_against": 75
    },
    "Brooklyn Nets": {
@@ -785,8 +797,8 @@
     "moved_against": 50
    },
    "Dallas Mavericks": {
-    "moved_toward": 61,
-    "moved_against": 73
+    "moved_toward": 60,
+    "moved_against": 76
    },
    "Denver Nuggets": {
     "moved_toward": 84,
@@ -794,7 +806,7 @@
    },
    "Detroit Pistons": {
     "moved_toward": 38,
-    "moved_against": 138
+    "moved_against": 139
    },
    "Golden State Warriors": {
     "moved_toward": 74,
@@ -817,8 +829,8 @@
     "moved_against": 48
    },
    "Memphis Grizzlies": {
-    "moved_toward": 101,
-    "moved_against": 65
+    "moved_toward": 106,
+    "moved_against": 64
    },
    "Miami Heat": {
     "moved_toward": 111,
@@ -849,24 +861,24 @@
     "moved_against": 20
    },
    "Philadelphia 76ers": {
-    "moved_toward": 7,
-    "moved_against": 147
+    "moved_toward": 13,
+    "moved_against": 146
    },
    "Phoenix Suns": {
     "moved_toward": 48,
     "moved_against": 33
    },
    "Portland Trail Blazers": {
-    "moved_toward": 98,
-    "moved_against": 84
+    "moved_toward": 97,
+    "moved_against": 89
    },
    "Sacramento Kings": {
     "moved_toward": 21,
     "moved_against": 70
    },
    "San Antonio Spurs": {
-    "moved_toward": 92,
-    "moved_against": 55
+    "moved_toward": 95,
+    "moved_against": 54
    },
    "Toronto Raptors": {
     "moved_toward": 85,
@@ -886,10 +898,10 @@
  },
  "upcoming": {
   "status": "unvalidated comparisons (games not settled)",
-  "games": 15,
-  "comparisons": 1282,
+  "games": 18,
+  "comparisons": 1438,
   "abs_model_minus_book_novig_pp": {
-   "median": 4.68,
+   "median": 4.5,
    "p90": 13.06
   },
   "note": "A difference is a disagreement between the model and the book, not a verified edge."
@@ -927,15 +939,15 @@
   "snapshots_chain_ok": true,
   "after_reconnect": {
    "snapshots": {
-    "rows": 12551,
+    "rows": 12707,
     "ok": true
    },
    "comparisons": {
-    "rows": 11831,
+    "rows": 11987,
     "ok": true
    },
    "reports": {
-    "rows": 163,
+    "rows": 164,
     "ok": true
    }
   },
