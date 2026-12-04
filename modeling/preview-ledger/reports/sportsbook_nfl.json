@@ -1,29 +1,29 @@
 {
  "league": "nfl",
- "generated_at": "2026-12-04T15:10:05+00:00",
+ "generated_at": "2026-12-04T20:28:37+00:00",
  "notice": "Historical sportsbook record and unvalidated model-vs-book comparisons. Lines are the earliest and latest observed by Model Room's 7 AM / noon PT fetches; they are not opening or closing lines. No profitability, return or betting edge is claimed. Summary statistics appear only once a league and market has 250 settled games.",
  "accumulation": {
-  "snapshot_rows": 25537,
-  "fetches": 54,
+  "snapshot_rows": 26651,
+  "fetches": 56,
   "first_collected_at": "2026-11-10T22:53:38+00:00",
-  "last_collected_at": "2026-12-04T15:03:50+00:00",
-  "days_of_history": 23.67,
+  "last_collected_at": "2026-12-04T20:23:39+00:00",
+  "days_of_history": 23.9,
   "calendar_days_with_fetches": 25,
   "books": 9,
   "games": 72,
   "games_matched_to_schedule": 72,
   "series_game_book_market": 1764,
   "rows_by_market": {
-   "moneyline": 7605,
-   "spread": 8962,
-   "total": 8970
+   "moneyline": 7923,
+   "spread": 9360,
+   "total": 9368
   },
   "comparisons": {
-   "matched": 21758,
+   "matched": 22842,
    "not_matched": {
     "post_start": 603,
     "not_matched_to_schedule": 0,
-    "no_prediction_before_line": 3176,
+    "no_prediction_before_line": 3206,
     "no_model_probability": 0
    },
    "rule": "each line is paired only with the latest game prediction recorded before that line was collected"
@@ -52,13 +52,13 @@
    }
   },
   "odds_api": {
-   "calls_logged": 46,
-   "calls_this_month": 7,
-   "credits_used_this_month_logged": 21,
-   "credits_remaining_last_reported": "430",
-   "as_of": "2026-12-04T15:03:50+00:00"
+   "calls_logged": 48,
+   "calls_this_month": 9,
+   "credits_used_this_month_logged": 27,
+   "credits_remaining_last_reported": "416",
+   "as_of": "2026-12-04T20:23:39+00:00"
   },
-  "stored_comparisons": 21758
+  "stored_comparisons": 22842
  },
  "coverage": {
   "fetches": [
@@ -709,12 +709,36 @@
     "stale_rows": 0,
     "unmatched_to_schedule_rows": 0,
     "unchanged_since_previous_fetch_rows": 372
+   },
+   {
+    "collected_at": "2026-12-04T20:03:36+00:00",
+    "rows": 557,
+    "games": 27,
+    "books": 9,
+    "game_book_pairs_missing_a_book": 44,
+    "missing_market_slots": 40,
+    "scheduled_games_next_72h_without_lines": 0,
+    "stale_rows": 0,
+    "unmatched_to_schedule_rows": 0,
+    "unchanged_since_previous_fetch_rows": 365
+   },
+   {
+    "collected_at": "2026-12-04T20:23:39+00:00",
+    "rows": 557,
+    "games": 27,
+    "books": 9,
+    "game_book_pairs_missing_a_book": 44,
+    "missing_market_slots": 40,
+    "scheduled_games_next_72h_without_lines": 0,
+    "stale_rows": 0,
+    "unmatched_to_schedule_rows": 0,
+    "unchanged_since_previous_fetch_rows": 534
    }
   ],
-  "rows_total": 25537,
+  "rows_total": 26651,
   "stale_rows_total": 0,
   "stale_rule": "book's own update time older than 6 h when collected",
-  "unchanged_rows_total": 14491,
+  "unchanged_rows_total": 15390,
   "unchanged_rule": "same line and prices as the previous observation of that game, book and market (not necessarily stale)",
   "post_start_rows_excluded": 603,
   "markets_seen": [
@@ -723,40 +747,40 @@
    "total"
   ],
   "rows_by_market": {
-   "moneyline": 7605,
-   "spread": 8962,
-   "total": 8970
+   "moneyline": 7923,
+   "spread": 9360,
+   "total": 9368
   }
  },
  "movement": {
   "overall": {
    "series": 1764,
    "series_with_2plus_observations": 1764,
-   "moved": 1378,
-   "mean_abs_line_change": 1.224,
-   "mean_abs_novig_change_pp": 1.37
+   "moved": 1401,
+   "mean_abs_line_change": 1.243,
+   "mean_abs_novig_change_pp": 1.4
   },
   "by_market": {
    "moneyline": {
     "series": 558,
     "series_with_2plus_observations": 558,
-    "moved": 432,
+    "moved": 436,
     "mean_abs_line_change": null,
-    "mean_abs_novig_change_pp": 2.86
+    "mean_abs_novig_change_pp": 2.95
    },
    "spread": {
     "series": 603,
     "series_with_2plus_observations": 603,
-    "moved": 471,
-    "mean_abs_line_change": 0.989,
-    "mean_abs_novig_change_pp": 0.82
+    "moved": 483,
+    "mean_abs_line_change": 1.031,
+    "mean_abs_novig_change_pp": 0.83
    },
    "total": {
     "series": 603,
     "series_with_2plus_observations": 603,
-    "moved": 475,
-    "mean_abs_line_change": 1.459,
-    "mean_abs_novig_change_pp": 0.54
+    "moved": 482,
+    "mean_abs_line_change": 1.455,
+    "mean_abs_novig_change_pp": 0.53
    }
   },
   "by_team": {
@@ -766,18 +790,18 @@
    },
    "Atlanta Falcons": {
     "moved_toward": 24,
-    "moved_against": 21
+    "moved_against": 22
    },
    "Baltimore Ravens": {
     "moved_toward": 18,
     "moved_against": 22
    },
    "Buffalo Bills": {
-    "moved_toward": 16,
+    "moved_toward": 19,
     "moved_against": 38
    },
    "Carolina Panthers": {
-    "moved_toward": 32,
+    "moved_toward": 34,
     "moved_against": 38
    },
    "Chicago Bears": {
@@ -785,11 +809,11 @@
     "moved_against": 26
    },
    "Cincinnati Bengals": {
-    "moved_toward": 33,
+    "moved_toward": 34,
     "moved_against": 33
    },
    "Cleveland Browns": {
-    "moved_toward": 36,
+    "moved_toward": 37,
     "moved_against": 11
    },
    "Dallas Cowboys": {
@@ -797,7 +821,7 @@
     "moved_against": 32
    },
    "Denver Broncos": {
-    "moved_toward": 52,
+    "moved_toward": 56,
     "moved_against": 0
    },
    "Detroit Lions": {
@@ -806,7 +830,7 @@
    },
    "Green Bay Packers": {
     "moved_toward": 27,
-    "moved_against": 25
+    "moved_against": 28
    },
    "Houston Texans": {
     "moved_toward": 26,
@@ -822,15 +846,15 @@
    },
    "Kansas City Chiefs": {
     "moved_toward": 32,
-    "moved_against": 30
+    "moved_against": 31
    },
    "Las Vegas Raiders": {
-    "moved_toward": 5,
+    "moved_toward": 8,
     "moved_against": 39
    },
    "Los Angeles Chargers": {
     "moved_toward": 18,
-    "moved_against": 42
+    "moved_against": 45
    },
    "Los Angeles Rams": {
     "moved_toward": 26,
@@ -838,19 +862,19 @@
    },
    "Miami Dolphins": {
     "moved_toward": 6,
-    "moved_against": 55
+    "moved_against": 56
    },
    "Minnesota Vikings": {
-    "moved_toward": 44,
+    "moved_toward": 46,
     "moved_against": 25
    },
    "New England Patriots": {
     "moved_toward": 48,
-    "moved_against": 0
+    "moved_against": 2
    },
    "New Orleans Saints": {
     "moved_toward": 24,
-    "moved_against": 46
+    "moved_against": 48
    },
    "New York Giants": {
     "moved_toward": 10,
@@ -858,7 +882,7 @@
    },
    "New York Jets": {
     "moved_toward": 29,
-    "moved_against": 15
+    "moved_against": 18
    },
    "Philadelphia Eagles": {
     "moved_toward": 37,
@@ -889,16 +913,16 @@
     "moved_against": 47
    }
   },
-  "games_with_any_movement": 66,
+  "games_with_any_movement": 69,
   "games_with_repeat_observations": 72
  },
  "upcoming": {
   "status": "unvalidated comparisons (games not settled)",
   "games": 26,
-  "comparisons": 4489,
+  "comparisons": 5573,
   "abs_model_minus_book_novig_pp": {
-   "median": 8.44,
-   "p90": 17.01
+   "median": 8.12,
+   "p90": 16.83
   },
   "note": "A difference is a disagreement between the model and the book, not a verified edge."
  },
@@ -935,15 +959,15 @@
   "snapshots_chain_ok": true,
   "after_reconnect": {
    "snapshots": {
-    "rows": 25537,
+    "rows": 26651,
     "ok": true
    },
    "comparisons": {
-    "rows": 21758,
+    "rows": 22842,
     "ok": true
    },
    "reports": {
-    "rows": 154,
+    "rows": 155,
     "ok": true
    }
   },
