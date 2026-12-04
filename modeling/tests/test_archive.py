@@ -385,3 +385,21 @@ def test_run_without_index_or_ledgers_writes_nothing_to_supabase(db, tmp_path, m
     assert any(r["new_segments"] for r in out["odds"]) and out["audit_verify"]["ok"]
     assert all("fields_sha256" in s for r in out["odds"] for s in r["new_segments_detail"])
     assert psycopg.connect(db).execute("select count(*) from archive.objects").fetchone()[0] == 0
+
+
+@pg
+def test_step_d_read_test_combines_archive_and_tail_and_every_fallback_works(db, tmp_path, monkeypatch):
+    from modelroom.archive import read_test as RT
+    conn = S.connect(db)
+    _snapshots(conn)                                                       # 36 rows
+    st = LocalStore(tmp_path / "b")
+    odds.archive_table(conn, st, "v1", "snapshots", "nba", rows_per_segment=10)          # 30 archived, 6 left
+    for k in ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"):
+        monkeypatch.setenv(k, "test")
+    res = RT.run(st, conn, leagues=("nba",))
+    n = res["leagues"]["nba"]
+    assert res["ok"] and n["archive_used"] and n["rows_combined_load"] == 36 and n["supabase_rows_with_archive"] == 6
+    assert n["supabase_bytes_with_archive"] < n["supabase_bytes_without_archive"]
+    assert set(res["fallbacks"]) == {"r2_unreachable", "missing_segment", "corrupted_segment", "manifest_gap"}
+    assert all(f["ok"] for f in res["fallbacks"].values())
+    assert os.environ.get("MODELROOM_ARCHIVE_READ") == "off"

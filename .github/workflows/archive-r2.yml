@@ -11,10 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check (bucket access + privacy probe only), dryrun (under dryrun/), run (v1/), verify (re-check the archive)"
+        description: "check (bucket access + privacy probe only), dryrun (under dryrun/), run (v1/), verify (re-check the archive), read-test (Step D: archive reads vs Supabase, read-only)"
         default: check
         type: choice
-        options: [check, dryrun, run, verify]
+        options: [check, dryrun, run, verify, read-test]
       supabase:
         description: "also read Supabase (odds tables). OFF = Git ledgers only, zero Supabase egress. Keep off while the project is egress-restricted."
         default: false
@@ -89,7 +89,7 @@ jobs:
           mkdir -p /tmp/ledgers && git archive FETCH_HEAD modeling/preview-ledger | tar -x -C /tmp/ledgers
           echo "preview commit: $(git rev-parse FETCH_HEAD)"; ls /tmp/ledgers/modeling/preview-ledger/*.jsonl | wc -l
       - name: Archive and verify
-        if: github.event.inputs.mode != 'check'
+        if: github.event.inputs.mode != 'check' && github.event.inputs.mode != 'read-test'
         run: |
           if [ "${{ github.event.inputs.supabase }}" = true ]; then [ "${ODDS_STORE:-off}" = on ] || { echo "::error::store not reachable"; exit 1; }; nosb=""; else nosb="--no-supabase"; fi
           led=""; [ "${{ github.event.inputs.archive_ledgers }}" = false ] || led="--ledgers /tmp/ledgers/modeling/preview-ledger"
@@ -126,6 +126,27 @@ jobs:
           if d.get("audit"): print("audit days:", d["audit"]["days_closed"], "closed,", len(d["audit"]["copied"]), "copied,", d["audit"]["rows_archived"], "rows archived")
           if d.get("index"): print("archive.objects:", d["index"])
           print("Supabase:", d.get("supabase"), "| bytes read:", d["supabase_bytes_read"]["bytes"], "| rows:", d["supabase_bytes_read"]["rows"])
+          PY
+          exit $rc
+      - name: Step D read test (READ-ONLY token; archive reads vs Supabase, fallbacks; writes nothing)
+        if: github.event.inputs.mode == 'read-test'
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET_ACCESS_KEY }}
+          R2_READ_ACCESS_KEY_ID: ${{ secrets.R2_READ_ACCESS_KEY_ID }}
+          R2_READ_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET_ACCESS_KEY }}
+        run: |
+          [ "${ODDS_STORE:-off}" = on ] || { echo "::error::store not reachable"; exit 1; }
+          python -m modelroom.archive.read_test > /tmp/read_test.json; rc=$?
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/read_test.json"))
+          for lg, r in d["leagues"].items():
+              print(lg, json.dumps({k: v for k, v in r.items() if k != "every_field_vs_supabase"}))
+              print(lg, "every field vs Supabase:", json.dumps(r["every_field_vs_supabase"]))
+          for k, f in d["fallbacks"].items():
+              print("fallback", k, json.dumps(f))
+          print("overall ok:", d["ok"])
           PY
           exit $rc
       - name: Independent verification with the READ-ONLY token (size, checksums, git source, chains)
