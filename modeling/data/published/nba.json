@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "league": "nba",
-  "generated_at": "2026-12-04T00:59:16+00:00",
+  "generated_at": "2026-12-04T02:33:39+00:00",
   "season": 2027,
   "season_label": "2026-27",
   "model": {
@@ -10,7 +10,7 @@
     "params_hash": "b6f976a4fe33ed0f",
     "status": "provisional",
     "fitted_at": "2026-11-02T07:16:22+00:00",
-    "inputs_hash": "5562dd64c29346c9",
+    "inputs_hash": "0a90b42545c30e60",
     "ratings_through_games": 311,
     "uncertainty": {
       "margin_sigma": 13.3165,
@@ -28,7 +28,7 @@
         "11 finished game(s) have no result in the source yet"
       ],
       "results_through": "2026-12-01",
-      "last_ingest": "2026-12-04T00:58:28+00:00",
+      "last_ingest": "2026-12-04T02:32:43+00:00",
       "missing_results": [
         "401910076",
         "401910077",
@@ -46,7 +46,7 @@
     "injuries": {
       "connected": true,
       "source": "nba_official+espn",
-      "updated_at": "2026-12-04T00:58:44.871210+00:00",
+      "updated_at": "2026-12-04T02:33:03.916383+00:00",
       "note": "Official NBA injury report and ESPN injury reports (test site). Out = full value, Doubtful = 75%, fitted points per unit of Game Score; Questionable / Probable players aren't adjusted."
     },
     "market": {
@@ -58,264 +58,6 @@
     }
   },
   "upcoming": [
-    {
-      "game_id": "401910087",
-      "start_time": "2026-12-04T01:00:00+00:00",
-      "game_date": "2026-12-03",
-      "status": "scheduled",
-      "season_type": "regular",
-      "neutral": false,
-      "home": {
-        "id": 4,
-        "abbr": "CHI",
-        "name": "Chicago Bulls",
-        "net_rating": -3.39
-      },
-      "away": {
-        "id": 5,
-        "abbr": "CLE",
-        "name": "Cleveland Cavaliers",
-        "net_rating": 0.0
-      },
-      "rest": {
-        "home_days": 2,
-        "away_days": 2,
-        "home_b2b": false,
-        "away_b2b": false
-      },
-      "adjustments": {
-        "rest_points": 0.0,
-        "injury_points": -1.81
-      },
-      "projection": {
-        "home_score": 118.3,
-        "away_score": 122.1,
-        "margin": -3.8,
-        "total": 240.3,
-        "spread": 3.8,
-        "home_win_prob": 0.387,
-        "away_win_prob": 0.613,
-        "margin_range_80": [
-          -20.9,
-          13.2
-        ],
-        "total_range_80": [
-          216.4,
-          264.2
-        ],
-        "pace": 105.1
-      },
-      "market": {
-        "spread": 4.0,
-        "total": 237.0,
-        "home_ml": 150.0,
-        "away_ml": -175.0,
-        "books": 9,
-        "captured_at": "2026-12-03T20:03:56+00:00",
-        "sources": [
-          "the_odds_api"
-        ]
-      },
-      "edges": {
-        "spread": 0.2,
-        "total": 3.3,
-        "home_prob_market": 0.386,
-        "away_prob_market": 0.614,
-        "home_prob_diff": 0.001,
-        "implied_scores": {
-          "home": 116.5,
-          "away": 120.5
-        },
-        "at_spread": {
-          "line": 4.0,
-          "home": {
-            "model_prob": 0.491,
-            "push_prob": 0.03,
-            "fair_odds": -103,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "away": {
-            "model_prob": 0.479,
-            "push_prob": 0.03,
-            "fair_odds": 103,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "at_total": {
-          "line": 237.0,
-          "over": {
-            "model_prob": 0.5597,
-            "push_prob": 0.0211,
-            "fair_odds": -133,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "under": {
-            "model_prob": 0.4193,
-            "push_prob": 0.0211,
-            "fair_odds": 133,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "moneyline": {
-          "home": {
-            "model_prob": 0.387,
-            "push_prob": 0.0,
-            "fair_odds": 158,
-            "market_price": 150.0,
-            "market_implied": 0.4,
-            "ev_per_dollar": -0.0325
-          },
-          "away": {
-            "model_prob": 0.613,
-            "push_prob": 0.0,
-            "fair_odds": -158,
-            "market_price": -175.0,
-            "market_implied": 0.6364,
-            "ev_per_dollar": -0.0367
-          }
-        }
-      },
-      "result": null,
-      "availability": {
-        "home": [
-          {
-            "player": "Norman Powell",
-            "player_id": "2595516",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "nba_official",
-            "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
-            "detail": "Injury/Illness - Right Hamstring Strain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Caleb Wilson",
-            "player_id": "5095151",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "nba_official",
-            "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
-            "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jaylin Sellers",
-            "player_id": "4898010",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "nba_official",
-            "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
-            "detail": "G League - Two-Way",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Tobe Awaka",
-            "player_id": "5105555",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "nba_official",
-            "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
-            "detail": "G League - Two-Way",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          }
-        ],
-        "away": [
-          {
-            "player": "Evan Mobley",
-            "player_id": "4432158",
-            "position": "C",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "nba_official",
-            "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
-            "detail": "Injury/Illness - Left Great Toe Sprain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Ernest Udeh Jr.",
-            "player_id": "5106261",
-            "position": "C",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "nba_official",
-            "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
-            "detail": "G League - Two-Way",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Norchad Omier",
-            "player_id": "4702134",
-            "position": "C",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "nba_official",
-            "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
-            "detail": "G League - Two-Way",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Nae'Qwan Tomlin",
-            "player_id": "5106268",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "nba_official",
-            "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
-            "detail": null,
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          }
-        ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
-        "sources": [
-          "espn",
-          "nba_official"
-        ]
-      }
-    },
     {
       "game_id": "401910089",
       "start_time": "2026-12-04T03:00:00+00:00",
@@ -452,7 +194,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Gastrointestinal Illness",
             "long_term": false,
             "late_scratch": false,
@@ -467,7 +209,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Ankle Fracture",
             "long_term": false,
             "late_scratch": false,
@@ -482,7 +224,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -497,7 +239,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -514,7 +256,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Calf Strain",
             "long_term": false,
             "late_scratch": false,
@@ -529,7 +271,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right MCL Tear",
             "long_term": false,
             "late_scratch": false,
@@ -544,7 +286,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Hand Fracture",
             "long_term": false,
             "late_scratch": false,
@@ -559,7 +301,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Ankle Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -574,7 +316,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -589,7 +331,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -604,7 +346,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -612,7 +354,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -755,7 +497,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Calf Strain",
             "long_term": false,
             "late_scratch": false,
@@ -770,7 +512,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Great Toe Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -785,7 +527,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Foot Fracture",
             "long_term": false,
             "late_scratch": false,
@@ -800,7 +542,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -815,7 +557,7 @@
             "raw_status": "Questionable",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -830,7 +572,7 @@
             "raw_status": "Questionable",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -847,7 +589,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -862,7 +604,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -877,7 +619,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -885,7 +627,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1028,7 +770,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Heel Bursitis",
             "long_term": false,
             "late_scratch": false,
@@ -1043,7 +785,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Foot Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -1058,7 +800,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Knee Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -1073,12 +815,12 @@
             "raw_status": "Doubtful",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Ankle Sprain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
-            "conflict": "espn: Day-To-Day (Dec 03 22:50 UTC); nba_official: Doubtful (Dec 04 00:45 UTC)"
+            "conflict": "espn: Day-To-Day (Dec 03 22:50 UTC); nba_official: Doubtful (Dec 04 02:30 UTC)"
           },
           {
             "player": "Marcus Sasser",
@@ -1088,12 +830,12 @@
             "raw_status": "Doubtful",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
-            "conflict": "espn: Day-To-Day (Dec 03 22:51 UTC); nba_official: Doubtful (Dec 04 00:45 UTC)"
+            "conflict": "espn: Day-To-Day (Dec 03 22:51 UTC); nba_official: Doubtful (Dec 04 02:30 UTC)"
           },
           {
             "player": "Tobi Lawal",
@@ -1103,12 +845,12 @@
             "raw_status": "Questionable",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Groin Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
-            "conflict": "espn: Out (Dec 03 22:48 UTC); nba_official: Questionable (Dec 04 00:45 UTC)"
+            "conflict": "espn: Out (Dec 03 22:48 UTC); nba_official: Questionable (Dec 04 02:30 UTC)"
           }
         ],
         "away": [
@@ -1120,7 +862,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Knee Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -1135,7 +877,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Calf Strain",
             "long_term": false,
             "late_scratch": false,
@@ -1143,7 +885,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1340,7 +1082,7 @@
           }
         ],
         "away": [],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1483,7 +1225,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Gastrointestinal Illness",
             "long_term": false,
             "late_scratch": false,
@@ -1498,7 +1240,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Ankle Fracture",
             "long_term": false,
             "late_scratch": false,
@@ -1513,7 +1255,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -1528,7 +1270,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -1613,7 +1355,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1735,7 +1477,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1802,7 +1544,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Calf Strain",
             "long_term": false,
             "late_scratch": false,
@@ -1817,7 +1559,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right MCL Tear",
             "long_term": false,
             "late_scratch": false,
@@ -1832,7 +1574,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Hand Fracture",
             "long_term": false,
             "late_scratch": false,
@@ -1847,7 +1589,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Ankle Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -1862,7 +1604,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -1877,7 +1619,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -1892,7 +1634,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -1932,7 +1674,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1999,7 +1741,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Great Toe Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -2014,7 +1756,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -2029,7 +1771,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -2044,7 +1786,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -2114,7 +1856,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2228,7 +1970,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -2243,7 +1985,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -2258,7 +2000,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Foot Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -2273,7 +2015,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Hip Impingement",
             "long_term": false,
             "late_scratch": false,
@@ -2288,7 +2030,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -2296,7 +2038,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2523,7 +2265,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2690,7 +2432,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2797,7 +2539,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2941,7 +2683,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -2949,7 +2691,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3131,7 +2873,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3198,7 +2940,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
@@ -3213,7 +2955,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -3228,7 +2970,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -3243,7 +2985,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -3283,7 +3025,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3450,7 +3192,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3587,7 +3329,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3716,7 +3458,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
@@ -3731,7 +3473,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -3746,7 +3488,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -3761,7 +3503,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -3769,7 +3511,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3836,7 +3578,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -3851,7 +3593,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -3866,7 +3608,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Right Foot Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -3881,7 +3623,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Hip Impingement",
             "long_term": false,
             "late_scratch": false,
@@ -3896,7 +3638,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -3981,7 +3723,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -4118,7 +3860,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -4185,7 +3927,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -4202,7 +3944,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "Injury/Illness - Left Great Toe Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -4217,7 +3959,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -4232,7 +3974,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": "G League - Two-Way",
             "long_term": false,
             "late_scratch": false,
@@ -4247,7 +3989,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-04T00:45:00+00:00",
+            "report_time": "2026-12-04T02:30:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -4255,7 +3997,371 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-04T00:58:44.871210+00:00",
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
+        "sources": [
+          "espn",
+          "nba_official"
+        ]
+      }
+    },
+    {
+      "game_id": "401937112",
+      "start_time": "2026-12-11T01:00:00+00:00",
+      "game_date": "2026-12-10",
+      "status": "scheduled",
+      "season_type": "regular",
+      "neutral": false,
+      "home": {
+        "id": 15,
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "net_rating": -6.04
+      },
+      "away": {
+        "id": 28,
+        "abbr": "TOR",
+        "name": "Toronto Raptors",
+        "net_rating": 0.95
+      },
+      "rest": {
+        "home_days": 4,
+        "away_days": 3,
+        "home_b2b": false,
+        "away_b2b": false
+      },
+      "adjustments": {
+        "rest_points": 0.0,
+        "injury_points": 0.0
+      },
+      "projection": {
+        "home_score": 110.1,
+        "away_score": 115.6,
+        "margin": -5.5,
+        "total": 225.7,
+        "spread": 5.5,
+        "home_win_prob": 0.3386,
+        "away_win_prob": 0.6614,
+        "margin_range_80": [
+          -22.6,
+          11.5
+        ],
+        "total_range_80": [
+          201.8,
+          249.6
+        ],
+        "pace": 100.8
+      },
+      "market": null,
+      "edges": null,
+      "result": null,
+      "availability": {
+        "home": [
+          {
+            "player": "Myles Turner",
+            "player_id": "3133628",
+            "position": "C",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-30T19:18:00+00:00",
+            "detail": "Right Knee Sprain",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Kasparas Jakucionis",
+            "player_id": "5214640",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-03T15:34:00+00:00",
+            "detail": "Coach's Decision",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          }
+        ],
+        "away": [
+          {
+            "player": "RJ Barrett",
+            "player_id": "4395625",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-02T00:20:00+00:00",
+            "detail": "Right Hamstring Strain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Kawhi Leonard",
+            "player_id": "6450",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-02T00:22:00+00:00",
+            "detail": "Left Knee Inflammation",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Trayce Jackson-Davis",
+            "player_id": "4431684",
+            "position": "F",
+            "status": "questionable",
+            "raw_status": "Day-To-Day",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-03T05:54:00+00:00",
+            "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Immanuel Quickley",
+            "player_id": "4395724",
+            "position": "G",
+            "status": "questionable",
+            "raw_status": "Day-To-Day",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-03T05:53:00+00:00",
+            "detail": "Right Foot",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Scottie Barnes",
+            "player_id": "4433134",
+            "position": "F",
+            "status": "questionable",
+            "raw_status": "Day-To-Day",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-03T05:54:00+00:00",
+            "detail": "Right Knee Soreness",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Collin Murray-Boyles",
+            "player_id": "5093267",
+            "position": "F",
+            "status": "questionable",
+            "raw_status": "Day-To-Day",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-03T05:55:00+00:00",
+            "detail": "Lower Leg",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          }
+        ],
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
+        "sources": [
+          "espn",
+          "nba_official"
+        ]
+      }
+    },
+    {
+      "game_id": "401937113",
+      "start_time": "2026-12-11T02:00:00+00:00",
+      "game_date": "2026-12-10",
+      "status": "scheduled",
+      "season_type": "regular",
+      "neutral": false,
+      "home": {
+        "id": 21,
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "net_rating": -1.08
+      },
+      "away": {
+        "id": 25,
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "net_rating": 3.91
+      },
+      "rest": {
+        "home_days": 4,
+        "away_days": 4,
+        "home_b2b": false,
+        "away_b2b": false
+      },
+      "adjustments": {
+        "rest_points": 0.0,
+        "injury_points": 0.0
+      },
+      "projection": {
+        "home_score": 108.3,
+        "away_score": 111.8,
+        "margin": -3.5,
+        "total": 220.1,
+        "spread": 3.5,
+        "home_win_prob": 0.3959,
+        "away_win_prob": 0.6041,
+        "margin_range_80": [
+          -20.6,
+          13.5
+        ],
+        "total_range_80": [
+          196.2,
+          244.0
+        ],
+        "pace": 100.2
+      },
+      "market": null,
+      "edges": null,
+      "result": null,
+      "availability": {
+        "home": [
+          {
+            "player": "Dejounte Murray",
+            "player_id": "3907497",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-03T05:32:00+00:00",
+            "detail": "Ankle",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Mark Williams",
+            "player_id": "4701232",
+            "position": "C",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-09-11T16:03:00+00:00",
+            "detail": "Left Shoulder Surgery",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          }
+        ],
+        "away": [
+          {
+            "player": "Jalen Williams",
+            "player_id": "4593803",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-23T18:43:00+00:00",
+            "detail": "Left Leg Fracture",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Jaylin Williams",
+            "player_id": "4432823",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-01T23:35:00+00:00",
+            "detail": "Back Spasms",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Chet Holmgren",
+            "player_id": "4433255",
+            "position": "C",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-31T01:02:00+00:00",
+            "detail": "Right Knee",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Thomas Sorber",
+            "player_id": "5061603",
+            "position": "C",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-18T00:01:00+00:00",
+            "detail": "Knee",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Cason Wallace",
+            "player_id": "4683692",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-31T01:16:00+00:00",
+            "detail": "Left Shoulder Surgery",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Ajay Mitchell",
+            "player_id": "4900671",
+            "position": "G",
+            "status": "questionable",
+            "raw_status": "Day-To-Day",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-03T04:05:00+00:00",
+            "detail": "Undisclosed",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          }
+        ],
+        "updated_at": "2026-12-04T02:33:03.916383+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -5981,138 +6087,6 @@
       }
     },
     {
-      "game_id": "401910061",
-      "start_time": "2026-12-01T00:00:00+00:00",
-      "game_date": "2026-11-30",
-      "status": "final",
-      "season_type": "regular",
-      "neutral": false,
-      "home": {
-        "id": 30,
-        "abbr": "CHA",
-        "name": "Charlotte Hornets",
-        "net_rating": -5.1
-      },
-      "away": {
-        "id": 27,
-        "abbr": "WSH",
-        "name": "Washington Wizards",
-        "net_rating": -6.75
-      },
-      "rest": {
-        "home_days": 2,
-        "away_days": 2,
-        "home_b2b": false,
-        "away_b2b": false
-      },
-      "adjustments": {
-        "rest_points": 0.0,
-        "injury_points": null
-      },
-      "projection": {
-        "home_score": 108.4,
-        "away_score": 105.3,
-        "margin": 3.1,
-        "total": 213.7,
-        "spread": -3.1,
-        "home_win_prob": 0.5919,
-        "away_win_prob": 0.4081,
-        "margin_range_80": [
-          -14.0,
-          20.2
-        ],
-        "total_range_80": [
-          189.8,
-          237.6
-        ],
-        "pace": 97.6
-      },
-      "market": {
-        "spread": -3.5,
-        "total": 213.5,
-        "home_ml": -160.0,
-        "away_ml": 138.0,
-        "books": 9,
-        "captured_at": "2026-11-30T20:03:32+00:00",
-        "sources": [
-          "the_odds_api"
-        ]
-      },
-      "edges": {
-        "spread": -0.4,
-        "total": 0.2,
-        "home_prob_market": 0.5943,
-        "away_prob_market": 0.4057,
-        "home_prob_diff": -0.0024,
-        "implied_scores": {
-          "home": 108.5,
-          "away": 105.0
-        },
-        "at_spread": {
-          "line": -3.5,
-          "home": {
-            "model_prob": 0.488,
-            "push_prob": 0.0,
-            "fair_odds": 105,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "away": {
-            "model_prob": 0.512,
-            "push_prob": 0.0,
-            "fair_odds": -105,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "at_total": {
-          "line": 213.5,
-          "over": {
-            "model_prob": 0.5043,
-            "push_prob": 0.0,
-            "fair_odds": -102,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "under": {
-            "model_prob": 0.4957,
-            "push_prob": 0.0,
-            "fair_odds": 102,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "moneyline": {
-          "home": {
-            "model_prob": 0.5919,
-            "push_prob": 0.0,
-            "fair_odds": -145,
-            "market_price": -160.0,
-            "market_implied": 0.6154,
-            "ev_per_dollar": -0.0382
-          },
-          "away": {
-            "model_prob": 0.4081,
-            "push_prob": 0.0,
-            "fair_odds": 145,
-            "market_price": 138.0,
-            "market_implied": 0.4202,
-            "ev_per_dollar": -0.0287
-          }
-        }
-      },
-      "result": {
-        "home_score": 115,
-        "away_score": 103,
-        "margin": 12,
-        "total": 218
-      }
-    },
-    {
       "game_id": "401910062",
       "start_time": "2026-12-01T00:00:00+00:00",
       "game_date": "2026-11-30",
@@ -6242,6 +6216,138 @@
         "away_score": 99,
         "margin": 13,
         "total": 211
+      }
+    },
+    {
+      "game_id": "401910061",
+      "start_time": "2026-12-01T00:00:00+00:00",
+      "game_date": "2026-11-30",
+      "status": "final",
+      "season_type": "regular",
+      "neutral": false,
+      "home": {
+        "id": 30,
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "net_rating": -5.1
+      },
+      "away": {
+        "id": 27,
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "net_rating": -6.75
+      },
+      "rest": {
+        "home_days": 2,
+        "away_days": 2,
+        "home_b2b": false,
+        "away_b2b": false
+      },
+      "adjustments": {
+        "rest_points": 0.0,
+        "injury_points": null
+      },
+      "projection": {
+        "home_score": 108.4,
+        "away_score": 105.3,
+        "margin": 3.1,
+        "total": 213.7,
+        "spread": -3.1,
+        "home_win_prob": 0.5919,
+        "away_win_prob": 0.4081,
+        "margin_range_80": [
+          -14.0,
+          20.2
+        ],
+        "total_range_80": [
+          189.8,
+          237.6
+        ],
+        "pace": 97.6
+      },
+      "market": {
+        "spread": -3.5,
+        "total": 213.5,
+        "home_ml": -160.0,
+        "away_ml": 138.0,
+        "books": 9,
+        "captured_at": "2026-11-30T20:03:32+00:00",
+        "sources": [
+          "the_odds_api"
+        ]
+      },
+      "edges": {
+        "spread": -0.4,
+        "total": 0.2,
+        "home_prob_market": 0.5943,
+        "away_prob_market": 0.4057,
+        "home_prob_diff": -0.0024,
+        "implied_scores": {
+          "home": 108.5,
+          "away": 105.0
+        },
+        "at_spread": {
+          "line": -3.5,
+          "home": {
+            "model_prob": 0.488,
+            "push_prob": 0.0,
+            "fair_odds": 105,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          },
+          "away": {
+            "model_prob": 0.512,
+            "push_prob": 0.0,
+            "fair_odds": -105,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          }
+        },
+        "at_total": {
+          "line": 213.5,
+          "over": {
+            "model_prob": 0.5043,
+            "push_prob": 0.0,
+            "fair_odds": -102,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          },
+          "under": {
+            "model_prob": 0.4957,
+            "push_prob": 0.0,
+            "fair_odds": 102,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          }
+        },
+        "moneyline": {
+          "home": {
+            "model_prob": 0.5919,
+            "push_prob": 0.0,
+            "fair_odds": -145,
+            "market_price": -160.0,
+            "market_implied": 0.6154,
+            "ev_per_dollar": -0.0382
+          },
+          "away": {
+            "model_prob": 0.4081,
+            "push_prob": 0.0,
+            "fair_odds": 145,
+            "market_price": 138.0,
+            "market_implied": 0.4202,
+            "ev_per_dollar": -0.0287
+          }
+        }
+      },
+      "result": {
+        "home_score": 115,
+        "away_score": 103,
+        "margin": 12,
+        "total": 218
       }
     },
     {
@@ -7697,138 +7803,6 @@
       }
     },
     {
-      "game_id": "401910048",
-      "start_time": "2026-11-29T01:00:00+00:00",
-      "game_date": "2026-11-28",
-      "status": "final",
-      "season_type": "regular",
-      "neutral": false,
-      "home": {
-        "id": 4,
-        "abbr": "CHI",
-        "name": "Chicago Bulls",
-        "net_rating": -3.66
-      },
-      "away": {
-        "id": 11,
-        "abbr": "IND",
-        "name": "Indiana Pacers",
-        "net_rating": -3.98
-      },
-      "rest": {
-        "home_days": 3,
-        "away_days": 1,
-        "home_b2b": false,
-        "away_b2b": true
-      },
-      "adjustments": {
-        "rest_points": 2.0,
-        "injury_points": null
-      },
-      "projection": {
-        "home_score": 120.9,
-        "away_score": 116.9,
-        "margin": 4.0,
-        "total": 237.8,
-        "spread": -4.0,
-        "home_win_prob": 0.6187,
-        "away_win_prob": 0.3813,
-        "margin_range_80": [
-          -13.0,
-          21.1
-        ],
-        "total_range_80": [
-          213.9,
-          261.7
-        ],
-        "pace": 106.8
-      },
-      "market": {
-        "spread": 1.5,
-        "total": 231.5,
-        "home_ml": 100.0,
-        "away_ml": -120.0,
-        "books": 9,
-        "captured_at": "2026-11-28T20:03:27+00:00",
-        "sources": [
-          "the_odds_api"
-        ]
-      },
-      "edges": {
-        "spread": 5.5,
-        "total": 6.3,
-        "home_prob_market": 0.4783,
-        "away_prob_market": 0.5217,
-        "home_prob_diff": 0.1404,
-        "implied_scores": {
-          "home": 115.0,
-          "away": 116.5
-        },
-        "at_spread": {
-          "line": 1.5,
-          "home": {
-            "model_prob": 0.6603,
-            "push_prob": 0.0,
-            "fair_odds": -194,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "away": {
-            "model_prob": 0.3397,
-            "push_prob": 0.0,
-            "fair_odds": 194,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "at_total": {
-          "line": 231.5,
-          "over": {
-            "model_prob": 0.6322,
-            "push_prob": 0.0,
-            "fair_odds": -172,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "under": {
-            "model_prob": 0.3678,
-            "push_prob": 0.0,
-            "fair_odds": 172,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "moneyline": {
-          "home": {
-            "model_prob": 0.6187,
-            "push_prob": 0.0,
-            "fair_odds": -162,
-            "market_price": 100.0,
-            "market_implied": 0.5,
-            "ev_per_dollar": 0.2374
-          },
-          "away": {
-            "model_prob": 0.3813,
-            "push_prob": 0.0,
-            "fair_odds": 162,
-            "market_price": -120.0,
-            "market_implied": 0.5455,
-            "ev_per_dollar": -0.3009
-          }
-        }
-      },
-      "result": {
-        "home_score": 108,
-        "away_score": 107,
-        "margin": 1,
-        "total": 215
-      }
-    },
-    {
       "game_id": "401910049",
       "start_time": "2026-11-29T01:00:00+00:00",
       "game_date": "2026-11-28",
@@ -7958,6 +7932,138 @@
         "away_score": 111,
         "margin": 8,
         "total": 230
+      }
+    },
+    {
+      "game_id": "401910048",
+      "start_time": "2026-11-29T01:00:00+00:00",
+      "game_date": "2026-11-28",
+      "status": "final",
+      "season_type": "regular",
+      "neutral": false,
+      "home": {
+        "id": 4,
+        "abbr": "CHI",
+        "name": "Chicago Bulls",
+        "net_rating": -3.66
+      },
+      "away": {
+        "id": 11,
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "net_rating": -3.98
+      },
+      "rest": {
+        "home_days": 3,
+        "away_days": 1,
+        "home_b2b": false,
+        "away_b2b": true
+      },
+      "adjustments": {
+        "rest_points": 2.0,
+        "injury_points": null
+      },
+      "projection": {
+        "home_score": 120.9,
+        "away_score": 116.9,
+        "margin": 4.0,
+        "total": 237.8,
+        "spread": -4.0,
+        "home_win_prob": 0.6187,
+        "away_win_prob": 0.3813,
+        "margin_range_80": [
+          -13.0,
+          21.1
+        ],
+        "total_range_80": [
+          213.9,
+          261.7
+        ],
+        "pace": 106.8
+      },
+      "market": {
+        "spread": 1.5,
+        "total": 231.5,
+        "home_ml": 100.0,
+        "away_ml": -120.0,
+        "books": 9,
+        "captured_at": "2026-11-28T20:03:27+00:00",
+        "sources": [
+          "the_odds_api"
+        ]
+      },
+      "edges": {
+        "spread": 5.5,
+        "total": 6.3,
+        "home_prob_market": 0.4783,
+        "away_prob_market": 0.5217,
+        "home_prob_diff": 0.1404,
+        "implied_scores": {
+          "home": 115.0,
+          "away": 116.5
+        },
+        "at_spread": {
+          "line": 1.5,
+          "home": {
+            "model_prob": 0.6603,
+            "push_prob": 0.0,
+            "fair_odds": -194,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          },
+          "away": {
+            "model_prob": 0.3397,
+            "push_prob": 0.0,
+            "fair_odds": 194,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          }
+        },
+        "at_total": {
+          "line": 231.5,
+          "over": {
+            "model_prob": 0.6322,
+            "push_prob": 0.0,
+            "fair_odds": -172,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          },
+          "under": {
+            "model_prob": 0.3678,
+            "push_prob": 0.0,
+            "fair_odds": 172,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          }
+        },
+        "moneyline": {
+          "home": {
+            "model_prob": 0.6187,
+            "push_prob": 0.0,
+            "fair_odds": -162,
+            "market_price": 100.0,
+            "market_implied": 0.5,
+            "ev_per_dollar": 0.2374
+          },
+          "away": {
+            "model_prob": 0.3813,
+            "push_prob": 0.0,
+            "fair_odds": 162,
+            "market_price": -120.0,
+            "market_implied": 0.5455,
+            "ev_per_dollar": -0.3009
+          }
+        }
+      },
+      "result": {
+        "home_score": 108,
+        "away_score": 107,
+        "margin": 1,
+        "total": 215
       }
     },
     {
@@ -9149,6 +9255,138 @@
       }
     },
     {
+      "game_id": "401909327",
+      "start_time": "2026-11-28T00:30:00+00:00",
+      "game_date": "2026-11-27",
+      "status": "final",
+      "season_type": "regular",
+      "neutral": false,
+      "home": {
+        "id": 8,
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "net_rating": 4.74
+      },
+      "away": {
+        "id": 15,
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "net_rating": -7.35
+      },
+      "rest": {
+        "home_days": 3,
+        "away_days": 2,
+        "home_b2b": false,
+        "away_b2b": false
+      },
+      "adjustments": {
+        "rest_points": 0.19,
+        "injury_points": null
+      },
+      "projection": {
+        "home_score": 117.9,
+        "away_score": 103.9,
+        "margin": 14.0,
+        "total": 221.8,
+        "spread": -14.0,
+        "home_win_prob": 0.8542,
+        "away_win_prob": 0.1458,
+        "margin_range_80": [
+          -3.0,
+          31.1
+        ],
+        "total_range_80": [
+          197.9,
+          245.7
+        ],
+        "pace": 100.5
+      },
+      "market": {
+        "spread": -10.0,
+        "total": 219.5,
+        "home_ml": -441.0,
+        "away_ml": 340.0,
+        "books": 9,
+        "captured_at": "2026-11-27T20:02:44+00:00",
+        "sources": [
+          "the_odds_api"
+        ]
+      },
+      "edges": {
+        "spread": 4.0,
+        "total": 2.3,
+        "home_prob_market": 0.782,
+        "away_prob_market": 0.218,
+        "home_prob_diff": 0.0722,
+        "implied_scores": {
+          "home": 114.8,
+          "away": 104.8
+        },
+        "at_spread": {
+          "line": -10.0,
+          "home": {
+            "model_prob": 0.6038,
+            "push_prob": 0.0287,
+            "fair_odds": -164,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          },
+          "away": {
+            "model_prob": 0.3676,
+            "push_prob": 0.0287,
+            "fair_odds": 164,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          }
+        },
+        "at_total": {
+          "line": 219.5,
+          "over": {
+            "model_prob": 0.5491,
+            "push_prob": 0.0,
+            "fair_odds": -122,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          },
+          "under": {
+            "model_prob": 0.4509,
+            "push_prob": 0.0,
+            "fair_odds": 122,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          }
+        },
+        "moneyline": {
+          "home": {
+            "model_prob": 0.8542,
+            "push_prob": 0.0,
+            "fair_odds": -586,
+            "market_price": -441.0,
+            "market_implied": 0.8152,
+            "ev_per_dollar": 0.0479
+          },
+          "away": {
+            "model_prob": 0.1458,
+            "push_prob": 0.0,
+            "fair_odds": 586,
+            "market_price": 340.0,
+            "market_implied": 0.2273,
+            "ev_per_dollar": -0.3585
+          }
+        }
+      },
+      "result": {
+        "home_score": 113,
+        "away_score": 98,
+        "margin": 15,
+        "total": 211
+      }
+    },
+    {
       "game_id": "401909329",
       "start_time": "2026-11-28T00:30:00+00:00",
       "game_date": "2026-11-27",
@@ -9413,138 +9651,6 @@
       }
     },
     {
-      "game_id": "401909327",
-      "start_time": "2026-11-28T00:30:00+00:00",
-      "game_date": "2026-11-27",
-      "status": "final",
-      "season_type": "regular",
-      "neutral": false,
-      "home": {
-        "id": 8,
-        "abbr": "DET",
-        "name": "Detroit Pistons",
-        "net_rating": 4.74
-      },
-      "away": {
-        "id": 15,
-        "abbr": "MIL",
-        "name": "Milwaukee Bucks",
-        "net_rating": -7.35
-      },
-      "rest": {
-        "home_days": 3,
-        "away_days": 2,
-        "home_b2b": false,
-        "away_b2b": false
-      },
-      "adjustments": {
-        "rest_points": 0.19,
-        "injury_points": null
-      },
-      "projection": {
-        "home_score": 117.9,
-        "away_score": 103.9,
-        "margin": 14.0,
-        "total": 221.8,
-        "spread": -14.0,
-        "home_win_prob": 0.8542,
-        "away_win_prob": 0.1458,
-        "margin_range_80": [
-          -3.0,
-          31.1
-        ],
-        "total_range_80": [
-          197.9,
-          245.7
-        ],
-        "pace": 100.5
-      },
-      "market": {
-        "spread": -10.0,
-        "total": 219.5,
-        "home_ml": -441.0,
-        "away_ml": 340.0,
-        "books": 9,
-        "captured_at": "2026-11-27T20:02:44+00:00",
-        "sources": [
-          "the_odds_api"
-        ]
-      },
-      "edges": {
-        "spread": 4.0,
-        "total": 2.3,
-        "home_prob_market": 0.782,
-        "away_prob_market": 0.218,
-        "home_prob_diff": 0.0722,
-        "implied_scores": {
-          "home": 114.8,
-          "away": 104.8
-        },
-        "at_spread": {
-          "line": -10.0,
-          "home": {
-            "model_prob": 0.6038,
-            "push_prob": 0.0287,
-            "fair_odds": -164,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "away": {
-            "model_prob": 0.3676,
-            "push_prob": 0.0287,
-            "fair_odds": 164,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "at_total": {
-          "line": 219.5,
-          "over": {
-            "model_prob": 0.5491,
-            "push_prob": 0.0,
-            "fair_odds": -122,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "under": {
-            "model_prob": 0.4509,
-            "push_prob": 0.0,
-            "fair_odds": 122,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "moneyline": {
-          "home": {
-            "model_prob": 0.8542,
-            "push_prob": 0.0,
-            "fair_odds": -586,
-            "market_price": -441.0,
-            "market_implied": 0.8152,
-            "ev_per_dollar": 0.0479
-          },
-          "away": {
-            "model_prob": 0.1458,
-            "push_prob": 0.0,
-            "fair_odds": 586,
-            "market_price": 340.0,
-            "market_implied": 0.2273,
-            "ev_per_dollar": -0.3585
-          }
-        }
-      },
-      "result": {
-        "home_score": 113,
-        "away_score": 98,
-        "margin": 15,
-        "total": 211
-      }
-    },
-    {
       "game_id": "401909326",
       "start_time": "2026-11-28T00:00:00+00:00",
       "game_date": "2026-11-27",
@@ -9677,138 +9783,6 @@
       }
     },
     {
-      "game_id": "401909324",
-      "start_time": "2026-11-26T03:00:00+00:00",
-      "game_date": "2026-11-25",
-      "status": "final",
-      "season_type": "regular",
-      "neutral": false,
-      "home": {
-        "id": 9,
-        "abbr": "GS",
-        "name": "Golden State Warriors",
-        "net_rating": 0.02
-      },
-      "away": {
-        "id": 23,
-        "abbr": "SAC",
-        "name": "Sacramento Kings",
-        "net_rating": -7.68
-      },
-      "rest": {
-        "home_days": 3,
-        "away_days": 2,
-        "home_b2b": false,
-        "away_b2b": false
-      },
-      "adjustments": {
-        "rest_points": 0.19,
-        "injury_points": null
-      },
-      "projection": {
-        "home_score": 116.2,
-        "away_score": 106.7,
-        "margin": 9.5,
-        "total": 222.9,
-        "spread": -9.5,
-        "home_win_prob": 0.7627,
-        "away_win_prob": 0.2373,
-        "margin_range_80": [
-          -7.5,
-          26.6
-        ],
-        "total_range_80": [
-          199.0,
-          246.8
-        ],
-        "pace": 100.5
-      },
-      "market": {
-        "spread": -7.0,
-        "total": 216.5,
-        "home_ml": -270.0,
-        "away_ml": 218.0,
-        "books": 9,
-        "captured_at": "2026-11-25T20:02:54+00:00",
-        "sources": [
-          "the_odds_api"
-        ]
-      },
-      "edges": {
-        "spread": 2.5,
-        "total": 6.4,
-        "home_prob_market": 0.6988,
-        "away_prob_market": 0.3012,
-        "home_prob_diff": 0.0639,
-        "implied_scores": {
-          "home": 111.8,
-          "away": 104.8
-        },
-        "at_spread": {
-          "line": -7.0,
-          "home": {
-            "model_prob": 0.5597,
-            "push_prob": 0.0295,
-            "fair_odds": -136,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "away": {
-            "model_prob": 0.4108,
-            "push_prob": 0.0295,
-            "fair_odds": 136,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "at_total": {
-          "line": 216.5,
-          "over": {
-            "model_prob": 0.6343,
-            "push_prob": 0.0,
-            "fair_odds": -173,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "under": {
-            "model_prob": 0.3657,
-            "push_prob": 0.0,
-            "fair_odds": 173,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "moneyline": {
-          "home": {
-            "model_prob": 0.7627,
-            "push_prob": 0.0,
-            "fair_odds": -321,
-            "market_price": -270.0,
-            "market_implied": 0.7297,
-            "ev_per_dollar": 0.0452
-          },
-          "away": {
-            "model_prob": 0.2373,
-            "push_prob": 0.0,
-            "fair_odds": 321,
-            "market_price": 218.0,
-            "market_implied": 0.3145,
-            "ev_per_dollar": -0.2454
-          }
-        }
-      },
-      "result": {
-        "home_score": 129,
-        "away_score": 110,
-        "margin": 19,
-        "total": 239
-      }
-    },
-    {
       "game_id": "401909325",
       "start_time": "2026-11-26T03:00:00+00:00",
       "game_date": "2026-11-25",
@@ -9938,6 +9912,138 @@
         "away_score": 111,
         "margin": 5,
         "total": 227
+      }
+    },
+    {
+      "game_id": "401909324",
+      "start_time": "2026-11-26T03:00:00+00:00",
+      "game_date": "2026-11-25",
+      "status": "final",
+      "season_type": "regular",
+      "neutral": false,
+      "home": {
+        "id": 9,
+        "abbr": "GS",
+        "name": "Golden State Warriors",
+        "net_rating": 0.02
+      },
+      "away": {
+        "id": 23,
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "net_rating": -7.68
+      },
+      "rest": {
+        "home_days": 3,
+        "away_days": 2,
+        "home_b2b": false,
+        "away_b2b": false
+      },
+      "adjustments": {
+        "rest_points": 0.19,
+        "injury_points": null
+      },
+      "projection": {
+        "home_score": 116.2,
+        "away_score": 106.7,
+        "margin": 9.5,
+        "total": 222.9,
+        "spread": -9.5,
+        "home_win_prob": 0.7627,
+        "away_win_prob": 0.2373,
+        "margin_range_80": [
+          -7.5,
+          26.6
+        ],
+        "total_range_80": [
+          199.0,
+          246.8
+        ],
+        "pace": 100.5
+      },
+      "market": {
+        "spread": -7.0,
+        "total": 216.5,
+        "home_ml": -270.0,
+        "away_ml": 218.0,
+        "books": 9,
+        "captured_at": "2026-11-25T20:02:54+00:00",
+        "sources": [
+          "the_odds_api"
+        ]
+      },
+      "edges": {
+        "spread": 2.5,
+        "total": 6.4,
+        "home_prob_market": 0.6988,
+        "away_prob_market": 0.3012,
+        "home_prob_diff": 0.0639,
+        "implied_scores": {
+          "home": 111.8,
+          "away": 104.8
+        },
+        "at_spread": {
+          "line": -7.0,
+          "home": {
+            "model_prob": 0.5597,
+            "push_prob": 0.0295,
+            "fair_odds": -136,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          },
+          "away": {
+            "model_prob": 0.4108,
+            "push_prob": 0.0295,
+            "fair_odds": 136,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          }
+        },
+        "at_total": {
+          "line": 216.5,
+          "over": {
+            "model_prob": 0.6343,
+            "push_prob": 0.0,
+            "fair_odds": -173,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          },
+          "under": {
+            "model_prob": 0.3657,
+            "push_prob": 0.0,
+            "fair_odds": 173,
+            "market_price": null,
+            "market_implied": null,
+            "ev_per_dollar": null
+          }
+        },
+        "moneyline": {
+          "home": {
+            "model_prob": 0.7627,
+            "push_prob": 0.0,
+            "fair_odds": -321,
+            "market_price": -270.0,
+            "market_implied": 0.7297,
+            "ev_per_dollar": 0.0452
+          },
+          "away": {
+            "model_prob": 0.2373,
+            "push_prob": 0.0,
+            "fair_odds": 321,
+            "market_price": 218.0,
+            "market_implied": 0.3145,
+            "ev_per_dollar": -0.2454
+          }
+        }
+      },
+      "result": {
+        "home_score": 129,
+        "away_score": 110,
+        "margin": 19,
+        "total": 239
       }
     },
     {
@@ -11523,402 +11629,6 @@
         "margin": 15,
         "total": 203
       }
-    },
-    {
-      "game_id": "401910043",
-      "start_time": "2026-11-24T01:30:00+00:00",
-      "game_date": "2026-11-23",
-      "status": "final",
-      "season_type": "regular",
-      "neutral": false,
-      "home": {
-        "id": 10,
-        "abbr": "HOU",
-        "name": "Houston Rockets",
-        "net_rating": 5.69
-      },
-      "away": {
-        "id": 12,
-        "abbr": "LAC",
-        "name": "LA Clippers",
-        "net_rating": -2.69
-      },
-      "rest": {
-        "home_days": 3,
-        "away_days": 2,
-        "home_b2b": false,
-        "away_b2b": false
-      },
-      "adjustments": {
-        "rest_points": 0.19,
-        "injury_points": null
-      },
-      "projection": {
-        "home_score": 118.1,
-        "away_score": 108.0,
-        "margin": 10.1,
-        "total": 226.2,
-        "spread": -10.1,
-        "home_win_prob": 0.7762,
-        "away_win_prob": 0.2238,
-        "margin_range_80": [
-          -7.0,
-          27.2
-        ],
-        "total_range_80": [
-          202.3,
-          250.1
-        ],
-        "pace": 99.1
-      },
-      "market": {
-        "spread": -12.5,
-        "total": 224.0,
-        "home_ml": -650.0,
-        "away_ml": 475.0,
-        "books": 9,
-        "captured_at": "2026-11-23T20:02:40+00:00",
-        "sources": [
-          "the_odds_api"
-        ]
-      },
-      "edges": {
-        "spread": -2.4,
-        "total": 2.2,
-        "home_prob_market": 0.8329,
-        "away_prob_market": 0.1671,
-        "home_prob_diff": -0.0567,
-        "implied_scores": {
-          "home": 118.2,
-          "away": 105.8
-        },
-        "at_spread": {
-          "line": -12.5,
-          "home": {
-            "model_prob": 0.4286,
-            "push_prob": 0.0,
-            "fair_odds": 133,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "away": {
-            "model_prob": 0.5714,
-            "push_prob": 0.0,
-            "fair_odds": -133,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "at_total": {
-          "line": 224.0,
-          "over": {
-            "model_prob": 0.5363,
-            "push_prob": 0.0212,
-            "fair_odds": -121,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "under": {
-            "model_prob": 0.4424,
-            "push_prob": 0.0212,
-            "fair_odds": 121,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "moneyline": {
-          "home": {
-            "model_prob": 0.7762,
-            "push_prob": 0.0,
-            "fair_odds": -347,
-            "market_price": -650.0,
-            "market_implied": 0.8667,
-            "ev_per_dollar": -0.1044
-          },
-          "away": {
-            "model_prob": 0.2238,
-            "push_prob": 0.0,
-            "fair_odds": 347,
-            "market_price": 475.0,
-            "market_implied": 0.1739,
-            "ev_per_dollar": 0.2869
-          }
-        }
-      },
-      "result": {
-        "home_score": 116,
-        "away_score": 104,
-        "margin": 12,
-        "total": 220
-      }
-    },
-    {
-      "game_id": "401910042",
-      "start_time": "2026-11-24T01:00:00+00:00",
-      "game_date": "2026-11-23",
-      "status": "final",
-      "season_type": "regular",
-      "neutral": false,
-      "home": {
-        "id": 3,
-        "abbr": "NO",
-        "name": "New Orleans Pelicans",
-        "net_rating": -6.04
-      },
-      "away": {
-        "id": 21,
-        "abbr": "PHX",
-        "name": "Phoenix Suns",
-        "net_rating": 0.12
-      },
-      "rest": {
-        "home_days": 2,
-        "away_days": 3,
-        "home_b2b": false,
-        "away_b2b": false
-      },
-      "adjustments": {
-        "rest_points": -0.19,
-        "injury_points": null
-      },
-      "projection": {
-        "home_score": 114.4,
-        "away_score": 119.3,
-        "margin": -4.8,
-        "total": 233.7,
-        "spread": 4.8,
-        "home_win_prob": 0.358,
-        "away_win_prob": 0.642,
-        "margin_range_80": [
-          -21.9,
-          12.2
-        ],
-        "total_range_80": [
-          209.8,
-          257.6
-        ],
-        "pace": 102.7
-      },
-      "market": {
-        "spread": 3.0,
-        "total": 233.0,
-        "home_ml": 130.0,
-        "away_ml": -154.0,
-        "books": 9,
-        "captured_at": "2026-11-23T20:02:40+00:00",
-        "sources": [
-          "the_odds_api"
-        ]
-      },
-      "edges": {
-        "spread": -1.8,
-        "total": 0.7,
-        "home_prob_market": 0.4176,
-        "away_prob_market": 0.5824,
-        "home_prob_diff": -0.0596,
-        "implied_scores": {
-          "home": 115.0,
-          "away": 118.0
-        },
-        "at_spread": {
-          "line": 3.0,
-          "home": {
-            "model_prob": 0.4314,
-            "push_prob": 0.0297,
-            "fair_odds": 125,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "away": {
-            "model_prob": 0.5389,
-            "push_prob": 0.0297,
-            "fair_odds": -125,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "at_total": {
-          "line": 233.0,
-          "over": {
-            "model_prob": 0.5043,
-            "push_prob": 0.0214,
-            "fair_odds": -106,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "under": {
-            "model_prob": 0.4743,
-            "push_prob": 0.0214,
-            "fair_odds": 106,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "moneyline": {
-          "home": {
-            "model_prob": 0.358,
-            "push_prob": 0.0,
-            "fair_odds": 179,
-            "market_price": 130.0,
-            "market_implied": 0.4348,
-            "ev_per_dollar": -0.1766
-          },
-          "away": {
-            "model_prob": 0.642,
-            "push_prob": 0.0,
-            "fair_odds": -179,
-            "market_price": -154.0,
-            "market_implied": 0.6063,
-            "ev_per_dollar": 0.0589
-          }
-        }
-      },
-      "result": {
-        "home_score": 119,
-        "away_score": 123,
-        "margin": -4,
-        "total": 242
-      }
-    },
-    {
-      "game_id": "401910041",
-      "start_time": "2026-11-24T01:00:00+00:00",
-      "game_date": "2026-11-23",
-      "status": "final",
-      "season_type": "regular",
-      "neutral": false,
-      "home": {
-        "id": 4,
-        "abbr": "CHI",
-        "name": "Chicago Bulls",
-        "net_rating": -4.37
-      },
-      "away": {
-        "id": 5,
-        "abbr": "CLE",
-        "name": "Cleveland Cavaliers",
-        "net_rating": 2.06
-      },
-      "rest": {
-        "home_days": 1,
-        "away_days": 3,
-        "home_b2b": true,
-        "away_b2b": false
-      },
-      "adjustments": {
-        "rest_points": -2.0,
-        "injury_points": null
-      },
-      "projection": {
-        "home_score": 118.9,
-        "away_score": 126.0,
-        "margin": -7.1,
-        "total": 245.0,
-        "spread": 7.1,
-        "home_win_prob": 0.2966,
-        "away_win_prob": 0.7034,
-        "margin_range_80": [
-          -24.2,
-          10.0
-        ],
-        "total_range_80": [
-          221.1,
-          268.9
-        ],
-        "pace": 106.6
-      },
-      "market": {
-        "spread": 8.5,
-        "total": 241.5,
-        "home_ml": 267.0,
-        "away_ml": -330.0,
-        "books": 9,
-        "captured_at": "2026-11-23T20:02:40+00:00",
-        "sources": [
-          "the_odds_api"
-        ]
-      },
-      "edges": {
-        "spread": 1.4,
-        "total": 3.5,
-        "home_prob_market": 0.262,
-        "away_prob_market": 0.738,
-        "home_prob_diff": 0.0346,
-        "implied_scores": {
-          "home": 116.5,
-          "away": 125.0
-        },
-        "at_spread": {
-          "line": 8.5,
-          "home": {
-            "model_prob": 0.5418,
-            "push_prob": 0.0,
-            "fair_odds": -118,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "away": {
-            "model_prob": 0.4582,
-            "push_prob": 0.0,
-            "fair_odds": 118,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "at_total": {
-          "line": 241.5,
-          "over": {
-            "model_prob": 0.5744,
-            "push_prob": 0.0,
-            "fair_odds": -135,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          },
-          "under": {
-            "model_prob": 0.4256,
-            "push_prob": 0.0,
-            "fair_odds": 135,
-            "market_price": null,
-            "market_implied": null,
-            "ev_per_dollar": null
-          }
-        },
-        "moneyline": {
-          "home": {
-            "model_prob": 0.2966,
-            "push_prob": 0.0,
-            "fair_odds": 237,
-            "market_price": 267.0,
-            "market_implied": 0.2725,
-            "ev_per_dollar": 0.0885
-          },
-          "away": {
-            "model_prob": 0.7034,
-            "push_prob": 0.0,
-            "fair_odds": -237,
-            "market_price": -330.0,
-            "market_implied": 0.7674,
-            "ev_per_dollar": -0.0834
-          }
-        }
-      },
-      "result": {
-        "home_score": 122,
-        "away_score": 108,
-        "margin": 14,
-        "total": 230
-      }
     }
   ],
   "ratings": [
@@ -13395,7 +13105,7 @@
       "note": "Walk-forward: each game projected with ratings from earlier games only, computed after the fact."
     },
     "ledger": {
-      "tracked": 253,
+      "tracked": 255,
       "graded": 219,
       "by_version": {
         "1.1.0": {
