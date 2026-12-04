@@ -103,7 +103,7 @@ jobs:
       # Private R2 archive (TEST): closed odds.snapshots segments read from R2, newer rows from Supabase; any archive
       # problem falls back to the full Supabase read. OFF until Moose approves activation after the verified dry run
       # (set to "on"). The R2 secrets are given to the data step only, never to the whole job.
-      MODELROOM_ARCHIVE_READ: "off"
+      MODELROOM_ARCHIVE_READ: "on"
       # NBA player props: the 0.2.0 model on the TEST SITE only (approved 2026-11-03). Every prediction it
       # makes is recorded in the ledger as 0.2.0; earlier 0.1.0 records stay exactly as they were.
       # Rollback: delete this line (or set "0.1.0") and push; the next refresh publishes 0.1.0 again.
