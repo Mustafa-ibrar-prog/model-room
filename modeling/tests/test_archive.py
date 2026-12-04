@@ -403,3 +403,50 @@ def test_step_d_read_test_combines_archive_and_tail_and_every_fallback_works(db,
     assert set(res["fallbacks"]) == {"r2_unreachable", "missing_segment", "corrupted_segment", "manifest_gap"}
     assert all(f["ok"] for f in res["fallbacks"].values())
     assert os.environ.get("MODELROOM_ARCHIVE_READ") == "off"
+
+
+@pg
+def test_restore_into_scratch_proves_identical_rows_and_leaves_nothing_behind(db, tmp_path):
+    from modelroom.archive import restore as R
+    conn = S.connect(db)
+    _snapshots(conn)                                                       # 36 snapshot rows
+    fill(db)                                                               # 57 reports
+    import psycopg
+    c = psycopg.connect(db, autocommit=True)
+    for d, n in (("2026-11-20", 5), ("2026-11-21", 3)):
+        for i in range(n):
+            c.execute("insert into odds.potd_model_outputs (game_date, game_id, game_start, player_id, player, stat, model_version, board_generated_at, "
+                      "projection, reference, reference_value, model_side, model_prob, explanation, contributions) values (%s, 'g', '2026-11-20T03:00:00.5Z', "
+                      "%s, 'P', 'points', '0.2.0', now(), 20.125, 'season average', 19.5, 'over', 0.5734, 'x', '{\"a\": [1, 2.5]}')", (d, f"p{i}"))
+    c.close()
+    st = LocalStore(tmp_path / "b")
+    odds.archive_table(conn, st, "v1", "snapshots", "nba", rows_per_segment=10)
+    odds.archive_table(conn, st, "v1", "reports", "nba")
+    audit.archive_days(conn, st, "v1", today=date(2026, 11, 23))
+    count = lambda t: psycopg.connect(db).execute(f"select count(*) from odds.{t}").fetchone()[0]     # noqa: E731
+    before = {t: count(t) for t in ("snapshots", "reports", "potd_model_outputs")}
+    res = R.run(conn, st, plan=(("snapshots", "nba", 3), ("reports", "nba", 2)), audit_days=2)
+    assert res["ok"], json.dumps(res, indent=1)
+    snap = res["tests"][0]
+    assert snap["rows"] == 30 and snap["checks"]["chain_hashes_valid"] and snap["checks"]["chain_links_valid"] and snap["checks"]["no_duplicates_on_second_pass"]
+    assert res["tests"][2]["rows"] == 8 and res["tests"][2]["checks"]["every_field_matches_live_table"]
+    assert all(t["checks"]["scratch_rolled_back_and_gone"] for t in res["tests"])
+    assert {t: count(t) for t in before} == before                         # live tables untouched
+
+
+@pg
+def test_restore_catches_an_archived_value_that_differs(db, tmp_path):
+    from modelroom.archive import restore as R
+    conn = S.connect(db)
+    _snapshots(conn)
+    st = LocalStore(tmp_path / "b")
+    odds.archive_table(conn, st, "v1", "snapshots", "nba", rows_per_segment=10)
+    mk = "v1/odds/snapshots/nba/manifest.json"
+    m = json.loads(st.get(mk)); seg = m["segments"][1]
+    df = pd.read_parquet(io.BytesIO(st.get(seg["key"])))
+    df.loc[3, "captured_at"] = "2026-11-11 10:00:01+00"                     # one timestamp altered, checksum re-signed
+    buf = io.BytesIO(); df.to_parquet(buf, index=False, compression="zstd")
+    st.put(seg["key"], buf.getvalue()); seg["sha256"] = sha256(buf.getvalue()); st.put(mk, json.dumps(m).encode())
+    t = R.test_odds(conn, st, "snapshots", "nba", 3)
+    assert not t["ok"] and not t["checks"]["every_field_matches_manifest_per_block"] and not t["checks"]["every_field_matches_live_table"]
+    assert t["checks"]["scratch_rolled_back_and_gone"] and t["checks"]["live_range_unchanged"]
