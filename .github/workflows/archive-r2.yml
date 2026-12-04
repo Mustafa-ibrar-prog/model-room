@@ -163,10 +163,15 @@ jobs:
           import json
           d = json.load(open("/tmp/restore.json"))
           for t in d["tests"]:
-              print(t["table"], t.get("league", ""), "| rows", t.get("rows"), "| blocks", t.get("blocks", len(t.get("days", []))),
-                    "| range", t.get("seq_range", t.get("days")), "| ok", t["ok"])
-              print("  ", json.dumps(t["checks"]))
-              for p in t["problems"]: print("::error::", p)
+              bl = t["blocks"]
+              print(f"{t['table']} {t.get('league', '')}: {len(bl)} blocks, {t.get('rows')} rows, all ok {t['ok']}")
+              for b in bl:
+                  c = b.get("checks", {})
+                  failed = [k for k, v in c.items() if k not in ("rows_added_second_pass", "rows_loaded_first_pass") and not v]
+                  print(f"   {b.get('seq', b.get('day'))}: rows {b.get('rows')} | first pass {c.get('rows_loaded_first_pass')} | second pass {c.get('rows_added_second_pass')} "
+                        f"| checks passed {sum(1 for k, v in c.items() if v and k not in ('rows_added_second_pass', 'rows_loaded_first_pass'))}/{len(c) - 2} "
+                        f"| db peak {b.get('db_bytes_peak')} | ok {b['ok']}" + (f" | FAILED {failed} {b.get('problems')}" if not b["ok"] else ""))
+          print("blocks", d["blocks"], "| rows", d["rows"], "| database peak bytes", d["db_bytes_peak"])
           print("overall ok:", d["ok"])
           PY
           exit $rc

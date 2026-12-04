@@ -2,6 +2,8 @@
 
 Scratch mode, the only mode this tool offers: everything happens inside ONE database transaction that is always
 rolled back, so nothing is left behind and no live table is written.
+  Each archived block (and each audit day) is restored in its OWN transaction, so scratch data never piles up in the
+  database; the run stops before a block if the database is over a safety limit (450 MB of the 500 MB plan).
   1. A TEMP scratch table shaped like the live table (LIKE ... INCLUDING DEFAULTS, CONSTRAINTS, INDEXES): its unique
      constraints refuse duplicate ids, seqs, content keys and row hashes. No identity column, no triggers.
   2. Every archived row of the chosen blocks is loaded with COPY (each field's exact database text) into a staging
@@ -59,123 +61,127 @@ def _gone(cur) -> bool:
     return bool(cur.fetchone()[0])
 
 
-def test_odds(conn, store, table: str, league: str, max_segments: int) -> dict:
+def _db_bytes(cur) -> int:
+    cur.execute("select pg_database_size(current_database())")
+    return int(cur.fetchone()[0])
+
+
+def _block(conn, cur, live: str, cols: list[str], rows: list[dict], where: str, params: tuple, order: str,
+           expect: tuple[str, int], chained: bool, guard_bytes: int) -> dict:
+    """One block (or one day) restored into scratch inside its own transaction, verified, rolled back."""
     import psycopg
-    man = odds.read_manifest(store, PREFIX, table, league)
-    segs = sorted(man["segments"], key=lambda s: s["first"])[:max_segments]
-    out = {"table": f"odds.{table}", "league": league, "blocks": len(segs), "checks": {}, "problems": []}
-    if not segs:
-        out["problems"].append("no archived blocks")
-        return out | {"ok": False}
-    cols = segs[0]["columns"]
-    first, last = segs[0]["first"], segs[-1]["last"]
-    where, params = "league = %s and seq between %s and %s", (league, first, last)
-    cur = conn.cursor()
-    cur.execute("set time zone 'UTC'")
-    live_before = _digest(cur, f"odds.{S._table(table)}", cols, where, params, "seq")
-    rows, per_block = [], []
-    for s in segs:
-        b = store.get(s["key"])
-        if ST.sha256(b) != s["sha256"]:
-            out["problems"].append(f"{s['key']}: object checksum differs from the manifest")
-            return out | {"ok": False}
-        got = odds.from_parquet(b)
-        per_block.append(len(got) == s["rows"])
-        rows += got
-    c = out["checks"]
+    c, problems = {}, []
+    live_before = _digest(cur, live, cols, where, params, order)
+    size_before = _db_bytes(cur)
+    if size_before > guard_bytes:
+        return {"checks": {}, "problems": [f"database {size_before} bytes is over the {guard_bytes} safety limit: not started"], "ok": False}
+    peak = size_before
     try:
         with conn.transaction():
-            _scratch(cur, f"odds.{S._table(table)}")
+            _scratch(cur, live)
             c["rows_loaded_first_pass"] = _copy_in(cur, cols, rows)
             c["rows_added_second_pass"] = _copy_in(cur, cols, rows)          # must be 0: no duplicates
-            cur.execute(f"select count(*), count(distinct id), count(distinct seq), count(distinct content_key), count(distinct row_hash) from {SCRATCH}")
-            n, d_id, d_seq, d_key, d_hash = cur.fetchone()
-            c["row_count_matches_archive"] = n == sum(s["rows"] for s in segs) and all(per_block)
-            c["ids_seqs_keys_hashes_distinct"] = n == d_id == d_seq == d_key == d_hash
-            per = []
-            for s in segs:                                                  # every field, block by block
-                d = _digest(cur, SCRATCH, cols, where, (league, s["first"], s["last"]), "seq")
-                per.append(d == (s["fields_sha256"], s["rows"]))
-            c["every_field_matches_manifest_per_block"] = all(per)
-            c["every_field_matches_live_table"] = _digest(cur, SCRATCH, cols, where, params, "seq") == live_before
-            cur.execute(f"""with x as (select seq, prev_hash, row_hash, payload, lag(row_hash) over (order by seq) lr, lag(seq) over (order by seq) ls
-                                       from {SCRATCH})
-                            select count(*) filter (where row_hash <> encode(sha256(convert_to(prev_hash || payload, 'UTF8')), 'hex')),
-                                   count(*) filter (where lr is not null and prev_hash <> lr),
-                                   count(*) filter (where ls is not null and seq <> ls + 1),
-                                   min(seq), max(seq),
-                                   (select prev_hash from x order by seq limit 1) from x""")
-            bad_hash, bad_link, gaps, mn, mx, first_prev = cur.fetchone()
-            c["chain_hashes_valid"] = bad_hash == 0
-            c["chain_links_valid"] = bad_link == 0 and first_prev == segs[0]["first_prev_hash"]
-            c["seq_contiguous"] = gaps == 0 and (mn, mx) == (first, last)
+            peak = max(peak, _db_bytes(cur))
+            if chained:
+                cur.execute(f"select count(*), count(distinct id), count(distinct seq), count(distinct content_key), count(distinct row_hash) from {SCRATCH}")
+                n, *distinct = cur.fetchone()
+            else:
+                cur.execute(f"select count(*), count(distinct id) from {SCRATCH}")
+                n, *distinct = cur.fetchone()
+            c["row_count_matches_archive"] = n == expect[1] == len(rows)
+            c["ids_distinct" if not chained else "ids_seqs_keys_hashes_distinct"] = all(x == n for x in distinct)
+            c["every_field_matches_manifest"] = _digest(cur, SCRATCH, cols, where, params, order) == expect
+            c["every_field_matches_live_table"] = _digest(cur, SCRATCH, cols, where, params, order) == live_before
+            if chained:
+                cur.execute(f"""with x as (select seq, prev_hash, row_hash, payload, lag(row_hash) over (order by seq) lr, lag(seq) over (order by seq) ls
+                                           from {SCRATCH})
+                                select count(*) filter (where row_hash <> encode(sha256(convert_to(prev_hash || payload, 'UTF8')), 'hex')),
+                                       count(*) filter (where lr is not null and prev_hash <> lr),
+                                       count(*) filter (where ls is not null and seq <> ls + 1), min(seq), max(seq),
+                                       (select prev_hash from x order by seq limit 1), (select row_hash from x order by seq desc limit 1) from x""")
+                bad_hash, bad_link, gaps, mn, mx, first_prev, last_hash = cur.fetchone()
+                c["chain_hashes_valid"] = bad_hash == 0
+                c["chain_links_valid_inside_block"] = bad_link == 0
+                c["seq_contiguous"] = gaps == 0 and (mn, mx) == (params[1], params[2])
+                c["_first_prev_hash"], c["_last_row_hash"] = first_prev, last_hash
             raise psycopg.Rollback()                                        # always: nothing is kept
     except Exception as e:  # noqa: BLE001
         if not isinstance(e, psycopg.Rollback):
-            out["problems"].append(f"{type(e).__name__}: {str(e)[:200]}")
+            problems.append(f"{type(e).__name__}: {str(e)[:200]}")
     c["scratch_rolled_back_and_gone"] = _gone(cur)
-    c["live_range_unchanged"] = _digest(cur, f"odds.{S._table(table)}", cols, where, params, "seq") == live_before
-    c["rows_loaded_first_pass"] = c.get("rows_loaded_first_pass", 0) == len(rows) and c.get("rows_loaded_first_pass")
+    c["live_unchanged"] = _digest(cur, live, cols, where, params, order) == live_before
     c["no_duplicates_on_second_pass"] = c.get("rows_added_second_pass") == 0
-    out["rows"] = len(rows)
-    out["seq_range"] = [first, last]
-    out["ok"] = not out["problems"] and all(bool(v) for k, v in c.items() if k != "rows_added_second_pass")
+    c["all_rows_loaded"] = c.get("rows_loaded_first_pass") == len(rows)
+    ok = not problems and all(bool(v) for k, v in c.items() if not k.startswith("_") and k not in ("rows_added_second_pass", "rows_loaded_first_pass"))
+    return {"checks": c, "problems": problems, "ok": ok, "db_bytes_before": size_before, "db_bytes_peak": peak}
+
+
+def test_odds(conn, store, table: str, league: str, max_segments: int | None = None, guard_bytes: int = 450_000_000) -> dict:
+    """Every archived block of one table and league, each in its own rolled-back transaction, then the links between
+    blocks: each block's first prev_hash must equal the previous restored block's last row_hash (64 zeros for seq 1)."""
+    man = odds.read_manifest(store, PREFIX, table, league)
+    segs = sorted(man["segments"], key=lambda s: s["first"])[:max_segments]
+    out = {"table": f"odds.{table}", "league": league, "blocks": [], "problems": []}
+    if not segs:
+        return out | {"problems": ["no archived blocks"], "ok": False}
+    cur = conn.cursor()
+    cur.execute("set time zone 'UTC'")
+    live = f"odds.{S._table(table)}"
+    prev = S.GENESIS
+    for s in segs:
+        b = store.get(s["key"])
+        if ST.sha256(b) != s["sha256"]:
+            out["blocks"].append({"seq": [s["first"], s["last"]], "ok": False, "problems": ["object checksum differs from the manifest"]})
+            continue
+        rows = odds.from_parquet(b)
+        r = _block(conn, cur, live, s["columns"], rows, "league = %s and seq between %s and %s", (league, s["first"], s["last"]), "seq",
+                   (s["fields_sha256"], s["rows"]), True, guard_bytes)
+        c = r["checks"]
+        c["links_to_previous_block"] = c.pop("_first_prev_hash", None) == prev == s["first_prev_hash"]
+        last = c.pop("_last_row_hash", None)
+        c["last_hash_matches_manifest"] = last == s["last_row_hash"]
+        prev = last
+        r["ok"] = r["ok"] and c["links_to_previous_block"] and c["last_hash_matches_manifest"]
+        out["blocks"].append({"seq": [s["first"], s["last"]], "rows": len(rows), "object_sha256": s["sha256"], **r})
+    out["rows"] = sum(b.get("rows", 0) for b in out["blocks"])
+    out["ok"] = all(b["ok"] for b in out["blocks"]) and len(out["blocks"]) == len(segs)
     return out
 
 
-def test_audit(conn, store, max_days: int) -> dict:
-    import psycopg
+def test_audit(conn, store, max_days: int | None = None, guard_bytes: int = 450_000_000) -> dict:
     mk = f"{PREFIX}/audit/potd_model_outputs/manifest.json"
     man = json.loads(store.get(mk)) if store.exists(mk) else {"days": {}}
     days = sorted(man["days"].items())[:max_days]
-    out = {"table": "odds.potd_model_outputs", "days": [d for d, _ in days], "checks": {}, "problems": []}
+    out = {"table": "odds.potd_model_outputs", "blocks": [], "problems": []}
     if not days:
-        out["problems"].append("no archived days")
-        return out | {"ok": False}
-    cols = days[0][1].get("columns", audit.COLS)
-    where, params = "game_date = any(%s::date[])", ([d for d, _ in days],)
+        return out | {"problems": ["no archived days"], "ok": False}
     cur = conn.cursor()
     cur.execute("set time zone 'UTC'")
-    live_before = _digest(cur, "odds.potd_model_outputs", cols, where, params, "id")
-    rows = []
     for d, m in days:
         b = store.get(m["key"])
         if ST.sha256(b) != m["sha256"]:
-            out["problems"].append(f"{d}: object checksum differs from the manifest")
-            return out | {"ok": False}
-        rows += audit._rows(b)
-    c = out["checks"]
-    try:
-        with conn.transaction():
-            _scratch(cur, "odds.potd_model_outputs")
-            c["rows_loaded_first_pass"] = _copy_in(cur, cols, rows)
-            c["rows_added_second_pass"] = _copy_in(cur, cols, rows)
-            cur.execute(f"select count(*), count(distinct id) from {SCRATCH}")
-            n, d_id = cur.fetchone()
-            c["row_count_matches_archive"] = n == sum(m["rows"] for _, m in days)
-            c["ids_distinct"] = n == d_id
-            c["every_field_matches_manifest_per_day"] = all(
-                _digest(cur, SCRATCH, cols, "game_date = %s::date", (d,), "id") == (m["fields_sha256"], m["rows"]) for d, m in days)
-            c["every_field_matches_live_table"] = _digest(cur, SCRATCH, cols, where, params, "id") == live_before
-            raise psycopg.Rollback()
-    except Exception as e:  # noqa: BLE001
-        if not isinstance(e, psycopg.Rollback):
-            out["problems"].append(f"{type(e).__name__}: {str(e)[:200]}")
-    c["scratch_rolled_back_and_gone"] = _gone(cur)
-    c["live_range_unchanged"] = _digest(cur, "odds.potd_model_outputs", cols, where, params, "id") == live_before
-    c["rows_loaded_first_pass"] = c.get("rows_loaded_first_pass", 0) == len(rows) and c.get("rows_loaded_first_pass")
-    c["no_duplicates_on_second_pass"] = c.get("rows_added_second_pass") == 0
-    out["rows"] = len(rows)
-    out["ok"] = not out["problems"] and all(bool(v) for k, v in c.items() if k != "rows_added_second_pass")
+            out["blocks"].append({"day": d, "ok": False, "problems": ["object checksum differs from the manifest"]})
+            continue
+        rows = audit._rows(b)
+        r = _block(conn, cur, "odds.potd_model_outputs", m.get("columns", audit.COLS), rows, "game_date = %s::date", (d,), "id",
+                   (m["fields_sha256"], m["rows"]), False, guard_bytes)
+        out["blocks"].append({"day": d, "rows": len(rows), "object_sha256": m["sha256"], **r})
+    out["rows"] = sum(b.get("rows", 0) for b in out["blocks"])
+    out["ok"] = all(b["ok"] for b in out["blocks"]) and len(out["blocks"]) == len(days)
     return out
 
 
-def run(conn, store, plan=(("snapshots", "nba", 6), ("snapshots", "nfl", 2), ("comparisons", "nba", 1), ("reports", "nba", 1)),
-        audit_days: int = 2) -> dict:
-    res = [test_odds(conn, store, t, lg, n) for t, lg, n in plan]
-    if audit_days:
+ALL = (("snapshots", "nba"), ("snapshots", "nfl"), ("comparisons", "nba"), ("comparisons", "nfl"), ("reports", "nba"), ("reports", "nfl"))
+
+
+def run(conn, store, plan=None, audit_days: int | None = None, include_audit: bool = True) -> dict:
+    """Default: EVERY archived block of every table and league, and every archived audit day."""
+    res = [test_odds(conn, store, t, lg, n) for t, lg, *rest in (plan or ALL) for n in [rest[0] if rest else None]]
+    if include_audit:
         res.append(test_audit(conn, store, audit_days))
-    return {"tests": res, "ok": all(r["ok"] for r in res)}
+    blocks = [b for r in res for b in r["blocks"]]
+    return {"tests": res, "blocks": len(blocks), "rows": sum(b.get("rows", 0) for b in blocks),
+            "db_bytes_peak": max((b.get("db_bytes_peak", 0) for b in blocks), default=0), "ok": all(r["ok"] for r in res)}
 
 
 def main() -> int:

@@ -425,12 +425,15 @@ def test_restore_into_scratch_proves_identical_rows_and_leaves_nothing_behind(db
     audit.archive_days(conn, st, "v1", today=date(2026, 11, 23))
     count = lambda t: psycopg.connect(db).execute(f"select count(*) from odds.{t}").fetchone()[0]     # noqa: E731
     before = {t: count(t) for t in ("snapshots", "reports", "potd_model_outputs")}
-    res = R.run(conn, st, plan=(("snapshots", "nba", 3), ("reports", "nba", 2)), audit_days=2)
-    assert res["ok"], json.dumps(res, indent=1)
-    snap = res["tests"][0]
-    assert snap["rows"] == 30 and snap["checks"]["chain_hashes_valid"] and snap["checks"]["chain_links_valid"] and snap["checks"]["no_duplicates_on_second_pass"]
-    assert res["tests"][2]["rows"] == 8 and res["tests"][2]["checks"]["every_field_matches_live_table"]
-    assert all(t["checks"]["scratch_rolled_back_and_gone"] for t in res["tests"])
+    res = R.run(conn, st, plan=(("snapshots", "nba"), ("reports", "nba")))
+    assert res["ok"], json.dumps(res, indent=1, default=str)
+    snap, rep, aud = res["tests"]
+    assert snap["rows"] == 30 and len(snap["blocks"]) == 3 and rep["rows"] == 50 and aud["rows"] == 8 and res["blocks"] == 3 + 2 + 2
+    for b in snap["blocks"] + rep["blocks"]:
+        c = b["checks"]
+        assert c["chain_hashes_valid"] and c["links_to_previous_block"] and c["seq_contiguous"] and c["no_duplicates_on_second_pass"]
+        assert c["every_field_matches_manifest"] and c["every_field_matches_live_table"] and c["scratch_rolled_back_and_gone"] and c["live_unchanged"]
+    assert all(b["checks"]["ids_distinct"] and b["checks"]["every_field_matches_live_table"] for b in aud["blocks"])
     assert {t: count(t) for t in before} == before                         # live tables untouched
 
 
@@ -447,6 +450,19 @@ def test_restore_catches_an_archived_value_that_differs(db, tmp_path):
     df.loc[3, "captured_at"] = "2026-11-11 10:00:01+00"                     # one timestamp altered, checksum re-signed
     buf = io.BytesIO(); df.to_parquet(buf, index=False, compression="zstd")
     st.put(seg["key"], buf.getvalue()); seg["sha256"] = sha256(buf.getvalue()); st.put(mk, json.dumps(m).encode())
-    t = R.test_odds(conn, st, "snapshots", "nba", 3)
-    assert not t["ok"] and not t["checks"]["every_field_matches_manifest_per_block"] and not t["checks"]["every_field_matches_live_table"]
-    assert t["checks"]["scratch_rolled_back_and_gone"] and t["checks"]["live_range_unchanged"]
+    t = R.test_odds(conn, st, "snapshots", "nba")
+    bad = t["blocks"][1]["checks"]
+    assert not t["ok"] and not bad["every_field_matches_manifest"] and not bad["every_field_matches_live_table"]
+    assert t["blocks"][0]["ok"] and t["blocks"][2]["ok"]                   # only the altered block fails
+    assert all(b["checks"]["scratch_rolled_back_and_gone"] and b["checks"]["live_unchanged"] for b in t["blocks"])
+
+
+@pg
+def test_restore_stops_before_a_block_when_the_database_is_over_the_safety_limit(db, tmp_path):
+    from modelroom.archive import restore as R
+    conn = S.connect(db)
+    _snapshots(conn)
+    st = LocalStore(tmp_path / "b")
+    odds.archive_table(conn, st, "v1", "snapshots", "nba", rows_per_segment=10)
+    t = R.test_odds(conn, st, "snapshots", "nba", guard_bytes=1)
+    assert not t["ok"] and all("safety limit" in b["problems"][0] for b in t["blocks"])
