@@ -4,7 +4,9 @@ For every file in {prefix}/ledgers/manifest.json: the object exists, its size eq
 SHA-256 of the stored (compressed) bytes equals the sha256 recorded on the object at upload, the decompressed bytes are
 exactly bytes_original long and hash to the manifest's sha256, which must also equal the SHA-256 of the same file in the
 git checkout it was copied from, and its hash chain (when it has one) verifies to the recorded head. Also lists every
-object under the prefix so nothing unexpected is there. Reads only; never writes, overwrites or deletes.
+object in the ledger folder ({prefix}/ledgers/) so nothing unexpected is there; other folders under the prefix (Model
+Picks, shadow tests, market snapshots) are not part of this check (fix, Moose 2026-12-04). Reads only; never writes,
+overwrites or deletes.
 
     python -m modelroom.archive.readonly_verify --ledgers <dir> [--prefix v1] > manifest.json
 """
@@ -37,7 +39,7 @@ def main(argv=None) -> int:
     b, pre = e["R2_BUCKET"], f"{a.prefix}/ledgers/"
     listed, tok = {}, None
     while True:
-        r = s3.list_objects_v2(Bucket=b, Prefix=a.prefix + "/", **({"ContinuationToken": tok} if tok else {}))
+        r = s3.list_objects_v2(Bucket=b, Prefix=pre, **({"ContinuationToken": tok} if tok else {}))
         listed.update({o["Key"]: o["Size"] for o in r.get("Contents", [])})
         if not r.get("IsTruncated"):
             break
