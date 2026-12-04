@@ -304,7 +304,7 @@ def _odds_store(args) -> int:
 def _archive(args) -> int:
     import json as _json
     from modelroom.archive import run as AR
-    res = AR.main(args.cmd, args.local, args.ledgers, args.include_audit, use_supabase=not args.no_supabase)
+    res = AR.main(args.cmd, args.local, args.ledgers, args.include_audit, use_supabase=not args.no_supabase, write_index=not args.no_index)
     print(_json.dumps(res, indent=1, default=str))
     return 0 if res["ok"] else 1
 
@@ -344,6 +344,7 @@ def main(argv: list[str] | None = None) -> int:
     ar.add_argument("--local", help="write to this folder instead of R2 (no credentials needed)")
     ar.add_argument("--ledgers", help="ledger folder to copy closed weekly files from")
     ar.add_argument("--include-audit", action="store_true", help="also copy closed days of odds.potd_model_outputs")
+    ar.add_argument("--no-index", action="store_true", help="don't write pointers into archive.objects (no Supabase writes at all)")
     os_ = sub.add_parser("odds-store", help="sportsbook snapshots <-> append-only Supabase table (TEST)")
     os_.add_argument("cmd", choices=["load", "sync", "verify", "verify-full", "verify-anchors", "import"])
     os_.add_argument("--league", required=True, choices=["nba", "nfl"])

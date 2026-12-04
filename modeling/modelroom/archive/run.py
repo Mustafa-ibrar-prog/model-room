@@ -52,7 +52,8 @@ def record_index(conn, rows: list[dict], run_id: str | None) -> dict:
     return {"inserted": n}
 
 
-def main(mode: str, local_root: str | None, ledger_dir: str | None, include_audit: bool, use_supabase: bool = True) -> dict:
+def main(mode: str, local_root: str | None, ledger_dir: str | None, include_audit: bool, use_supabase: bool = True,
+         write_index: bool = True) -> dict:
     store = from_env(local_root)
     if mode == "check":
         return {"mode": "check", **check(store)}
@@ -70,16 +71,22 @@ def main(mode: str, local_root: str | None, ledger_dir: str | None, include_audi
                     if mode != "verify":
                         r = odds.archive_table(conn, store, prefix, t, lg, run_id=run_id)
                         index_rows += r["index_rows"]
-                        out["odds"].append({k: v for k, v in r.items() if k not in ("index_rows",)} | {"new_segments": len(r["new_segments"])})
+                        out["odds"].append({k: v for k, v in r.items() if k not in ("index_rows", "new_segments")}
+                                           | {"new_segments": len(r["new_segments"]), "new_segments_detail": r["new_segments"]})
                         out["ok"] &= not r["problems"]
                     v = odds.verify_archive(store, prefix, t, lg, conn)
                     out["odds_verify"].append(v)
                     out["ok"] &= v["ok"]
-            if mode == "run":                                       # dry runs never touch the index
+            if mode == "run" and write_index:                       # dry runs never touch the index
                 out["index"] = record_index(conn, index_rows, run_id)
+            elif mode == "run":
+                out["index"] = {"inserted": 0, "note": "index not written (--no-index): nothing written to Supabase"}
             if include_audit and mode != "verify":
                 out["audit"] = audit.archive_days(conn, store, prefix)
                 out["ok"] &= not out["audit"]["problems"]
+            if include_audit:
+                out["audit_verify"] = audit.verify_days(store, prefix, conn)
+                out["ok"] &= out["audit_verify"]["ok"]
         if ledger_dir:
             if mode != "verify":
                 out["ledgers"] = ledgers.archive_ledgers(store, prefix, Path(ledger_dir))

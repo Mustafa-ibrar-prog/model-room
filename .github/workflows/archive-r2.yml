@@ -23,6 +23,14 @@ on:
         description: "also copy closed days of odds.potd_model_outputs"
         default: false
         type: boolean
+      archive_ledgers:
+        description: "also copy newly closed weekly ledgers (OFF = the existing ledger archive is left exactly as it is; still verified read-only)"
+        default: true
+        type: boolean
+      write_index:
+        description: "write pointers into Supabase archive.objects (OFF = nothing at all is written to Supabase)"
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -84,8 +92,10 @@ jobs:
         if: github.event.inputs.mode != 'check'
         run: |
           if [ "${{ github.event.inputs.supabase }}" = true ]; then [ "${ODDS_STORE:-off}" = on ] || { echo "::error::store not reachable"; exit 1; }; nosb=""; else nosb="--no-supabase"; fi
-          python -m modelroom archive ${{ github.event.inputs.mode }} $nosb --ledgers /tmp/ledgers/modeling/preview-ledger \
-            ${{ github.event.inputs.include_audit == 'true' && '--include-audit' || '' }} > /tmp/archive.json; rc=$?
+          led=""; [ "${{ github.event.inputs.archive_ledgers }}" = false ] || led="--ledgers /tmp/ledgers/modeling/preview-ledger"
+          python -m modelroom archive ${{ github.event.inputs.mode }} $nosb $led \
+            ${{ github.event.inputs.include_audit == 'true' && '--include-audit' || '' }} \
+            ${{ github.event.inputs.write_index == 'false' && '--no-index' || '' }} > /tmp/archive.json; rc=$?
           python3 - <<'PY'
           import json
           d = json.load(open("/tmp/archive.json"))
@@ -94,9 +104,20 @@ jobs:
               print(f"odds.{r['table']} {r['league']}: db rows {r['db_rows']} chain ok {r['db_chain_ok']} | archived {r.get('archived_rows')} "
                     f"(new segments {r['new_segments']}, kept {r['skipped_existing']}) | tail in Supabase only {r.get('tail_rows_in_supabase_only')}")
               for p in r["problems"]: print("::error::", p)
+              for s in r.get("new_segments_detail", []):
+                  print(f"  new block odds.{r['table']} {r['league']} seq {s['first']}-{s['last']}: {s['rows']} rows, {s['bytes']} bytes, "
+                        f"object sha256 {s['sha256']}, fields sha256 {s['fields_sha256']}, inserted {s['inserted_first']} .. {s['inserted_last']}")
           for v in d["odds_verify"]:
-              print(f"verify odds.{v['table']} {v['league']}: {v['segments']} segments, {v['rows']} rows, ok {v['ok']}")
+              print(f"verify odds.{v['table']} {v['league']}: {v['segments']} segments, {v['rows']} rows, every field checked against Supabase "
+                    f"in {v.get('fields_checked_segments')} segments, ok {v['ok']}")
               for p in v["problems"]: print("::error::", p)
+          A = d.get("audit") or {}
+          for c in A.get("copied", []):
+              print(f"  new audit day {c['day']}: {c['rows']} rows, {c['bytes']} bytes, object sha256 {c['sha256']}, fields sha256 {c['fields_sha256']}, "
+                    f"inserted {c['inserted_first']} .. {c['inserted_last']}")
+          if d.get("audit_verify"):
+              av = d["audit_verify"]; print(f"verify audit days: {av['days']} days, {av['rows']} rows, every field checked against Supabase, ok {av['ok']}")
+              for p in av["problems"]: print("::error::", p)
           L = d.get("ledgers") or {}
           if L: print(f"ledgers: {len(L['copied'])} copied, {L['already']} already archived, {len(L['skipped_open'])} open (not copied); "
                       f"{L['files_in_archive']} files, {L['bytes_original']/1e6:.1f} MB -> {L['bytes_stored']/1e6:.1f} MB stored")
