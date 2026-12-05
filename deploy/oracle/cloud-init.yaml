@@ -2,7 +2,7 @@
 # Model Room TEST server, first-boot base setup (Moose, 2026-12-04). TEST ONLY.
 # Contains NO secrets: Oracle stores this file with the instance. App settings are pasted later over SSH.
 # Does: updates + automatic security updates, 4 GB swap, firewall 80/443, Node.js 22 LTS, Caddy, log cap,
-# the "modelroom" site user, a read-only memory log, SSH hardening, an Oracle Cloud Agent check.
+# the "modelroom" site user, a read-only memory log, validated SSH hardening, an Oracle Cloud Agent check.
 # Never: any load generator or artificial CPU/network/memory activity.
 
 package_update: true
@@ -10,13 +10,32 @@ package_upgrade: true
 packages: [git, curl, gnupg, jq, nano, unattended-upgrades, debian-keyring, debian-archive-keyring, apt-transport-https]
 
 write_files:
-  - path: /etc/ssh/sshd_config.d/60-modelroom.conf
-    permissions: "0644"
+  - path: /usr/local/sbin/modelroom-ssh-harden
+    permissions: "0755"
     content: |
-      PasswordAuthentication no
-      KbdInteractiveAuthentication no
-      PermitRootLogin no
-      PubkeyAuthentication yes
+      #!/bin/sh
+      # SSH hardening that cannot lock you out: applied only if your login key is in place AND `sshd -t` accepts the
+      # result; otherwise the drop-in is removed and the working configuration stays. ssh is only reloaded after a
+      # successful validation (never restarted on an unvalidated config). Key login for "ubuntu" is unchanged either way.
+      SSHD="${SSHD:-/usr/sbin/sshd}"
+      DIR="${SSHD_CONF_DIR:-/etc/ssh/sshd_config.d}"
+      KEYS="${AUTH_KEYS:-/home/ubuntu/.ssh/authorized_keys}"
+      STATUS="${STATUS_FILE:-/var/lib/modelroom/ssh-hardening}"
+      RELOAD="${RELOAD_CMD:-systemctl try-reload-or-restart ssh.service}"
+      mkdir -p "$(dirname "$STATUS")" "$DIR"
+      if [ ! -s "$KEYS" ]; then
+        rm -f "$DIR/60-modelroom.conf"; echo "skipped: no authorized key for ubuntu yet; nothing changed" > "$STATUS"; exit 0
+      fi
+      if ! "$SSHD" -t 2> "$STATUS.err"; then
+        echo "skipped: the existing sshd configuration does not validate; nothing changed, ssh not reloaded" > "$STATUS"; exit 0
+      fi
+      printf '%s\n' "PasswordAuthentication no" "KbdInteractiveAuthentication no" "PermitRootLogin no" "PubkeyAuthentication yes" > "$DIR/60-modelroom.conf"
+      if "$SSHD" -t 2> "$STATUS.err"; then
+        if $RELOAD; then echo "applied and reloaded" > "$STATUS"; else echo "applied; takes effect when ssh next starts" > "$STATUS"; fi
+      else
+        rm -f "$DIR/60-modelroom.conf"
+        echo "skipped: hardened configuration failed validation; removed, previous configuration kept, ssh not reloaded" > "$STATUS"
+      fi
   - path: /etc/sysctl.d/99-modelroom.conf
     content: |
       vm.swappiness=10
@@ -58,8 +77,8 @@ runcmd:
   - [sh, -c, 'id modelroom >/dev/null 2>&1 || useradd --system --create-home --home-dir /srv/modelroom --shell /usr/sbin/nologin modelroom; install -d -o modelroom -g modelroom /srv/modelroom/releases /srv/modelroom/data /srv/modelroom/state /srv/modelroom/bin']
   - [systemctl, daemon-reload]
   - [systemctl, enable, --now, modelroom-memlog.timer]
-  - [systemctl, restart, ssh]
+  - [/usr/local/sbin/modelroom-ssh-harden]
   # Report: versions and whether the Oracle Cloud Agent (needed for the Memory Utilization metric) is present
-  - [sh, -c, 'mkdir -p /var/lib/modelroom && { echo "node $(node -v 2>/dev/null || echo missing)"; echo "caddy $(caddy version 2>/dev/null | cut -d" " -f1 || echo missing)"; echo "swap $(swapon --show=SIZE --noheadings | head -1)"; if snap list oracle-cloud-agent >/dev/null 2>&1 || systemctl list-unit-files | grep -q oracle-cloud-agent; then echo "oracle-cloud-agent present"; else echo "oracle-cloud-agent MISSING"; fi; date -Is; } > /var/lib/modelroom/cloud-init.done']
+  - [sh, -c, 'mkdir -p /var/lib/modelroom && { echo "node $(node -v 2>/dev/null || echo missing)"; echo "caddy $(caddy version 2>/dev/null | cut -d" " -f1 || echo missing)"; echo "swap $(swapon --show=SIZE --noheadings | head -1)"; echo "ssh-hardening $(cat /var/lib/modelroom/ssh-hardening 2>/dev/null || echo unknown)"; if snap list oracle-cloud-agent >/dev/null 2>&1 || systemctl list-unit-files | grep -q oracle-cloud-agent; then echo "oracle-cloud-agent present"; else echo "oracle-cloud-agent MISSING"; fi; date -Is; } > /var/lib/modelroom/cloud-init.done']
 
 final_message: "Model Room TEST base setup finished; see /var/lib/modelroom/cloud-init.done"
