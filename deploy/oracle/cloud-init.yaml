@@ -1,0 +1,65 @@
+#cloud-config
+# Model Room TEST server, first-boot base setup (Moose, 2026-12-04). TEST ONLY.
+# Contains NO secrets: Oracle stores this file with the instance. App settings are pasted later over SSH.
+# Does: updates + automatic security updates, 4 GB swap, firewall 80/443, Node.js 22 LTS, Caddy, log cap,
+# the "modelroom" site user, a read-only memory log, SSH hardening, an Oracle Cloud Agent check.
+# Never: any load generator or artificial CPU/network/memory activity.
+
+package_update: true
+package_upgrade: true
+packages: [git, curl, gnupg, jq, nano, unattended-upgrades, debian-keyring, debian-archive-keyring, apt-transport-https]
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/60-modelroom.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+  - path: /etc/sysctl.d/99-modelroom.conf
+    content: |
+      vm.swappiness=10
+  - path: /etc/systemd/journald.conf.d/size.conf
+    content: |
+      [Journal]
+      SystemMaxUse=200M
+  - path: /usr/local/bin/modelroom-memlog
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      # Reads /proc/meminfo only: time, MemTotal, MemFree, MemAvailable, Buffers, Cached, SwapTotal, SwapFree (kB)
+      awk -v t="$(date -Is)" '/^(MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree):/{v=v","$2} END{print t v}' /proc/meminfo >> /var/log/modelroom-mem.csv
+  - path: /etc/systemd/system/modelroom-memlog.service
+    content: |
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/modelroom-memlog
+  - path: /etc/systemd/system/modelroom-memlog.timer
+    content: |
+      [Timer]
+      OnCalendar=*:0/15
+      [Install]
+      WantedBy=timers.target
+
+runcmd:
+  - [sh, -c, 'echo "unattended-upgrades unattended-upgrades/enable_auto_updates boolean true" | debconf-set-selections && dpkg-reconfigure -f noninteractive unattended-upgrades']
+  # 4 GB swap (safety margin for builds)
+  - [sh, -c, 'if [ ! -f /swapfile ]; then fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo "/swapfile none swap sw 0 0" >> /etc/fstab; fi']
+  - [sysctl, --system]
+  # Host firewall: open 80/443 before the image's REJECT rule; keep SSH as the image has it (security list limits it to the home IP)
+  - [sh, -c, 'command -v netfilter-persistent >/dev/null || { echo "iptables-persistent iptables-persistent/autosave_v4 boolean true" | debconf-set-selections; echo "iptables-persistent iptables-persistent/autosave_v6 boolean true" | debconf-set-selections; DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent; }']
+  - [sh, -c, 'for p in 80 443; do iptables -C INPUT -p tcp -m state --state NEW --dport $p -j ACCEPT 2>/dev/null && continue; n=$(iptables -L INPUT --line-numbers | awk "/REJECT/{print \$1; exit}"); if [ -n "$n" ]; then iptables -I INPUT "$n" -p tcp -m state --state NEW --dport $p -j ACCEPT; else iptables -A INPUT -p tcp -m state --state NEW --dport $p -j ACCEPT; fi; done; netfilter-persistent save']
+  # Node.js 22 LTS (NodeSource) and Caddy (official repository)
+  - [sh, -c, 'curl -fsSL https://deb.nodesource.com/setup_22.x -o /tmp/nodesource_setup.sh && bash /tmp/nodesource_setup.sh && apt-get install -y nodejs']
+  - [sh, -c, 'curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg && curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt > /etc/apt/sources.list.d/caddy-stable.list && apt-get update && apt-get install -y caddy']
+  - [systemctl, restart, systemd-journald]
+  # Site user and folders (the app itself is deployed later, after you paste the settings over SSH)
+  - [sh, -c, 'id modelroom >/dev/null 2>&1 || useradd --system --create-home --home-dir /srv/modelroom --shell /usr/sbin/nologin modelroom; install -d -o modelroom -g modelroom /srv/modelroom/releases /srv/modelroom/data /srv/modelroom/state /srv/modelroom/bin']
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, modelroom-memlog.timer]
+  - [systemctl, restart, ssh]
+  # Report: versions and whether the Oracle Cloud Agent (needed for the Memory Utilization metric) is present
+  - [sh, -c, 'mkdir -p /var/lib/modelroom && { echo "node $(node -v 2>/dev/null || echo missing)"; echo "caddy $(caddy version 2>/dev/null | cut -d" " -f1 || echo missing)"; echo "swap $(swapon --show=SIZE --noheadings | head -1)"; if snap list oracle-cloud-agent >/dev/null 2>&1 || systemctl list-unit-files | grep -q oracle-cloud-agent; then echo "oracle-cloud-agent present"; else echo "oracle-cloud-agent MISSING"; fi; date -Is; } > /var/lib/modelroom/cloud-init.done']
+
+final_message: "Model Room TEST base setup finished; see /var/lib/modelroom/cloud-init.done"
