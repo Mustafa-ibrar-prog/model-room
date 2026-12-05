@@ -146,7 +146,36 @@ run bash "$S" apply "${IN[@]}" < /dev/null > "$T/out" 2>&1; rc=$?
 check "VM RUNNING + network done: re-run changes nothing (no confirm needed, no UNKNOWN stop)" '[ $rc = 0 ] && [ "$(writes)" = 0 ] && grep -q "not launched again" "$T/out"'
 state "$DEFAULT_IN" '.instances=[{"id":"ocid1.instance.x","display-name":"model-room-test-1","shape":"VM.Standard.A1.Flex","lifecycle-state":"RUNNING","shape-config":{"ocpus":1,"memory-in-gbs":2}},{"id":"ocid1.instance.y","display-name":"model-room-test-1","shape":"VM.Standard.A1.Flex","lifecycle-state":"STOPPED","shape-config":{"ocpus":1,"memory-in-gbs":2}}]'
 run bash "$S" plan "${IN[@]}" "${OK[@]}" > "$T/out" 2>&1; rc=$?
-check "duplicate instance names: stops for review" '[ $rc = 1 ] && grep -q "more than one instance" "$T/out"'
+check "duplicate instance names: stops for review" '[ $rc = 1 ] && grep -q "2 instances named model-room-test-1 exist" "$T/out"'
+
+echo "-- instance discovery: empty, one, many, malformed (regression: empty list read as 'more than one')"
+A1VM='{"id":"ocid1.instance.a","display-name":"model-room-test-1","shape":"VM.Standard.A1.Flex","lifecycle-state":"RUNNING","shape-config":{"ocpus":1,"memory-in-gbs":2},"freeform-tags":{"project":"model-room-test"}}'
+state "$DEFAULT_IN"; run bash "$S" discover > "$T/out" 2>&1; rc=$?
+check "empty instance list (CLI prints nothing): zero instances, no integer error" '[ $rc = 0 ] && grep -q "not terminated): 0" "$T/out" && grep -q "A1 already in use: 0 OCPU, 0 GB" "$T/out" && ! grep -qiE "integer expression|more than one|instances named" "$T/out"'
+check "empty lists: 0 GB volumes and 0 backups, no arithmetic error" 'grep -q "= 0 GB allocated; volume backups 0" "$T/out" && ! grep -qi "syntax error" "$T/out"'
+check "instance list is paginated (--all) and scoped to the root compartment" 'grep -q "compute instance list --compartment-id ocid1.tenancy.oc1..t --all" "$T/log"'
+state "$DEFAULT_IN"; run FAKE_EMPTY=json bash "$S" discover > "$T/out" 2>&1; rc=$?
+check "empty list as {\"data\":[]}: also zero instances" '[ $rc = 0 ] && grep -q "not terminated): 0" "$T/out"'
+state "$DEFAULT_IN"; run bash "$S" plan "${IN[@]}" "${OK[@]}" > "$T/out" 2>&1; rc=$?
+check "empty account: plan completes and would launch exactly one VM" '[ $rc = 0 ] && grep -q "launch: model-room-test-1" "$T/out" && grep -q "apply would proceed" "$T/out" && [ "$(writes)" = 0 ]'
+state "$DEFAULT_IN" ".instances=[$A1VM]"; run bash "$S" discover > "$T/out" 2>&1; rc=$?
+check "one instance: counted once, reported as existing, not a duplicate" '[ $rc = 0 ] && grep -q "not terminated): 1" "$T/out" && grep -q "already exists (RUNNING)" "$T/out" && grep -q "A1 already in use: 1 OCPU, 2 GB" "$T/out"'
+state "$DEFAULT_IN" ".instances=[$A1VM, ($A1VM|.id=\"ocid1.instance.t\"|.\"lifecycle-state\"=\"TERMINATED\")]"
+run bash "$S" discover > "$T/out" 2>&1; rc=$?
+check "one live + one TERMINATED with the same name: not a duplicate" '[ $rc = 0 ] && grep -q "not terminated): 1" "$T/out"'
+state "$DEFAULT_IN" ".instances=[$A1VM, ($A1VM|.id=\"ocid1.instance.b\"), ($A1VM|.id=\"ocid1.instance.c\"|.\"lifecycle-state\"=\"STOPPED\")]"
+run bash "$S" discover > "$T/out" 2>&1; rc=$?
+check "three instances with the name: stops and reports the real count" '[ $rc = 1 ] && grep -q "3 instances named model-room-test-1 exist" "$T/out" && ! grep -qi "integer expression" "$T/out"'
+for m in error garbage nodata truncated; do
+  state "$DEFAULT_IN" ".instance_list=\"$m\""; printf 'yes\nyes\n' | run bash "$S" apply "${IN[@]}" "${OK[@]}" > "$T/out" 2>&1; rc=$?
+  check "instance list $m: STOP (never treated as zero), zero writes" '[ $rc = 1 ] && grep -qE "could not list instances|unexpected response listing instances" "$T/out" && [ "$(writes)" = 0 ] && ! grep -qi "integer expression" "$T/out"'
+done
+state "$DEFAULT_IN" ".instances=[$A1VM] | .instance_list=\"badsize\""; run bash "$S" discover > "$T/out" 2>&1; rc=$?
+check "non-numeric OCPU in the response: STOP, no comparison on bad data" '[ $rc = 1 ] && grep -q "could not count A1 OCPUs" "$T/out"'
+state "$DEFAULT_IN" '.limits_used={"cores":2,"mem":12}'; printf 'yes\nyes\n' | run bash "$S" apply "${IN[@]}" "${OK[@]}" > "$T/out" 2>&1; rc=$?
+check "A1 in another compartment (limits used 2/12, root shows 0): STOP, zero writes" '[ $rc = 1 ] && grep -q "across the tenancy is 2 OCPU / 12 GB" "$T/out" && grep -q "A1 compute.*STOP" "$T/out" && [ "$(writes)" = 0 ]'
+state "$DEFAULT_IN" '.vbackups=[{},{},{}] | .backups=[{},{},{}]'; printf 'yes\nyes\n' | run bash "$S" apply "${IN[@]}" "${OK[@]}" > "$T/out" 2>&1; rc=$?
+check "3 boot + 3 block volume backups = 6 (> 5): STOP, zero writes" '[ $rc = 1 ] && grep -q "existing 6 *STOP" "$T/out" && [ "$(writes)" = 0 ]'
 
 echo "-- exact boot/block volume accounting"
 state "$DEFAULT_IN" '.boots=[{"id":"ocid1.bv.a","display-name":"other-vm (Boot Volume)","size-in-gbs":100,"lifecycle-state":"AVAILABLE","freeform-tags":{}},{"id":"ocid1.bv.t","display-name":"gone","size-in-gbs":500,"lifecycle-state":"TERMINATED","freeform-tags":{}}] | .vols=[{"size-in-gbs":50,"lifecycle-state":"AVAILABLE"}]

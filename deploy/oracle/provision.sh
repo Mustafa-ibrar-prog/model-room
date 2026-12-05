@@ -74,6 +74,7 @@ bad()  { printf '  [STOP] %s\n' "$*" >&2; exit 1; }
 hdr()  { printf '\n== %s\n' "$*"; }
 mask() { if [ "$SHOW_IP" = 1 ]; then cat; else sed -E 's#([0-9]{1,3}\.){3}[0-9]{1,3}/32#<home-ip>/32#g'; fi; }   # every /32 host masked
 EMPTY='{"data":[]}'
+isnum() { [[ "${1:-}" =~ ^[0-9]+([.][0-9]+)?$ ]]; }   # validate before any numeric comparison
 
 # ------------------------------------------------------------------------------------------------ read-only guard
 OCI_BIN="$(command -v oci || true)"
@@ -89,6 +90,30 @@ oci() {                                        # EVERY Oracle call goes through 
     done
   fi
   "$OCI_BIN" "$@"
+}
+
+# List calls: the OCI CLI prints NOTHING (not {"data":[]}) when a list has zero items. Empty output is zero items.
+# A failed call or anything that is not JSON with a "data" array STOPS the run: never assume "none" on an error.
+oci_list() {                                   # $1 = what is listed (for messages); rest = oci args (a "list" command)
+  local what="$1"; shift
+  local out rc=0 errf; errf="$(mktemp)"
+  out="$(oci "$@" 2>"$errf")" || rc=$?
+  if [ "$rc" != 0 ]; then
+    sed -E 's/"opc-request-id": "[^"]*"/"opc-request-id": "..."/' "$errf" | head -5 >&2; rm -f "$errf"
+    [ "$rc" = 90 ] && exit 90
+    bad "could not list $what (oci exit $rc); not assuming there are none"
+  fi
+  rm -f "$errf"
+  if [ -z "${out//[[:space:]]/}" ]; then printf '%s\n' "$EMPTY"; return 0; fi
+  jq -e 'type == "object" and (.data | type == "array")' <<<"$out" >/dev/null 2>&1 \
+    || bad "unexpected response listing $what (not JSON with a data list); not assuming there are none"
+  printf '%s\n' "$out"
+}
+
+count_of() {                                   # $1 = json, $2 = jq filter producing a number; validated
+  local n; n="$(jq -r "$2" <<<"$1" 2>/dev/null || true)"
+  isnum "$n" || bad "could not count ${3:-items} from the OCI response (got '${n}')"
+  printf '%s' "$n"
 }
 
 confirm() {                                    # apply / rollback only
@@ -140,11 +165,11 @@ discover() {
   ok "availability domain ${AD##*:}"
 
   hdr "Network (reused; never created or changed except the security-list rules)"
-  local vcns; vcns="$(oci network vcn list --compartment-id "$TENANCY" --all --display-name "$VCN_NAME" --lifecycle-state AVAILABLE || true)"
-  [ "$(jq '.data|length' <<<"${vcns:-$EMPTY}")" = 1 ] || bad "expected exactly one VCN named $VCN_NAME"
+  local vcns; vcns="$(oci_list VCNs network vcn list --compartment-id "$TENANCY" --all --display-name "$VCN_NAME" --lifecycle-state AVAILABLE)"
+  local nvcn; nvcn="$(count_of "$vcns" '.data|length' VCNs)"; [ "$nvcn" = 1 ] || bad "expected exactly one VCN named $VCN_NAME"
   VCN_ID="$(jq -r '.data[0].id' <<<"$vcns")"; ok "VCN $VCN_NAME"
-  local subs; subs="$(oci network subnet list --compartment-id "$TENANCY" --vcn-id "$VCN_ID" --all --display-name "$SUBNET_NAME" --lifecycle-state AVAILABLE || true)"
-  [ "$(jq '.data|length' <<<"${subs:-$EMPTY}")" = 1 ] || bad "expected exactly one subnet named $SUBNET_NAME"
+  local subs; subs="$(oci_list subnets network subnet list --compartment-id "$TENANCY" --vcn-id "$VCN_ID" --all --display-name "$SUBNET_NAME" --lifecycle-state AVAILABLE)"
+  local nsub; nsub="$(count_of "$subs" '.data|length' subnets)"; [ "$nsub" = 1 ] || bad "expected exactly one subnet named $SUBNET_NAME"
   SUBNET_ID="$(jq -r '.data[0].id' <<<"$subs")"
   [ "$(jq -r '.data[0]."prohibit-public-ip-on-vnic"' <<<"$subs")" = false ] || bad "subnet does not allow public IPs"
   ok "subnet $SUBNET_NAME (public)"
@@ -153,18 +178,21 @@ discover() {
   [[ "$igw" == ocid1.internetgateway.* ]] || bad "route table has no 0.0.0.0/0 route to an internet gateway"
   [ "$(oci network internet-gateway get --ig-id "$igw" --query 'data."is-enabled"' --raw-output)" = true ] || bad "internet gateway is disabled"
   ok "route 0.0.0.0/0 -> internet gateway (enabled)"
-  SL_IDS="$(jq -r '.data[0]."security-list-ids"[]' <<<"$subs")"
+  SL_IDS="$(jq -r '.data[0]."security-list-ids"[]?' <<<"$subs")"
+  [ -n "$SL_IDS" ] || bad "the subnet has no security list; review in the console"
   ok "security lists on the subnet: $(grep -c . <<<"$SL_IDS")"
 
   hdr "Instances and leftovers from any earlier run"
-  local inst; inst="$(oci compute instance list --compartment-id "$TENANCY" --all || echo '{"data":[]}')"
+  local inst; inst="$(oci_list instances compute instance list --compartment-id "$TENANCY" --all)"
+  local live_n; live_n="$(count_of "$inst" '[.data[]|select(."lifecycle-state"!="TERMINATED")]|length' instances)"
+  ok "instances in the root compartment (not terminated): $live_n"
   jq -r '.data[]|select(."lifecycle-state"!="TERMINATED")|"  - \(."display-name") | \(.shape) | \(."shape-config".ocpus // "?") OCPU \(."shape-config"."memory-in-gbs" // "?") GB | \(."lifecycle-state")"' <<<"$inst"
-  A1_USED_OCPU="$(jq '[.data[]|select(."lifecycle-state"!="TERMINATED" and .shape=="VM.Standard.A1.Flex")|."shape-config".ocpus]|add // 0' <<<"$inst")"
-  A1_USED_MEM="$(jq '[.data[]|select(."lifecycle-state"!="TERMINATED" and .shape=="VM.Standard.A1.Flex")|."shape-config"."memory-in-gbs"]|add // 0' <<<"$inst")"
+  A1_USED_OCPU="$(count_of "$inst" '[.data[]|select(."lifecycle-state"!="TERMINATED" and .shape=="VM.Standard.A1.Flex")|."shape-config".ocpus]|add // 0' "A1 OCPUs")"
+  A1_USED_MEM="$(count_of "$inst" '[.data[]|select(."lifecycle-state"!="TERMINATED" and .shape=="VM.Standard.A1.Flex")|."shape-config"."memory-in-gbs"]|add // 0' "A1 memory")"
   EXISTING_ID="$(jq -r --arg n "$INSTANCE_NAME" '[.data[]|select(."display-name"==$n and ."lifecycle-state"!="TERMINATED")][0].id // empty' <<<"$inst")"
   EXISTING_STATE="$(jq -r --arg n "$INSTANCE_NAME" '[.data[]|select(."display-name"==$n and ."lifecycle-state"!="TERMINATED")][0]."lifecycle-state" // empty' <<<"$inst")"
-  [ "$(jq --arg n "$INSTANCE_NAME" '[.data[]|select(."display-name"==$n and ."lifecycle-state"!="TERMINATED")]|length' <<<"$inst")" -le 1 ] \
-    || bad "more than one instance named $INSTANCE_NAME exists; review in the console"
+  local same; same="$(count_of "$inst" "[.data[]|select(.\"display-name\"==\"$INSTANCE_NAME\" and .\"lifecycle-state\"!=\"TERMINATED\")]|length" "instances named $INSTANCE_NAME")"
+  [ "$same" -le 1 ] || bad "$same instances named $INSTANCE_NAME exist (not terminated); review in the console"
   OTHER_TAGGED="$(jq -r --arg n "$INSTANCE_NAME" --arg k "$TAG_KEY" --arg v "$TAG_VAL" \
     '[.data[]|select(."lifecycle-state"!="TERMINATED" and (."freeform-tags"[$k]? == $v) and ."display-name"!=$n)|."display-name"]|join(", ")' <<<"$inst")"
   ok "A1 already in use: $A1_USED_OCPU OCPU, $A1_USED_MEM GB"
@@ -172,16 +200,19 @@ discover() {
   [ -z "$OTHER_TAGGED" ] || note "other instances tagged $TAG_KEY=$TAG_VAL: $OTHER_TAGGED"
 
   hdr "Disk: actual existing allocations (boot + block volumes, any state but terminated)"
-  local bvs vols bks
-  bvs="$(oci bv boot-volume list --compartment-id "$TENANCY" --availability-domain "$AD" --all || echo '{"data":[]}')"
-  vols="$(oci bv volume list --compartment-id "$TENANCY" --all || echo '{"data":[]}')"
-  bks="$(oci bv boot-volume-backup list --compartment-id "$TENANCY" --all || echo '{"data":[]}')"
+  local bvs vols bks vbks
+  bvs="$(oci_list "boot volumes" bv boot-volume list --compartment-id "$TENANCY" --availability-domain "$AD" --all)"
+  vols="$(oci_list "block volumes" bv volume list --compartment-id "$TENANCY" --all)"
+  bks="$(oci_list "boot volume backups" bv boot-volume-backup list --compartment-id "$TENANCY" --all)"
+  vbks="$(oci_list "block volume backups" bv backup list --compartment-id "$TENANCY" --all)"
   local live='select(."lifecycle-state"!="TERMINATED" and ."lifecycle-state"!="TERMINATING")'
-  local bgb vgb; bgb="$(jq "[.data[]|$live|.\"size-in-gbs\"]|add // 0" <<<"$bvs")"; vgb="$(jq "[.data[]|$live|.\"size-in-gbs\"]|add // 0" <<<"$vols")"
-  VOL_GB=$(( ${bgb%.*} + ${vgb%.*} ))
-  BACKUPS="$(jq "[.data[]|$live]|length" <<<"$bks")"
+  local bgb vgb; bgb="$(count_of "$bvs" "[.data[]|$live|.\"size-in-gbs\"]|add // 0" "boot volume GB")"
+  vgb="$(count_of "$vols" "[.data[]|$live|.\"size-in-gbs\"]|add // 0" "block volume GB")"
+  VOL_GB="$(awk -v a="$bgb" -v b="$vgb" 'BEGIN{t=a+b; print (t==int(t)) ? t : int(t)+1}')"   # rounded up
+  local nb nv; nb="$(count_of "$bks" "[.data[]|$live]|length" "boot volume backups")"; nv="$(count_of "$vbks" "[.data[]|$live]|length" "block volume backups")"
+  BACKUPS=$(( nb + nv ))
   ok "boot volumes $bgb GB + block volumes $vgb GB = $VOL_GB GB allocated; volume backups $BACKUPS"
-  local att; att="$(oci compute boot-volume-attachment list --availability-domain "$AD" --compartment-id "$TENANCY" --all || echo '{"data":[]}')"
+  local att; att="$(oci_list "boot volume attachments" compute boot-volume-attachment list --availability-domain "$AD" --compartment-id "$TENANCY" --all)"
   LEFTOVERS="$(jq -r --argjson att "$att" --arg k "$TAG_KEY" --arg v "$TAG_VAL" --arg n "$INSTANCE_NAME" \
     '[.data[]|select(."lifecycle-state"=="AVAILABLE")
       |select(.id as $id | ([$att.data[]|select(."lifecycle-state"=="ATTACHED" or ."lifecycle-state"=="ATTACHING")|."boot-volume-id"]|index($id))|not)
@@ -189,14 +220,28 @@ discover() {
   [ -z "$LEFTOVERS" ] || note "unattached boot volume(s) from an earlier run: $LEFTOVERS"
 
   hdr "A1 headroom in ${AD##*:} (Oracle limits service: quota, not physical capacity)"
-  A1_AVAIL_CORES="$(oci limits resource-availability get --service-name compute --limit-name standard-a1-core-count --compartment-id "$TENANCY" --availability-domain "$AD" --query 'data.available' --raw-output 2>/dev/null || echo unknown)"
-  A1_AVAIL_MEM="$(oci limits resource-availability get --service-name compute --limit-name standard-a1-memory-count --compartment-id "$TENANCY" --availability-domain "$AD" --query 'data.available' --raw-output 2>/dev/null || echo unknown)"
+  local lc lm
+  lc="$(oci limits resource-availability get --service-name compute --limit-name standard-a1-core-count --compartment-id "$TENANCY" --availability-domain "$AD" 2>/dev/null || true)"
+  lm="$(oci limits resource-availability get --service-name compute --limit-name standard-a1-memory-count --compartment-id "$TENANCY" --availability-domain "$AD" 2>/dev/null || true)"
+  A1_AVAIL_CORES="$(jq -r '.data.available // empty' <<<"$lc" 2>/dev/null || true)"; isnum "$A1_AVAIL_CORES" || A1_AVAIL_CORES=unknown
+  A1_AVAIL_MEM="$(jq -r '.data.available // empty' <<<"$lm" 2>/dev/null || true)";   isnum "$A1_AVAIL_MEM"   || A1_AVAIL_MEM=unknown
   ok "available quota: $A1_AVAIL_CORES OCPU, $A1_AVAIL_MEM GB"
+  # The instance list only covers the root compartment; the limits service counts A1 use across the whole tenancy.
+  # Use whichever is larger, so A1 in another compartment can never be missed.
+  local uc um; uc="$(jq -r '.data.used // empty' <<<"$lc" 2>/dev/null || true)"; um="$(jq -r '.data.used // empty' <<<"$lm" 2>/dev/null || true)"
+  if isnum "$uc" && isnum "$um"; then
+    if awk -v a="$uc" -v b="$A1_USED_OCPU" -v c="$um" -v d="$A1_USED_MEM" 'BEGIN{exit !(a>b || c>d)}'; then
+      note "limits service: A1 in use across the tenancy is $uc OCPU / $um GB (more than the root compartment shows); using that"
+      A1_USED_OCPU="$(awk -v a="$uc" -v b="$A1_USED_OCPU" 'BEGIN{print (a>b)?a:b}')"; A1_USED_MEM="$(awk -v a="$um" -v b="$A1_USED_MEM" 'BEGIN{print (a>b)?a:b}')"
+    fi
+  else
+    A1_AVAIL_CORES=unknown; A1_AVAIL_MEM=unknown       # tenancy-wide use not readable -> quota UNKNOWN (stops apply)
+  fi
 
   hdr "Image (Oracle platform image, Arm)"
   local ver="24.04"; [ "$IMAGE_KIND" = minimal ] && ver="24.04 Minimal"
-  local imgs; imgs="$(oci compute image list --compartment-id "$TENANCY" --operating-system "Canonical Ubuntu" --operating-system-version "$ver" \
-    --shape "$SHAPE" --sort-by TIMECREATED --sort-order DESC --all || echo '{"data":[]}')"
+  local imgs; imgs="$(oci_list images compute image list --compartment-id "$TENANCY" --operating-system "Canonical Ubuntu" --operating-system-version "$ver" \
+    --shape "$SHAPE" --sort-by TIMECREATED --sort-order DESC --all)"
   IMAGE_ID="$(jq -r '[.data[]|select(."display-name"|test("aarch64"))][0].id // empty' <<<"$imgs")"
   IMAGE_NAME="$(jq -r '[.data[]|select(."display-name"|test("aarch64"))][0]."display-name" // empty' <<<"$imgs")"
   [ -n "$IMAGE_ID" ] || bad "no Canonical Ubuntu $ver aarch64 platform image found for $SHAPE"
@@ -225,6 +270,7 @@ analyze_ssh() {                                # sets SECLIST_ID, SSH_ACTION; st
   local target_ids=() exposing_other=()
   for id in $SL_IDS; do
     rules="$(oci network security-list get --security-list-id "$id" --query 'data."ingress-security-rules"')"
+    jq -e 'type == "array"' <<<"$rules" >/dev/null 2>&1 || bad "unexpected response reading security list $id; nothing was changed"
     exact_pub="$(jq --arg home "$HOME_IP/32" "$(jq_defs) [.[]|select(exact22 and (private|not) and (home|not))]|length" <<<"$rules")"
     exact_home="$(jq --arg home "$HOME_IP/32" "$(jq_defs) [.[]|select(exact22 and home)]|length" <<<"$rules")"
     cover_pub="$(jq --arg home "$HOME_IP/32" "$(jq_defs) [.[]|select(covers22 and (private|not) and (home|not))]|length" <<<"$rules")"
@@ -487,12 +533,14 @@ verify_instance() {
     'BEGIN{exit !(o==n && m==g)}' || bad "size differs from $OCPUS OCPU / $MEM_GB GB"
   ok "shape $SHAPE, $OCPUS OCPU, $MEM_GB GB, $(jq -r '.data."lifecycle-state"' <<<"$i")"
   [ "$(jq -r '.data."preemptible-instance-config" // "none"' <<<"$i")" = none ] || bad "instance is preemptible"
-  local bva bv; bva="$(oci compute boot-volume-attachment list --availability-domain "$AD" --compartment-id "$TENANCY" --instance-id "$EXISTING_ID")"
+  local bva bv; bva="$(oci_list "boot volume attachments" compute boot-volume-attachment list --availability-domain "$AD" --compartment-id "$TENANCY" --instance-id "$EXISTING_ID")"
+  local nbva; nbva="$(count_of "$bva" '.data|length')"; [ "$nbva" -ge 1 ] || bad "no boot volume attachment found for the instance"
   bv="$(oci bv boot-volume get --boot-volume-id "$(jq -r '.data[0]."boot-volume-id"' <<<"$bva")")"
   [ "$(jq -r '.data."size-in-gbs"' <<<"$bv")" = "$BOOT_GB_REQUEST" ] || bad "boot volume is $(jq -r '.data."size-in-gbs"' <<<"$bv") GB, not $BOOT_GB_REQUEST"
   [ "$(jq -r '.data."vpus-per-gb"' <<<"$bv")" = "$BOOT_VPUS" ] || bad "boot volume performance is not $BOOT_VPUS VPU/GB"
   ok "boot volume $BOOT_GB_REQUEST GB, $BOOT_VPUS VPU/GB"
-  local va vnic pip; va="$(oci compute vnic-attachment list --compartment-id "$TENANCY" --instance-id "$EXISTING_ID")"
+  local va vnic pip; va="$(oci_list "VNIC attachments" compute vnic-attachment list --compartment-id "$TENANCY" --instance-id "$EXISTING_ID")"
+  local nva; nva="$(count_of "$va" '.data|length')"; [ "$nva" -ge 1 ] || bad "no VNIC attachment found for the instance"
   vnic="$(oci network vnic get --vnic-id "$(jq -r '.data[0]."vnic-id"' <<<"$va")")"; pip="$(jq -r '.data."public-ip"' <<<"$vnic")"
   [ "$(oci network public-ip get --public-ip-address "$pip" --query 'data.lifetime' --raw-output)" = EPHEMERAL ] || bad "public IP is not ephemeral"
   ok "public IPv4 $pip (EPHEMERAL)"

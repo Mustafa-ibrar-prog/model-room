@@ -20,6 +20,10 @@ def opt(name, default=None):
 
 
 def out(obj):
+    # Real OCI CLI: a "list" with zero items prints nothing at all (exit 0), unless FAKE_EMPTY=json.
+    if args[2:3] == ["list"] and isinstance(obj, dict) and obj.get("data") == [] and not opt("--query") \
+            and os.environ.get("FAKE_EMPTY") != "json":
+        return
     q = opt("--query")
     if q:
         obj = jmespath.search(q, obj)
@@ -75,17 +79,34 @@ elif a3 == ["network", "security-list", "update"]:
     save()
     out({"data": {}})
 elif a3 == ["compute", "instance", "list"]:
-    out({"data": st["instances"]})
+    mode = st.get("instance_list")
+    if mode == "error":
+        print('ServiceError: {"code": "NotAuthorizedOrNotFound", "status": 404}', file=sys.stderr)
+        sys.exit(1)
+    elif mode == "garbage":
+        print("<html>502 Bad Gateway</html>")
+    elif mode == "nodata":
+        print(json.dumps({"opc-next-page": "x"}))
+    elif mode == "truncated":
+        print('{"data": [{"id": "ocid1.instance.1", ')
+    elif mode == "badsize":
+        out({"data": [dict(i, **{"shape-config": {"ocpus": "two", "memory-in-gbs": None}}) for i in st["instances"]]})
+    else:
+        out({"data": st["instances"]})
 elif a3 == ["limits", "resource-availability", "get"]:
     if st.get("limits") == "error":
         print("NotAuthorized", file=sys.stderr)
         sys.exit(1)
     key = "cores" if "core" in opt("--limit-name") else "mem"
-    out({"data": {"available": st.get("limits", {"cores": 4, "mem": 24})[key], "used": 0}})
+    a1 = [i for i in st["instances"] if i.get("shape") == "VM.Standard.A1.Flex" and i.get("lifecycle-state") != "TERMINATED"]
+    used = st.get("limits_used") or {"cores": sum(i["shape-config"]["ocpus"] for i in a1), "mem": sum(i["shape-config"]["memory-in-gbs"] for i in a1)}
+    out({"data": {"available": st.get("limits", {"cores": 4, "mem": 24})[key], "used": used[key]}})
 elif a3 == ["bv", "boot-volume", "list"]:
     out({"data": st.get("boots", [])})
 elif a3 == ["bv", "volume", "list"]:
     out({"data": st.get("vols", [])})
+elif a3 == ["bv", "backup", "list"]:
+    out({"data": st.get("vbackups", [])})
 elif a3 == ["bv", "boot-volume-backup", "list"]:
     out({"data": st.get("backups", [])})
 elif a3 == ["compute", "boot-volume-attachment", "list"]:

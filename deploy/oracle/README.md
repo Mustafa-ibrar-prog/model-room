@@ -114,5 +114,7 @@ apply did.
 
 - The script has been tested only offline, against a fake OCI CLI. It has never run against a real Oracle account.
 - The public IPv4 and boot volume performance prices are UNKNOWN until you verify them yourself.
+- Empty list results (the OCI CLI prints nothing when there are zero items) count as zero. A failed list call, or a response that is not JSON with a `data` list, stops the run. It is never read as "none".
+- The instance list covers only the root compartment. A1 usage is cross-checked against the limits service's tenancy-wide count, and the script uses the larger of the two. If that count cannot be read, the A1 quota is UNKNOWN and `apply` stops.
 - The limits service reports quota, not physical A1 capacity. "Out of capacity" shows up only at launch.
 - cloud-init has been tested only as an extracted script with a fake `sshd`. It has not run on a real VM.
