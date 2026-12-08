@@ -2,7 +2,7 @@
   "schema_version": 1,
   "league": "nfl",
   "kind": "player_props",
-  "generated_at": "2026-12-08T00:43:13+00:00",
+  "generated_at": "2026-12-08T01:02:17+00:00",
   "season": 2026,
   "week": 14,
   "model": {
@@ -10,7 +10,7 @@
     "version": "0.1.1",
     "default_version": "0.1.0",
     "params_hash": "5e6e087475f07bab",
-    "inputs_hash": "bf792f6a21390868",
+    "inputs_hash": "74d0bea060928dcc",
     "status": "test site only: 0.1.0 + the live injury feed (ESPN, nflverse) for availability and starters, and the inexperienced-QB passing factor. 0.1.0 keeps running in the ledger as a shadow; rollback = MODELROOM_NFL_PROPS_VERSION=0.1.0",
     "fitted_at": "2026-11-04T19:00:00+00:00",
     "sims": 10000,
@@ -20,7 +20,7 @@
     },
     "independence": "Uses only player, team and game-engine data. Exchange prices are never an input; they are compared afterwards.",
     "injury_feed": {
-      "generated_at": "2026-12-08T00:42:11.664550+00:00",
+      "generated_at": "2026-12-08T01:01:41.054204+00:00",
       "sources": {
         "espn": {
           "ok": true,
@@ -45,7 +45,7 @@
     ]
   },
   "data": {
-    "last_ingest": "2026-12-08T00:41:42+00:00",
+    "last_ingest": "2026-12-08T01:01:19+00:00",
     "results_through": "2026-12-06",
     "markets": [
       {
@@ -13643,7 +13643,7 @@
             "report_time": "2026-12-07T20:25:00+00:00",
             "detail": "Left Knee Surgery",
             "long_term": true,
-            "late_scratch": true,
+            "late_scratch": false,
             "restriction": false,
             "conflict": null
           },
@@ -52484,7 +52484,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-06T20:04:00+00:00",
+            "report_time": "2026-12-08T00:39:00+00:00",
             "detail": "Left Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -174169,7 +174169,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-07T17:25:00+00:00",
+            "report_time": "2026-12-08T00:45:00+00:00",
             "detail": "Not Specified Kneecap Dislocated",
             "long_term": false,
             "late_scratch": false,
@@ -176450,7 +176450,7 @@
           "opp": "SEA",
           "position": "RB",
           "game_id": "2026_14_NYG_SEA",
-          "injury_status": "Available",
+          "injury_status": null,
           "markets": {
             "rushing_yards": {
               "label": "Rushing yards",
@@ -177073,18 +177073,9 @@
             "qb_note": null,
             "team_pass_attempts": 30.6,
             "team_carries": 27.3,
-            "injury_status": "Available",
+            "injury_status": null,
             "snap_share_recent": 0.136,
-            "availability": {
-              "status": "available",
-              "raw_status": "Active",
-              "source": "espn",
-              "confirmed": false,
-              "report_time": "2026-12-06T01:48:00+00:00",
-              "comment": "The Giants elevated Mafah from the practice squad to the active roster Saturday, Dan Salomone of the team's official site reports. It's the third and final time that Mafah can be elevated to the Giants' active roster for the regular season. His addition to the 53-man squad gives the Giants more depth in the backfield against the 49ers on Sunday in the absence of Cam Skattebo (calf).",
-              "conflict": null,
-              "notes": []
-            },
+            "availability": null,
             "teammates_out_detail": [
               {
                 "name": "Braxton Berrios",
