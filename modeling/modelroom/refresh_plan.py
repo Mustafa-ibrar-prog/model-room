@@ -14,7 +14,8 @@ Slots (all Pacific time):
   afternoon 16:00 PT every day             FULL refresh, today AND tomorrow (late reports before evening games)
   (until 2026-11-27: lines 05:30 player points for today only, linesretry 09:30; retired, Moose 2026-11-27)
   inactives kickoff − 90 min, each NFL kickoff time   official NFL inactive lists (when a source is connected)
-  pregame   start − 30 min, each game start time (NFL and NBA)   late scratches, confirmed lineups
+  pregame   start − 60 min, each game start time (NFL and NBA)   late scratches, confirmed lineups
+            (− 30 min until 2026-12; moved to − 60 so projections are published before tip-off, Moose 2026-12-11)
 
 A slot is due from its time until its window closes (morning / midday / afternoon: 3 hours; inactives: until the pregame
 slot; pregame: until the game starts). Games sharing a start time share one slot. A slot that succeeded is
@@ -53,7 +54,10 @@ RETIRED_FROM = date(2026, 11, 28)
 # How far back "missed" looks. The two daily days below, so a stale miss stops being reported and the alert clears.
 MISSED_LOOKBACK = timedelta(days=2)
 INACTIVES_BEFORE = timedelta(minutes=90)
-PREGAME_BEFORE = timedelta(minutes=30)
+# Moose 2026-12-11: − 60 min (was − 30). At − 30, 7 of 59 pregame refreshes from Nov 27 to Dec 11 published after the
+# game had started (queueing behind another run plus a 15-minute median run). Slot ids are keyed on the game's start
+# time, not on this offset, so the change creates no duplicate slots and earlier log lines keep their meaning.
+PREGAME_BEFORE = timedelta(minutes=60)
 # A slot that is due but has not succeeded is retried this often while its window is open.
 RETRY_AFTER = timedelta(minutes=10)
 # Never tell the scheduler to sleep longer than this, however far off the next slot looks: a game added to the
@@ -182,6 +186,37 @@ def pending(slot_ids: list[str]) -> list[str]:
     return [s for s in slot_ids if s and s not in done]
 
 
+def _schedule_text() -> str:
+    def clock(h: int, m: int) -> str:
+        return f"{(h - 1) % 12 + 1}:{m:02d} {'AM' if h < 12 else 'PM'}"
+    labels = {"morning": "full refresh", "gamelines": "game lines", "midday": "full refresh", "afternoon": "full refresh"}
+    daily = ", ".join(f"{clock(h, m)} {labels.get(n, n)}" for n, h, m in DAILY if n not in RETIRED_KINDS)
+    return (f"{daily} PT; NFL kickoff − {int(INACTIVES_BEFORE.total_seconds() // 60)} min; "
+            f"every game − {int(PREGAME_BEFORE.total_seconds() // 60)} min")
+
+
+# Built from the slot table itself, so the text shown on the site can never list a retired slot again.
+SCHEDULE_TEXT = _schedule_text()
+# Daily slots that rebuild projections. Game lines (12:00) only fetch prices, so a board is not stale for missing it.
+FULL_KINDS = ("morning", "midday", "afternoon")
+
+
+def expected_success_since(now: datetime) -> datetime:
+    """The time the latest successful refresh should be at least as new as: the start of the most recent full daily
+    refresh whose window has already closed. Overnight that is yesterday's 4:00 PM slot, so the quiet gap until 7:00 AM
+    is not stale; at 10:30 AM a board still from yesterday afternoon is (the 7:00 AM window closed at 10:00)."""
+    local = now.astimezone(PT)
+    closed = []
+    for day in (local.date() - timedelta(days=1), local.date()):
+        for name, h, m in DAILY:
+            if name not in FULL_KINDS:
+                continue
+            at = datetime(day.year, day.month, day.day, h, m, tzinfo=PT).astimezone(UTC)
+            if at + DAILY_WINDOW <= now:
+                closed.append(at)
+    return max(closed)
+
+
 def status(now: datetime | None = None) -> dict:
     """For the site: the latest success, the latest success of each kind, recent failures, and missed slots
     (a daily slot whose window closed without a successful run in the last two days, or a game slot that
@@ -202,6 +237,8 @@ def status(now: datetime | None = None) -> dict:
             sid = f"{name}:{day.isoformat()}"
             if name in NEW_KINDS and day < NEW_SCHEDULE_FROM:
                 continue
+            if name in RETIRED_KINDS and day >= RETIRED_FROM:
+                continue                    # retired slots never run, so they can't be missed (same rule as all_slots)
             if at + DAILY_WINDOW <= now and sid not in done:
                 missed.append(sid)
     # Game slots come from the games' start times, so a pregame refresh that never started still counts as
@@ -225,7 +262,8 @@ def status(now: datetime | None = None) -> dict:
             if now - MISSED_LOOKBACK <= t <= now:
                 missed.append(sl)
     return {"last_success": ok[-1] if ok else None, "last_success_by_kind": by_kind, "recent_failures": bad, "missed": missed[-20:],
-            "schedule": "5:30 AM player points, 7:00 AM, 9:30 AM player-points retry, 12:00 PM game lines, 12:30 PM and 4:00 PM PT, NFL kickoff − 90 min, every game − 30 min",
+            "schedule": SCHEDULE_TEXT,
+            "expected_success_since": expected_success_since(now).isoformat(timespec="seconds"),
             "next_check": next_check(now)[0].isoformat(timespec="seconds"),
             "triggers": "Supabase wakes a run only when a slot is due (pg_cron checks every 5 min inside Postgres); "
                         "GitHub's own schedule every 6 hours is the backup"}

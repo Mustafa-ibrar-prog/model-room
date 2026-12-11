@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { freshness, getInjuries, getLeagueBoard, getRatings } from "@/server/data";
+import { freshness, getInjuries, getLeagueBoard, getRatings, lastExpectedRefresh } from "@/server/data";
 import { isLocked } from "@/types/domain";
 
 function game(id: string, withMarket: boolean, final = false) {
@@ -111,10 +111,27 @@ describe("engine boards", () => {
   });
 
   it("marks old projections as delayed when viewed, never current", () => {
-    const b = board as unknown as Parameters<typeof freshness>[0];
-    expect(freshness(b, new Date("2030-01-01T20:00:00Z")).status).toBe("current");
+    const b = board as unknown as Parameters<typeof freshness>[0];   // generated 2030-01-01 04:00 PST
+    expect(freshness(b, new Date("2030-01-01T17:00:00Z")).status).toBe("current");  // 9:00 AM: 7:00 window still open
     const old = freshness(b, new Date("2030-01-03T20:00:00Z"));
     expect(old.status).toBe("delayed");
     expect(old.reasons[0]).toMatch(/hours old/);
+  });
+
+  it("judges delay against the refresh slots, not a flat age (2026-12-11)", () => {
+    const at = (generated: string) => ({ ...board, generated_at: generated }) as unknown as Parameters<typeof freshness>[0];
+    const afternoon = at("2030-01-02T00:10:00Z");                                        // Jan 1, 4:10 PM PST
+    expect(freshness(afternoon, new Date("2030-01-02T10:00:00Z")).status).toBe("current"); // 2:00 AM: the quiet night
+    expect(freshness(afternoon, new Date("2030-01-02T17:59:00Z")).status).toBe("current"); // 9:59 AM: 7:00 window open
+    expect(freshness(afternoon, new Date("2030-01-02T18:01:00Z")).status).toBe("delayed"); // 10:01 AM: 7:00 never published
+    const morning = at("2030-01-02T15:20:00Z");                                          // 7:20 AM PST
+    expect(freshness(morning, new Date("2030-01-02T23:29:00Z")).status).toBe("current");   // 3:29 PM: 12:30 window open
+    expect(freshness(morning, new Date("2030-01-02T23:31:00Z")).status).toBe("delayed");   // 3:31 PM: 12:30 missed
+    // Daylight time: 7:00 AM PDT = 14:00 UTC, window closes 17:00 UTC.
+    const summer = at("2030-07-01T23:05:00Z");                                           // Jul 1, 4:05 PM PDT
+    expect(freshness(summer, new Date("2030-07-02T16:59:00Z")).status).toBe("current");
+    expect(freshness(summer, new Date("2030-07-02T17:01:00Z")).status).toBe("delayed");
+    expect(lastExpectedRefresh(new Date("2030-07-02T17:01:00Z")).toISOString()).toBe("2030-07-02T14:00:00.000Z");
+    expect(lastExpectedRefresh(new Date("2030-01-02T10:00:00Z")).toISOString()).toBe("2030-01-02T00:00:00.000Z");
   });
 });

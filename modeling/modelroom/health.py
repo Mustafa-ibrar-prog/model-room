@@ -8,9 +8,13 @@ Inputs (all read-only, no secrets in any of them):
                  {"ok": false} if the database couldn't be reached
 
 Incidents (one GitHub issue per incident type, label "health-alert"):
-  stale-refresh       latest successful refresh older than 3 hours
+  stale-refresh       latest successful refresh older than the most recent full refresh slot whose window has closed
+                      (status.json's expected_success_since), or older than 20 hours whatever the slots say. Before
+                      2026-12-11 this was a flat 3 hours, which fired every night because this check often runs late.
   missed-slots        an expected refresh slot (daily or game) closed without a successful run
-  workflow-failures   a Preview run failed / was cancelled / timed out in the last 24 h
+  workflow-failures   a Preview run failed / was cancelled / timed out in the last 24 h. A cancelled run followed by a
+                      later successful run is not counted: GitHub cancels a queued run when a newer one joins the same
+                      concurrency group, and the newer run covers the same slots.
   workflow-stuck      a Preview run has been queued or running for over 60 minutes
   supabase-dispatch   the scheduler is off, has no token, logged dispatch failures, or hasn't had a dispatch
                       accepted by GitHub in the last 20 minutes
@@ -45,7 +49,8 @@ from datetime import UTC, datetime, timedelta
 
 LABEL = "health-alert"
 PREFIX = "[health]"
-STALE_AFTER = timedelta(hours=3)
+STALE_AFTER = timedelta(hours=3)          # only when status.json has no expected_success_since (older planner)
+STALE_HARD = timedelta(hours=20)          # longest normal gap is 4:00 PM → 7:00 AM (15 h) plus the 3-hour window
 STUCK_AFTER = timedelta(minutes=60)
 # A wake time that passed this long ago without a dispatch means the scheduler is not firing.
 OVERDUE_MINUTES = 20
@@ -67,6 +72,14 @@ def _ts(s: str | None) -> datetime | None:
     return t if t.tzinfo else t.replace(tzinfo=UTC)
 
 
+def superseded(run: dict, runs: list[dict]) -> bool:
+    """A cancelled run with a successful run created after it: GitHub replaced it in the concurrency queue."""
+    if run.get("conclusion") != "cancelled":
+        return False
+    t = _ts(run.get("created_at"))
+    return t is not None and any(r.get("conclusion") == "success" and (_ts(r.get("created_at")) or t) > t for r in runs)
+
+
 def evaluate(now: datetime, status: dict, runs: list[dict], supa: dict, auth: dict | None = None) -> list[dict]:
     out = []
     if auth is not None and auth.get("status") != 200:
@@ -79,16 +92,24 @@ def evaluate(now: datetime, status: dict, runs: list[dict], supa: dict, auth: di
             detail = f"Supabase's Auth API health check answered {st if st is not None else 'nothing (unreachable)'}; logins on the TEST site may fail."
         out.append({"key": "supabase-api", "title": "Supabase API is restricted or failing (logins affected)", "detail": detail})
     last = _ts((status.get("last_success") or {}).get("at"))
-    if last is None or now - last > STALE_AFTER:
+    since = _ts(status.get("expected_success_since"))
+    if since is not None:
+        stale = last is None or last < since or now - last > STALE_HARD
+        rule = (f"expected a successful refresh at or after {since.isoformat(timespec='minutes')} "
+                f"(the latest full refresh slot whose window has closed)")
+    else:
+        stale = last is None or now - last > STALE_AFTER
+        rule = "older than 3 hours"
+    if stale:
         age = "never" if last is None else f"{(now - last).total_seconds() / 3600:.1f} h ago"
-        out.append({"key": "stale-refresh", "title": "Latest successful refresh is older than 3 hours",
-                    "detail": f"Last successful refresh: {age} ({(status.get('last_success') or {}).get('slot')})."})
+        out.append({"key": "stale-refresh", "title": "Latest successful refresh is older than expected",
+                    "detail": f"Last successful refresh: {age} ({(status.get('last_success') or {}).get('slot')}); {rule}."})
     missed = status.get("missed") or []
     if missed:
         out.append({"key": "missed-slots", "title": "Expected refresh slot(s) missed",
                     "detail": "Slots whose window closed without a successful run:\n" + "\n".join(f"- {m}" for m in missed)})
     recent = [r for r in runs if (_ts(r.get("created_at")) or now) >= now - timedelta(hours=24)]
-    failed = [r for r in recent if r.get("conclusion") in BAD]
+    failed = [r for r in recent if r.get("conclusion") in BAD and not superseded(r, recent)]
     if failed:
         out.append({"key": "workflow-failures", "title": "Preview workflow run(s) failed in the last 24 h",
                     "detail": "\n".join(f"- {r.get('created_at')} {r.get('event')} → {r.get('conclusion')} (run {r.get('id')})" for r in failed[:20])})
