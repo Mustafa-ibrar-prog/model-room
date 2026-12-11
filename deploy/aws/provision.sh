@@ -104,7 +104,7 @@ cost_table() {
   printf '  %-44s %10s\n' "EC2 $TYPE (2 vCPU, 2 GB), 730 h" "$(money "$inst")" "Public IPv4 (Elastic IP, attached), 730 h" "$(money "$ip")" \
     "Disk: $DISK_GB GB gp3 (3,000 IOPS/125 MB/s included)" "$(money "$disk")" \
     "Security group, IAM role, Systems Manager" "\$0.00" "Settings parameter (standard tier)" "\$0.00" \
-    "Data out (TEST traffic, 100 GB/month free)" "\$0.00"
+    "Data out (TEST traffic, a few GB; not itemized)" "~\$0.00"
   printf '  %-44s %10s\n' "Monthly at list price" "$(money "$MONTHLY")"
   if [ "$CREDITS" != unknown ] && [ -n "$EXPIRES" ]; then
     local days; days=$(( ( $(date -d "$EXPIRES" +%s) - $(date +%s) ) / 86400 ))
