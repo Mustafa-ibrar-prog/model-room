@@ -237,6 +237,7 @@ server_cmd() {
   # shellcheck disable=SC2016  # the rebootstrap line runs on the server, not here
   case "$SERVER_ACTION" in
     status)      c='cat /srv/modelroom/state/health.json; /srv/modelroom/bin/rollback.sh status; tail -n 3 /var/lib/modelroom/bootstrap.log; free -m | head -2; df -h / | tail -1';;
+    fix-envdir)  c='install -d -m 0750 /etc/modelroom && ls -ld /etc/modelroom';;
     bootlog)     c='cloud-init status 2>&1 | head -3; tail -n 25 /var/log/modelroom-bootstrap.log 2>/dev/null; tail -n 8 /var/lib/modelroom/bootstrap.log 2>/dev/null';;
     logs)        c='tail -n 30 /srv/modelroom/state/deploy.log; tail -n 20 /srv/modelroom/state/health.log 2>/dev/null; journalctl -u modelroom-web -n 30 --no-pager';;
     redeploy)    c='/srv/modelroom/bin/fetch-env.sh; rm -f /srv/modelroom/state/synced /srv/modelroom/state/failed /srv/modelroom/state/code && systemctl start modelroom-sync.service && tail -n 3 /srv/modelroom/state/deploy.log';;
@@ -244,7 +245,7 @@ server_cmd() {
     unpin)       c='/srv/modelroom/bin/rollback.sh unpin';;
     refresh-env) c='/srv/modelroom/bin/fetch-env.sh && systemctl restart modelroom-web && echo restarted';;
     rebootstrap) c='cd /opt/modelroom-deploy && SITE_HOST=$(sed -n "s/^SITE_HOST=//p" /etc/caddy/site.env) bash deploy/aws/server/bootstrap.sh 2>&1 | tail -n 5';;
-    *) bad "server actions: status | bootlog | logs | redeploy | rollback | unpin | refresh-env | rebootstrap";;
+    *) bad "server actions: status | bootlog | fix-envdir | logs | redeploy | rollback | unpin | refresh-env | rebootstrap";;
   esac
   local cid; cid="$(aws ssm send-command --instance-ids "$INST_ID" --document-name AWS-RunShellScript --comment "modelroom $SERVER_ACTION" \
     --parameters "$(jq -cn --arg c "$c" '{commands:[$c],executionTimeout:["2400"]}')" --query Command.CommandId | jq -r .)"

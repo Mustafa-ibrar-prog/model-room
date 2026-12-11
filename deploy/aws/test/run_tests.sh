@@ -79,15 +79,15 @@ cat > "$E/bin/aws" <<'F'
 cat "$FAKE_PARAM_FILE"
 F
 chmod +x "$E/bin/aws"
-fe() { printf '%b' "$1" > "$E/param"; rm -f "$E/out.env"; env -i PATH="$E/bin:$PATH" FAKE_PARAM_FILE="$E/param" MODELROOM_ENV_FILE="$E/out.env" bash "$SV/fetch-env.sh" > "$T/out" 2>&1; }
+fe() { printf '%b' "$1" > "$E/param"; rm -rf "${E:?}/etc"; env -i PATH="$E/bin:$PATH" FAKE_PARAM_FILE="$E/param" MODELROOM_ENV_FILE="$E/etc/modelroom/env" bash "$SV/fetch-env.sh" > "$T/out" 2>&1; }
 fe 'NEXT_PUBLIC_SUPABASE_URL=https://x.supabase.co\nSUPABASE_SERVICE_ROLE_KEY=sb_secret_abc\n'; rc=$?
-check "fetch-env writes the file 0600 and prints names only" '[ $rc = 0 ] && [ "$(stat -c %a "$E/out.env")" = 600 ] && grep -q SUPABASE_SERVICE_ROLE_KEY "$T/out" && ! grep -q sb_secret_abc "$T/out"'
+check "fetch-env writes the file 0600 and prints names only" '[ $rc = 0 ] && [ "$(stat -c %a "$E/etc/modelroom/env")" = 600 ] && grep -q SUPABASE_SERVICE_ROLE_KEY "$T/out" && ! grep -q sb_secret_abc "$T/out"'
 fe 'NEXT_PUBLIC_SUPABASE_URL=https://x.supabase.co\nNEXT_PUBLIC_SUPABASE_ANON_KEY=sb_secret_oops\n'; rc=$?
-check "fetch-env refuses a secret key in a browser-visible variable" '[ $rc = 1 ] && [ ! -f "$E/out.env" ] && ! grep -q sb_secret_oops "$T/out"'
+check "fetch-env refuses a secret key in a browser-visible variable" '[ $rc = 1 ] && [ ! -f "$E/etc/modelroom/env" ] && ! grep -q sb_secret_oops "$T/out"'
 fe 'NEXT_PUBLIC_SUPABASE_URL=x\nNODE_ENV=development\n'; rc=$?
-check "fetch-env refuses service-owned names (NODE_ENV)" '[ $rc = 1 ] && [ ! -f "$E/out.env" ]'
+check "fetch-env refuses service-owned names (NODE_ENV)" '[ $rc = 1 ] && [ ! -f "$E/etc/modelroom/env" ]'
 fe 'this is not a setting\n'; rc=$?
-check "fetch-env refuses malformed content" '[ $rc = 1 ] && [ ! -f "$E/out.env" ]'
+check "fetch-env refuses malformed content" '[ $rc = 1 ] && [ ! -f "$E/etc/modelroom/env" ]'
 check "web service caps the heap at 384 MB and runs as modelroom" 'grep -q "max-old-space-size=384" "$SV/systemd/modelroom-web.service" && grep -q "^User=modelroom" "$SV/systemd/modelroom-web.service"'
 check "bootstrap never opens or changes SSH" '! grep -vE "^[[:space:]]*#" "$SV/bootstrap.sh" | grep -qiE "sshd|authorized_keys|port 22"'
 

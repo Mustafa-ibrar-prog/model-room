@@ -10,6 +10,7 @@ REQUIRED=(NEXT_PUBLIC_SUPABASE_URL)                      # the site starts witho
 FORBIDDEN=(NODE_ENV NODE_OPTIONS PORT MODELROOM_PUBLISHED_DIR)   # set by the service, never in the file
 
 umask 077
+install -d -m 0750 "$(dirname "$OUT")"
 tmp="$(mktemp "${OUT}.XXXXXX")"; trap 'rm -f "$tmp"' EXIT
 aws ssm get-parameter --region "$REGION" --name "$PARAM" --with-decryption --query Parameter.Value --output text > "$tmp" 2>/dev/null \
   || { echo "fetch-env: could not read $PARAM (does it exist, and may this server's role read it?)" >&2; exit 1; }
@@ -22,7 +23,6 @@ if grep -qE '^NEXT_PUBLIC_[A-Z0-9_]*=(sb_secret_|.*service_role)' "$tmp"; then
   echo "fetch-env: a secret key is in a NEXT_PUBLIC_ (browser-visible) variable; nothing written" >&2; exit 1
 fi
 
-install -d -m 0750 "$(dirname "$OUT")"
 if [ -f "$OUT" ] && cmp -s "$tmp" "$OUT"; then echo "fetch-env: unchanged"; exit 0; fi
 chmod 0600 "$tmp"; mv "$tmp" "$OUT"; trap - EXIT
 echo "fetch-env: wrote $(grep -cE '^[A-Z]' "$OUT") settings: $(grep -oE '^[A-Z][A-Z0-9_]*' "$OUT" | sort | tr '\n' ' ')"
