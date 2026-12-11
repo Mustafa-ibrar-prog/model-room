@@ -44,13 +44,17 @@ stop_check() {
 mkdir -p "$R/state" "$R/releases" "$R/data" "$R/home"; [ -n "$RUN_AS" ] && chown "$RUN_AS:$RUN_AS" "$R/home"
 exec 9>"$R/state/sync.lock"; flock -n 9 || exit 0             # never two syncs at once
 
-if [ ! -d "$R/repo/.git" ]; then                                 # blob-less clone: ledgers are never downloaded
+if [ ! -d "$R/repo/.git" ]; then
+  # Blob-less clone + sparse checkout of everything except the ledgers: the ledgers (hundreds of MB) are never
+  # downloaded, and checkout fetches the needed files in ONE batch (git archive alone would fetch them one by one).
   git clone -q --filter=blob:none --no-checkout --single-branch --branch "$BRANCH" "$REPO_URL" "$R/repo"
+  git -C "$R/repo" sparse-checkout set --no-cone '/*' '!/modeling/preview-ledger/'
 fi
 cd "$R/repo"
 git fetch -q origin "$BRANCH"
 new="$(git rev-parse "origin/$BRANCH")"
 [ "$new" = "$(cat "$R/state/synced" 2>/dev/null || true)" ] && exit 0
+git -c advice.detachedHead=false checkout -q --force --detach "$new"   # batch-downloads only the changed files
 
 # 1. Data
 d="$R/data/$new"

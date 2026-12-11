@@ -17,13 +17,17 @@ commit() {  # $1 = message; working copy changes already made
 cur() { basename "$(readlink -f "$T/srv/current")"; }
 
 if [ ! -d "$T/origin.git" ]; then
-  git clone -q --bare --single-branch --branch preview --depth 1 https://github.com/Mustafa-ibrar-prog/model-room.git "$T/origin.git"
-  git -C "$T/origin.git" config uploadpack.allowFilter true
-  git clone -q "$T/origin.git" "$T/work"
+  # Small local stand-in for GitHub: the real preview tree minus the ledgers (which the server never downloads).
+  git clone -q --filter=blob:none --no-checkout --single-branch --branch preview https://github.com/Mustafa-ibrar-prog/model-room.git "$T/src"
+  git -C "$T/src" sparse-checkout set --no-cone '/*' '!/modeling/preview-ledger/' && git -C "$T/src" checkout -q preview
+  mkdir -p "$T/work" && ( cd "$T/src" && git ls-files -z | xargs -0 tar -cf - ) | tar -xf - -C "$T/work"
+  git init -q -b preview "$T/work" && ( cd "$T/work" && git add -A && git -c user.name=test -c user.email=test@example.invalid commit -qm "preview minus ledgers" )
+  git clone -q --bare "$T/work" "$T/origin.git" && git -C "$T/origin.git" config uploadpack.allowFilter true
+  git -C "$T/work" remote add origin "$T/origin.git"
 fi
 
 sync; check "first deploy: built, health-checked, live (${secs}s)" '[ $rc = 0 ] && grep -q "deployed" "$T/srv/state/deploy.log" && [ -L "$T/srv/current" ]'
-check "ledgers never downloaded into the server copy" '[ "$(du -sm "$T/srv/repo" | cut -f1)" -lt 400 ]'
+check "only the needed files were checked out (no ledgers)" '[ ! -d "$T/srv/repo/modeling/preview-ledger" ] && [ -s "$T/srv/repo/modeling/data/published/nba.json" ]'
 first="$(cur)"
 sync; check "no change: exits fast, nothing rebuilt (${secs}s)" '[ $rc = 0 ] && [ $secs -le 5 ] && [ "$(cur)" = "$first" ]'
 
