@@ -134,3 +134,27 @@ def test_young_table_growth_uses_its_real_age():
     assert round(H.growth(st)["per_day"] / MB, 2) == 5.0
     st["tables"][0]["age_days"] = 30.0
     assert round(H.growth(st)["per_day"] / MB, 3) == round(15 / 7, 3)
+
+
+# ---- 2026-12-11: slot-aware staleness and superseded cancellations
+
+def test_stale_is_judged_against_the_refresh_slots():
+    night = datetime(2026, 12, 11, 10, 0, tzinfo=UTC)                     # 2:00 AM PT
+    since = "2026-12-11T00:00:00+00:00"                                     # yesterday's 4:00 PM PT slot
+    st = {"last_success": {"at": "2026-12-11T00:25:00+00:00", "slot": "afternoon:2026-12-10"}, "missed": [],
+          "expected_success_since": since}
+    assert H.evaluate(night, st, OK_RUNS, OK_SUPA) == []                     # 9.6 h old overnight: not stale (was an alert)
+    old = {**st, "last_success": {"at": "2026-12-10T20:50:00+00:00", "slot": "midday:2026-12-10"}}
+    assert keys(H.evaluate(night, old, OK_RUNS, OK_SUPA)) == ["stale-refresh"]  # the 4:00 PM refresh never published
+    late = datetime(2026, 12, 12, 0, 30, tzinfo=UTC)                        # hard cap: over 20 hours, whatever the slots say
+    assert keys(H.evaluate(late, {**st, "last_success": {"at": "2026-12-11T04:00:00+00:00", "slot": "pregame"}}, OK_RUNS, OK_SUPA)) == ["stale-refresh"]
+
+
+def test_superseded_cancellations_are_not_failures():
+    cancelled = {"id": 2, "event": "workflow_dispatch", "status": "completed", "conclusion": "cancelled",
+                 "created_at": (NOW - timedelta(hours=2)).isoformat()}
+    assert H.evaluate(NOW, OK_STATUS, OK_RUNS + [cancelled], OK_SUPA) == []      # a later run succeeded: replaced in the queue
+    alone = [{**OK_RUNS[0], "created_at": (NOW - timedelta(hours=3)).isoformat()}, cancelled]
+    assert keys(H.evaluate(NOW, OK_STATUS, alone, OK_SUPA)) == ["workflow-failures"]   # nothing succeeded after it
+    failed = {**cancelled, "conclusion": "failure"}
+    assert keys(H.evaluate(NOW, OK_STATUS, OK_RUNS + [failed], OK_SUPA)) == ["workflow-failures"]  # real failures still count

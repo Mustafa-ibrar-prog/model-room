@@ -1,7 +1,12 @@
-# Continuous deployment of the public test site (the `preview` branch on Vercel).
-# Refresh times (PT, from 2026-11-28): 7:00 AM, 12:30 PM and 4:00 PM full refreshes, each for today's AND tomorrow's
-# games (schedule, injuries, projections, player-prop lines not yet captured); 7:00 AM and 12:00 PM game lines (injuries, lineups,
-# projections) · NFL kickoff − 90 min · every game − 30 min.
+# Continuous deployment of the public test site (the `preview` branch; served by the AWS TEST server since 2026-12-11).
+# Refresh times (PT): 7:00 AM, 12:30 PM and 4:00 PM full refreshes, each for today's AND tomorrow's games (schedule,
+# injuries, projections, player-prop lines not yet captured); game lines at 7:00 AM and 12:00 PM; NFL kickoff − 90 min
+# (inactive lists); every game − 60 min (late scratches; − 30 min until 2026-12-11). The slot table in
+# modeling/modelroom/refresh_plan.py is the source of truth; these comments only describe it.
+#
+# Publishing (2026-12-11): projections are pushed as soon as they are built and checked ("Publish projections"); the
+# Gemini decisions, which take 5 to 25 minutes, follow in a second commit. Pushes go through
+# scripts/preview-publish.sh: size and workflow-file checks before pushing, retries, and nothing dropped silently.
 #
 #   push to main      → main is merged into `preview` within about a minute; Vercel rebuilds the test site.
 #                       If the push changed modeling/ (engines, params), projections are regenerated first.
@@ -22,8 +27,8 @@ on:
     # inside Postgres every 5 minutes, for free, and dispatches when it has arrived
     # (supabase/migrations/20261113000100_scheduler_wake.sql). Before, it dispatched every 5 minutes regardless,
     # and about 96% of the runs found nothing to do.
-    # Both triggers go through the same planner (modeling/modelroom/refresh_plan.py): 7:00 AM, 12:00 PM and
-    # 4:00 PM PT, NFL kickoff − 90 min (inactive lists), and 30 min before every game. Each slot stays open for a
+    # Both triggers go through the same planner (modeling/modelroom/refresh_plan.py): 7:00 AM, 12:00 PM, 12:30 PM and
+    # 4:00 PM PT, NFL kickoff − 90 min (inactive lists), and 60 min before every game. Each slot stays open for a
     # window, so a late start still refreshes, and a slot that succeeded is never run twice.
     - cron: "7 */6 * * *"
   workflow_dispatch:
@@ -140,6 +145,8 @@ jobs:
           fetch-depth: 0
 
       - name: Bring main into the preview branch
+        env:
+          RUN_REF: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -147,6 +154,14 @@ jobs:
             git fetch origin preview
             git checkout -B preview origin/preview
             git merge --no-edit origin/main
+            # TEST-only runs (2026-12-11): when this workflow is started by hand on another branch (test/pipeline or
+            # a branch under review), that branch is merged in after main. Runs from main, including every Supabase
+            # and cron run, never reach this: their ref is main.
+            if [ -n "$RUN_REF" ] && [ "$RUN_REF" != main ]; then
+              git fetch origin "$RUN_REF"
+              git merge --no-edit "origin/$RUN_REF" || { git merge --abort; echo "::error::could not merge $RUN_REF into preview"; exit 1; }
+              echo "merged TEST branch $RUN_REF ($(git rev-parse --short "origin/$RUN_REF")) after main"
+            fi
           else
             git checkout -B preview
           fi
@@ -360,32 +375,6 @@ jobs:
           pip install -q -e . boto3
           python -m modelroom.sources.gamelines_r2 --league nba,nfl
 
-      # Gemini-assisted decisions (TEST, Moose 2026-11-30): grade earlier official decisions, then let Gemini decide on
-      # the games in the next 30 hours from the model's numbers, the sportsbook prices and the research this step
-      # fetches (official injury report, ESPN injuries/news/game notes, NWS wind). Free tier only; no web search (the
-      # free key is refused for it). The whole run goes to the private bucket; the public ledger gets one line per
-      # decision with no line, price or text. Unchanged inputs -> no Gemini call. Never fails the refresh; counts only.
-      - name: Gemini decisions and grading (TEST, free tier)
-        if: steps.data.outcome == 'success'
-        continue-on-error: true
-        working-directory: modeling
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_READ_ACCESS_KEY_ID: ${{ secrets.R2_READ_ACCESS_KEY_ID }}
-          R2_READ_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET_ACCESS_KEY }}
-          NBA_OK: ${{ steps.data.outputs.nba_ok }}
-          NFL_OK: ${{ steps.data.outputs.nfl_ok }}
-        run: |
-          pip install -q -e . boto3
-          LG=$( { [ "$NBA_OK" = 1 ] && echo nba; [ "$NFL_OK" = 1 ] && echo nfl; } | paste -sd, -)
-          [ -n "$LG" ] || { echo "no league data ready: Gemini step skipped"; exit 0; }
-          python -m modelroom.gemini grade --league "$LG" || echo "::warning::Gemini grading did not finish"
-          python -m modelroom.gemini decide --league "$LG" || echo "::warning::Gemini decisions not made this refresh"
-
       - name: Keep the last good projections if anything failed
         if: steps.data.outcome == 'failure'
         run: git checkout -- modeling/data/published modeling/preview-ledger 2>/dev/null || true
@@ -399,7 +388,8 @@ jobs:
         working-directory: modeling
         run: python3 -m modelroom.privacy scan data/published preview-ledger
 
-      - name: Publish to the preview branch
+      - name: Publish projections to the preview branch
+        id: publish
         env:
           DATA: ${{ steps.data.outcome }}
           SLOTS: ${{ needs.plan.outputs.slots }}
@@ -449,8 +439,69 @@ jobs:
                        $( [ -f modeling/data/published/nba_props_shadow_0.2.3c.json ] && echo modeling/data/published/nba_props_shadow_0.2.3c.json ) \
                        modeling/data/published/history modeling/preview-ledger
           fi
-          git commit -m "Preview data refresh $(date -u +%Y-%m-%dT%H:%MZ) [$ST]" || echo "No data changes"
-          git push origin preview
+          bash scripts/preview-publish.sh "Preview data refresh $(date -u +%Y-%m-%dT%H:%MZ) [$ST]" projections || exit 1
+          # How early each game's pregame refresh reached the branch (the site picks it up within about 2 minutes).
+          python3 - "$ALL" <<'EOF'
+          import sys
+          from datetime import datetime, timezone
+          now = datetime.now(timezone.utc)
+          for sl in sys.argv[1].split(","):
+              if sl.startswith("pregame:"):
+                  start = datetime.fromisoformat(sl.split(":", 2)[2])
+                  mins = (start - now).total_seconds() / 60
+                  print(f"{sl}: published {mins:.0f} min before the start" if mins >= 0 else f"::warning::{sl}: published {-mins:.0f} min AFTER the start")
+          EOF
+
+      # Gemini-assisted decisions (TEST, Moose 2026-11-30): grade earlier official decisions, then let Gemini decide on
+      # the games in the next 30 hours from the model's numbers, the sportsbook prices and the research this step
+      # fetches (official injury report, ESPN injuries/news/game notes, NWS wind). Free tier only; no web search (the
+      # free key is refused for it). The whole run goes to the private bucket; the public ledger gets one line per
+      # decision with no line, price or text. Unchanged inputs -> no Gemini call. Never fails the refresh; counts only.
+      - name: Gemini decisions and grading (TEST, free tier)
+        if: steps.data.outcome == 'success'
+        continue-on-error: true
+        working-directory: modeling
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_READ_ACCESS_KEY_ID: ${{ secrets.R2_READ_ACCESS_KEY_ID }}
+          R2_READ_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET_ACCESS_KEY }}
+          NBA_OK: ${{ steps.data.outputs.nba_ok }}
+          NFL_OK: ${{ steps.data.outputs.nfl_ok }}
+        run: |
+          pip install -q -e . boto3
+          LG=$( { [ "$NBA_OK" = 1 ] && echo nba; [ "$NFL_OK" = 1 ] && echo nfl; } | paste -sd, -)
+          [ -n "$LG" ] || { echo "no league data ready: Gemini step skipped"; exit 0; }
+          python -m modelroom.gemini grade --league "$LG" || echo "::warning::Gemini grading did not finish"
+          python -m modelroom.gemini decide --league "$LG" || echo "::warning::Gemini decisions not made this refresh"
+
+      # Second commit: only what the Gemini step added (its public decision lines in preview-ledger). Scanned by the
+      # same privacy check first, limited to the files that changed since the projections were published.
+      - name: Privacy scan of the decision lines about to be published
+        id: scan2
+        if: steps.data.outcome == 'success' && steps.publish.outcome == 'success'
+        run: |
+          files=$(git status --porcelain --untracked-files=all -- modeling/preview-ledger modeling/data/published | cut -c4- | sed 's#^modeling/##')
+          if [ -z "$files" ]; then echo "nothing new to publish"; exit 0; fi
+          cd modeling && python3 -m modelroom.privacy scan $files
+
+      - name: Publish Gemini decisions to the preview branch
+        if: steps.data.outcome == 'success' && steps.publish.outcome == 'success' && steps.scan2.outcome == 'success'
+        run: |
+          git add -f modeling/preview-ledger
+          bash scripts/preview-publish.sh "Preview decisions $(date -u +%Y-%m-%dT%H:%MZ)" decisions
+
+      - name: Keep unpublished commits (only when a publish failed)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unpublished-${{ github.run_id }}
+          path: ${{ runner.temp }}/unpublished-*.bundle
+          if-no-files-found: ignore
+          retention-days: 30
 
       # When the next slot opens, from the refresh log this run just wrote. A slot that failed is still due, so the
       # planner asks for a retry in 10 minutes while its window is open.

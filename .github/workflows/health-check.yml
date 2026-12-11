@@ -8,12 +8,18 @@ name: Health check (test site)
 # the Day audit table's daily growth, Storage objects, and the refresh's measured database reads projected per month.
 # The storage query is read-only and returns one small JSON row; nothing is ever deleted or archived by this check.
 #
-# Runs once a day at 2:13 PM PT (22:13 UTC in winter; 3:13 PM in summer), after the 12:00 PM refresh, so "latest
-# successful refresh older than 3 hours" is a real problem rather than the quiet overnight gap. "Run workflow"
-# with dry_run = true prints what it would do; simulate = <name> adds a clearly marked TEST incident.
+# Triggers (2026-12-11): after a Preview run finishes, at most once every 6 hours (the gate below), plus the daily
+# 2:13 PM PT cron as a backup. GitHub started the cron alone 5 to 23 hours late (median 8.5 h, Nov 27 - Dec 11);
+# Preview runs are started on time by Supabase, so following them keeps the check close to the refreshes. Stale
+# refreshes are judged against the refresh slots (modeling/modelroom/refresh_plan.py expected_success_since), not a
+# flat 3 hours, so running at any hour gives the same answer. "Run workflow" with dry_run = true prints what it would
+# do; simulate = <name> adds a clearly marked TEST incident.
 on:
   schedule:
     - cron: "13 22 * * *"
+  workflow_run:
+    workflows: ["Preview"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -42,12 +48,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # After a Preview run: skip unless the last completed health check is at least 6 hours old, so the issue
+      # tracker and Supabase see about four checks a day, not one per refresh. Cron and manual runs always go ahead.
+      - name: Run now? (workflow_run trigger, at most every 6 hours)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != workflow_run ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(gh api "repos/${{ github.repository }}/actions/workflows/health-check.yml/runs?status=completed&per_page=20" \
+                   -q '[.workflow_runs[] | select(.conclusion == "success")][0].updated_at // ""' 2>/dev/null || echo "")
+          python3 - "$last" <<'EOF' >> "$GITHUB_OUTPUT"
+          import sys
+          from datetime import datetime, timezone, timedelta
+          s = sys.argv[1]
+          go = not s or datetime.now(timezone.utc) - datetime.fromisoformat(s.replace("Z", "+00:00")) >= timedelta(hours=6)
+          print("go=" + ("yes" if go else "no"))
+          EOF
+          grep -q "go=yes" "$GITHUB_OUTPUT" && echo "running: last successful check was ${last:-never}" || echo "skipped: last successful check at $last (under 6 hours ago)"
+
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
         with:
-          ref: main
+          # main for cron and workflow_run (their ref is main); the chosen branch for a manual TEST run.
+          ref: ${{ github.ref }}
           fetch-depth: 1
 
       - name: Refresh status (recomputed now from the preview branch's refresh log and game times)
+        if: steps.gate.outputs.go == 'yes'
         run: |
           git fetch -q --depth 1 origin preview
           mkdir -p modeling/preview-ledger modeling/data/published
@@ -57,6 +86,7 @@ jobs:
           python3 -c "import json; d=json.load(open('/tmp/status.json')); print('last success', (d.get('last_success') or {}).get('at'), '| missed', len(d.get('missed') or []))"
 
       - name: Preview workflow runs, last 24 h
+        if: steps.gate.outputs.go == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -65,6 +95,7 @@ jobs:
             -q '[.workflow_runs[] | {id, event, status, conclusion, created_at}]' | python3 -c "import sys,json; r=[x for l in sys.stdin for x in json.loads(l)]; json.dump(r, open('/tmp/runs.json','w')); print(len(r), 'runs')"
 
       - name: Database reads by the refresh, last 24 h (from the runs' own byte counters; no Supabase call)
+        if: steps.gate.outputs.go == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -82,6 +113,7 @@ jobs:
           EOF
 
       - name: Supabase scheduler health (no secrets printed)
+        if: steps.gate.outputs.go == 'yes'
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
@@ -120,6 +152,7 @@ jobs:
           fi
 
       - name: Supabase API (Auth) health, as logins see it (no secrets printed)
+        if: steps.gate.outputs.go == 'yes'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -145,7 +178,7 @@ jobs:
       - name: Start the one-time Supabase archive dry run once Supabase has recovered (approved 2026-11-24)
         # Only when the Auth API answers 200 (restriction cleared), not on dry runs of this check, and only if the dry-run
         # workflow has NEVER run before: one attempt in total, never retried automatically.
-        if: github.event.inputs.dry_run != 'true'
+        if: steps.gate.outputs.go == 'yes' && github.event.inputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -161,6 +194,7 @@ jobs:
           esac
 
       - name: Evaluate and alert
+        if: steps.gate.outputs.go == 'yes'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DRY: ${{ github.event.inputs.dry_run || 'false' }}
