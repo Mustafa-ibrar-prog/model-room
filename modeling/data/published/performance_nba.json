@@ -2,19 +2,19 @@
   "schema_version": 1,
   "league": "nba",
   "kind": "performance",
-  "generated_at": "2026-12-11T03:07:27+00:00",
+  "generated_at": "2026-12-11T15:10:28+00:00",
   "note": "Graded from projections recorded before each game (prediction ledger). Small samples are noisy; see n.",
   "games": {
-    "n": 250,
-    "margin_mae": 10.78,
-    "total_mae": 14.47,
-    "winner_correct": 0.644,
+    "n": 263,
+    "margin_mae": 11.0,
+    "total_mae": 14.44,
+    "winner_correct": 0.643,
     "win_prob": {
-      "n": 250,
-      "brier": 0.219,
-      "log_loss": 0.6294,
-      "avg_predicted": 0.543,
-      "hit_rate": 0.508
+      "n": 263,
+      "brier": 0.2217,
+      "log_loss": 0.6356,
+      "avg_predicted": 0.539,
+      "hit_rate": 0.506
     },
     "by_date": [
       {
@@ -331,128 +331,137 @@
         "avg_predicted": 0.378,
         "hit_rate": 0.0,
         "margin_mae": 11.9
+      },
+      {
+        "date": "2026-12-10",
+        "n": 13,
+        "brier": 0.2743,
+        "log_loss": 0.7541,
+        "avg_predicted": 0.461,
+        "hit_rate": 0.462,
+        "margin_mae": 15.22
       }
     ]
   },
   "props": {
     "overall": {
-      "n": 155316,
-      "brier": 0.1001,
-      "log_loss": 0.315,
+      "n": 163170,
+      "brier": 0.1,
+      "log_loss": 0.3146,
       "avg_predicted": 0.268,
       "hit_rate": 0.268
     },
     "calibration": [
       {
         "bin": "-0.0-0.1",
-        "n": 72773,
+        "n": 76417,
         "predicted": 0.025,
         "actual": 0.022
       },
       {
         "bin": "0.1-0.2",
-        "n": 17323,
+        "n": 18199,
         "predicted": 0.146,
-        "actual": 0.14
+        "actual": 0.139
       },
       {
         "bin": "0.2-0.3",
-        "n": 11674,
+        "n": 12256,
         "predicted": 0.247,
         "actual": 0.243
       },
       {
         "bin": "0.3-0.4",
-        "n": 8931,
+        "n": 9391,
         "predicted": 0.349,
         "actual": 0.351
       },
       {
         "bin": "0.4-0.5",
-        "n": 7634,
+        "n": 8038,
         "predicted": 0.449,
-        "actual": 0.454
+        "actual": 0.455
       },
       {
         "bin": "0.5-0.6",
-        "n": 7541,
+        "n": 7891,
         "predicted": 0.55,
-        "actual": 0.554
+        "actual": 0.556
       },
       {
         "bin": "0.6-0.7",
-        "n": 7303,
+        "n": 7691,
         "predicted": 0.649,
         "actual": 0.653
       },
       {
         "bin": "0.7-0.8",
-        "n": 6887,
+        "n": 7255,
         "predicted": 0.749,
         "actual": 0.756
       },
       {
         "bin": "0.8-0.9",
-        "n": 7465,
+        "n": 7820,
         "predicted": 0.85,
-        "actual": 0.868
+        "actual": 0.869
       },
       {
         "bin": "0.9-1.0",
-        "n": 7785,
+        "n": 8212,
         "predicted": 0.951,
         "actual": 0.961
       }
     ],
     "by_market": {
       "assists": {
-        "n": 22188,
-        "brier": 0.0835,
-        "log_loss": 0.2646,
+        "n": 23310,
+        "brier": 0.0836,
+        "log_loss": 0.2647,
         "avg_predicted": 0.213,
         "hit_rate": 0.216
       },
       "blocks": {
-        "n": 11094,
+        "n": 11655,
         "brier": 0.1038,
-        "log_loss": 0.3283,
-        "avg_predicted": 0.165,
+        "log_loss": 0.3286,
+        "avg_predicted": 0.166,
         "hit_rate": 0.166
       },
       "points": {
-        "n": 29584,
-        "brier": 0.0884,
-        "log_loss": 0.2808,
-        "avg_predicted": 0.278,
-        "hit_rate": 0.275
+        "n": 31080,
+        "brier": 0.0882,
+        "log_loss": 0.28,
+        "avg_predicted": 0.279,
+        "hit_rate": 0.276
       },
       "pra": {
-        "n": 33282,
-        "brier": 0.0966,
-        "log_loss": 0.3055,
+        "n": 34965,
+        "brier": 0.0964,
+        "log_loss": 0.3047,
         "avg_predicted": 0.311,
-        "hit_rate": 0.309
+        "hit_rate": 0.31
       },
       "rebounds": {
-        "n": 25886,
-        "brier": 0.0966,
-        "log_loss": 0.3051,
+        "n": 27195,
+        "brier": 0.0964,
+        "log_loss": 0.3044,
         "avg_predicted": 0.297,
         "hit_rate": 0.3
       },
       "steals": {
-        "n": 11094,
+        "n": 11655,
         "brier": 0.1556,
         "log_loss": 0.4748,
         "avg_predicted": 0.286,
-        "hit_rate": 0.284
+        "hit_rate": 0.285
       },
       "threes": {
-        "n": 22188,
+        "n": 23310,
         "brier": 0.112,
-        "log_loss": 0.3499,
+        "log_loss": 0.3498,
         "avg_predicted": 0.252,
-        "hit_rate": 0.251
+        "hit_rate": 0.252
       }
     },
     "by_date": [
@@ -735,9 +744,49 @@
         "log_loss": 0.307,
         "avg_predicted": 0.293,
         "hit_rate": 0.29
+      },
+      {
+        "date": "2026-12-10",
+        "n": 7854,
+        "brier": 0.098,
+        "log_loss": 0.3066,
+        "avg_predicted": 0.272,
+        "hit_rate": 0.274
       }
     ],
     "by_player": [
+      {
+        "player": "Devin Booker",
+        "n": 798,
+        "brier": 0.0979,
+        "log_loss": 0.3157,
+        "avg_predicted": 0.404,
+        "hit_rate": 0.397
+      },
+      {
+        "player": "Dillon Brooks",
+        "n": 798,
+        "brier": 0.1029,
+        "log_loss": 0.323,
+        "avg_predicted": 0.284,
+        "hit_rate": 0.269
+      },
+      {
+        "player": "Miles Bridges",
+        "n": 798,
+        "brier": 0.0965,
+        "log_loss": 0.3071,
+        "avg_predicted": 0.315,
+        "hit_rate": 0.311
+      },
+      {
+        "player": "Collin Gillespie",
+        "n": 798,
+        "brier": 0.104,
+        "log_loss": 0.3258,
+        "avg_predicted": 0.245,
+        "hit_rate": 0.236
+      },
       {
         "player": "Keldon Johnson",
         "n": 798,
@@ -745,6 +794,22 @@
         "log_loss": 0.2592,
         "avg_predicted": 0.203,
         "hit_rate": 0.184
+      },
+      {
+        "player": "Saddiq Bey",
+        "n": 798,
+        "brier": 0.1057,
+        "log_loss": 0.3344,
+        "avg_predicted": 0.312,
+        "hit_rate": 0.296
+      },
+      {
+        "player": "Toumani Camara",
+        "n": 798,
+        "brier": 0.1093,
+        "log_loss": 0.3417,
+        "avg_predicted": 0.266,
+        "hit_rate": 0.254
       },
       {
         "player": "Cam Spencer",
@@ -763,12 +828,68 @@
         "hit_rate": 0.248
       },
       {
+        "player": "Oso Ighodaro",
+        "n": 798,
+        "brier": 0.0739,
+        "log_loss": 0.2371,
+        "avg_predicted": 0.196,
+        "hit_rate": 0.162
+      },
+      {
+        "player": "Scoot Henderson",
+        "n": 798,
+        "brier": 0.0961,
+        "log_loss": 0.303,
+        "avg_predicted": 0.207,
+        "hit_rate": 0.204
+      },
+      {
+        "player": "Derik Queen",
+        "n": 798,
+        "brier": 0.1034,
+        "log_loss": 0.3319,
+        "avg_predicted": 0.256,
+        "hit_rate": 0.274
+      },
+      {
+        "player": "Ace Bailey",
+        "n": 798,
+        "brier": 0.1058,
+        "log_loss": 0.328,
+        "avg_predicted": 0.28,
+        "hit_rate": 0.292
+      },
+      {
         "player": "Cedric Coward",
         "n": 798,
         "brier": 0.1128,
         "log_loss": 0.3516,
         "avg_predicted": 0.353,
         "hit_rate": 0.382
+      },
+      {
+        "player": "Darryn Peterson",
+        "n": 798,
+        "brier": 0.1175,
+        "log_loss": 0.373,
+        "avg_predicted": 0.297,
+        "hit_rate": 0.346
+      },
+      {
+        "player": "Sidy Cissoko",
+        "n": 798,
+        "brier": 0.0928,
+        "log_loss": 0.2876,
+        "avg_predicted": 0.179,
+        "hit_rate": 0.182
+      },
+      {
+        "player": "Donovan Clingan",
+        "n": 798,
+        "brier": 0.1041,
+        "log_loss": 0.3223,
+        "avg_predicted": 0.329,
+        "hit_rate": 0.372
       },
       {
         "player": "Jaylen Wells",
@@ -779,20 +900,44 @@
         "hit_rate": 0.192
       },
       {
-        "player": "Devin Booker",
-        "n": 756,
-        "brier": 0.0991,
-        "log_loss": 0.3189,
-        "avg_predicted": 0.403,
-        "hit_rate": 0.402
+        "player": "Jeremiah Fears",
+        "n": 798,
+        "brier": 0.116,
+        "log_loss": 0.3622,
+        "avg_predicted": 0.348,
+        "hit_rate": 0.337
       },
       {
-        "player": "Dillon Brooks",
+        "player": "Kentavious Caldwell-Pope",
         "n": 756,
-        "brier": 0.1002,
-        "log_loss": 0.3164,
-        "avg_predicted": 0.283,
-        "hit_rate": 0.259
+        "brier": 0.0796,
+        "log_loss": 0.2468,
+        "avg_predicted": 0.159,
+        "hit_rate": 0.131
+      },
+      {
+        "player": "Mikal Bridges",
+        "n": 756,
+        "brier": 0.0949,
+        "log_loss": 0.293,
+        "avg_predicted": 0.224,
+        "hit_rate": 0.239
+      },
+      {
+        "player": "Landry Shamet",
+        "n": 756,
+        "brier": 0.0809,
+        "log_loss": 0.2588,
+        "avg_predicted": 0.222,
+        "hit_rate": 0.214
+      },
+      {
+        "player": "Jalen Brunson",
+        "n": 756,
+        "brier": 0.1059,
+        "log_loss": 0.3337,
+        "avg_predicted": 0.428,
+        "hit_rate": 0.43
       },
       {
         "player": "Sam Hauser",
@@ -811,52 +956,44 @@
         "hit_rate": 0.263
       },
       {
-        "player": "Miles Bridges",
+        "player": "Trae Young",
         "n": 756,
-        "brier": 0.097,
-        "log_loss": 0.3082,
-        "avg_predicted": 0.314,
-        "hit_rate": 0.319
+        "brier": 0.1226,
+        "log_loss": 0.387,
+        "avg_predicted": 0.381,
+        "hit_rate": 0.385
       },
       {
-        "player": "Collin Gillespie",
+        "player": "Anfernee Simons",
         "n": 756,
-        "brier": 0.1024,
-        "log_loss": 0.3213,
-        "avg_predicted": 0.243,
-        "hit_rate": 0.245
+        "brier": 0.0787,
+        "log_loss": 0.2431,
+        "avg_predicted": 0.182,
+        "hit_rate": 0.132
       },
       {
-        "player": "Saddiq Bey",
+        "player": "Ayo Dosunmu",
         "n": 756,
-        "brier": 0.1057,
-        "log_loss": 0.334,
-        "avg_predicted": 0.314,
-        "hit_rate": 0.294
+        "brier": 0.1405,
+        "log_loss": 0.4392,
+        "avg_predicted": 0.311,
+        "hit_rate": 0.348
       },
       {
-        "player": "Toumani Camara",
+        "player": "Keyonte George",
         "n": 756,
-        "brier": 0.1087,
-        "log_loss": 0.3392,
-        "avg_predicted": 0.265,
-        "hit_rate": 0.247
+        "brier": 0.1267,
+        "log_loss": 0.3894,
+        "avg_predicted": 0.363,
+        "hit_rate": 0.411
       },
       {
-        "player": "Oso Ighodaro",
+        "player": "Jared McCain",
         "n": 756,
-        "brier": 0.0738,
-        "log_loss": 0.2369,
-        "avg_predicted": 0.195,
-        "hit_rate": 0.167
-      },
-      {
-        "player": "Scoot Henderson",
-        "n": 756,
-        "brier": 0.0984,
-        "log_loss": 0.3087,
-        "avg_predicted": 0.204,
-        "hit_rate": 0.206
+        "brier": 0.095,
+        "log_loss": 0.2942,
+        "avg_predicted": 0.224,
+        "hit_rate": 0.249
       },
       {
         "player": "Stephon Castle",
@@ -867,60 +1004,68 @@
         "hit_rate": 0.418
       },
       {
-        "player": "Derik Queen",
+        "player": "Brayden Burries",
         "n": 756,
-        "brier": 0.1051,
-        "log_loss": 0.3371,
-        "avg_predicted": 0.259,
-        "hit_rate": 0.276
+        "brier": 0.1136,
+        "log_loss": 0.351,
+        "avg_predicted": 0.236,
+        "hit_rate": 0.274
       },
       {
-        "player": "Ace Bailey",
+        "player": "VJ Edgecombe",
         "n": 756,
-        "brier": 0.1078,
-        "log_loss": 0.333,
-        "avg_predicted": 0.28,
-        "hit_rate": 0.296
+        "brier": 0.0945,
+        "log_loss": 0.3018,
+        "avg_predicted": 0.329,
+        "hit_rate": 0.347
       },
       {
-        "player": "Darryn Peterson",
+        "player": "AJ Dybantsa",
         "n": 756,
-        "brier": 0.1174,
-        "log_loss": 0.3736,
-        "avg_predicted": 0.297,
-        "hit_rate": 0.352
+        "brier": 0.1021,
+        "log_loss": 0.3216,
+        "avg_predicted": 0.325,
+        "hit_rate": 0.361
       },
       {
-        "player": "Sidy Cissoko",
+        "player": "Kyshawn George",
         "n": 756,
-        "brier": 0.0916,
-        "log_loss": 0.2846,
-        "avg_predicted": 0.179,
-        "hit_rate": 0.175
+        "brier": 0.1194,
+        "log_loss": 0.3701,
+        "avg_predicted": 0.361,
+        "hit_rate": 0.403
       },
       {
-        "player": "Donovan Clingan",
-        "n": 756,
-        "brier": 0.1058,
-        "log_loss": 0.3266,
-        "avg_predicted": 0.328,
-        "hit_rate": 0.38
-      },
-      {
-        "player": "Jeremiah Fears",
-        "n": 756,
-        "brier": 0.1129,
-        "log_loss": 0.3529,
-        "avg_predicted": 0.349,
-        "hit_rate": 0.353
-      },
-      {
-        "player": "Kentavious Caldwell-Pope",
+        "player": "Kris Dunn",
         "n": 714,
-        "brier": 0.0805,
-        "log_loss": 0.2496,
-        "avg_predicted": 0.159,
-        "hit_rate": 0.137
+        "brier": 0.076,
+        "log_loss": 0.2385,
+        "avg_predicted": 0.193,
+        "hit_rate": 0.176
+      },
+      {
+        "player": "Rudy Gobert",
+        "n": 714,
+        "brier": 0.0872,
+        "log_loss": 0.275,
+        "avg_predicted": 0.242,
+        "hit_rate": 0.265
+      },
+      {
+        "player": "Andrew Wiggins",
+        "n": 714,
+        "brier": 0.0825,
+        "log_loss": 0.265,
+        "avg_predicted": 0.225,
+        "hit_rate": 0.165
+      },
+      {
+        "player": "Julius Randle",
+        "n": 714,
+        "brier": 0.106,
+        "log_loss": 0.3352,
+        "avg_predicted": 0.376,
+        "hit_rate": 0.399
       },
       {
         "player": "Derrick White",
@@ -931,68 +1076,76 @@
         "hit_rate": 0.287
       },
       {
-        "player": "Mikal Bridges",
+        "player": "Nikola Jokic",
         "n": 714,
-        "brier": 0.0958,
-        "log_loss": 0.2951,
-        "avg_predicted": 0.222,
-        "hit_rate": 0.235
+        "brier": 0.1098,
+        "log_loss": 0.3429,
+        "avg_predicted": 0.56,
+        "hit_rate": 0.584
       },
       {
-        "player": "Landry Shamet",
+        "player": "Kevin Durant",
         "n": 714,
-        "brier": 0.0792,
-        "log_loss": 0.2545,
-        "avg_predicted": 0.221,
-        "hit_rate": 0.207
+        "brier": 0.1138,
+        "log_loss": 0.3613,
+        "avg_predicted": 0.371,
+        "hit_rate": 0.364
       },
       {
-        "player": "Jalen Brunson",
+        "player": "Brook Lopez",
         "n": 714,
-        "brier": 0.1063,
-        "log_loss": 0.3349,
-        "avg_predicted": 0.428,
-        "hit_rate": 0.437
+        "brier": 0.1179,
+        "log_loss": 0.3739,
+        "avg_predicted": 0.233,
+        "hit_rate": 0.282
       },
       {
-        "player": "Jrue Holiday",
+        "player": "John Collins",
         "n": 714,
-        "brier": 0.1106,
-        "log_loss": 0.3487,
-        "avg_predicted": 0.313,
+        "brier": 0.1117,
+        "log_loss": 0.3577,
+        "avg_predicted": 0.208,
+        "hit_rate": 0.237
+      },
+      {
+        "player": "Isaiah Hartenstein",
+        "n": 714,
+        "brier": 0.1061,
+        "log_loss": 0.3231,
+        "avg_predicted": 0.259,
         "hit_rate": 0.318
       },
       {
-        "player": "Trae Young",
+        "player": "Herbert Jones",
         "n": 714,
-        "brier": 0.1167,
-        "log_loss": 0.3705,
-        "avg_predicted": 0.381,
-        "hit_rate": 0.37
+        "brier": 0.0804,
+        "log_loss": 0.2485,
+        "avg_predicted": 0.179,
+        "hit_rate": 0.15
       },
       {
-        "player": "Anfernee Simons",
+        "player": "Davion Mitchell",
         "n": 714,
-        "brier": 0.08,
-        "log_loss": 0.2467,
-        "avg_predicted": 0.184,
-        "hit_rate": 0.134
+        "brier": 0.1002,
+        "log_loss": 0.3162,
+        "avg_predicted": 0.373,
+        "hit_rate": 0.38
       },
       {
-        "player": "Devin Vassell",
+        "player": "Tyler Herro",
         "n": 714,
-        "brier": 0.1019,
-        "log_loss": 0.3196,
-        "avg_predicted": 0.25,
-        "hit_rate": 0.272
+        "brier": 0.1285,
+        "log_loss": 0.4077,
+        "avg_predicted": 0.35,
+        "hit_rate": 0.392
       },
       {
-        "player": "Ayo Dosunmu",
+        "player": "Darius Garland",
         "n": 714,
-        "brier": 0.1425,
-        "log_loss": 0.444,
-        "avg_predicted": 0.313,
-        "hit_rate": 0.347
+        "brier": 0.098,
+        "log_loss": 0.3118,
+        "avg_predicted": 0.35,
+        "hit_rate": 0.357
       },
       {
         "player": "Neemias Queta",
@@ -1003,220 +1156,84 @@
         "hit_rate": 0.252
       },
       {
-        "player": "Keyonte George",
+        "player": "Tyrese Maxey",
         "n": 714,
-        "brier": 0.1246,
-        "log_loss": 0.3841,
-        "avg_predicted": 0.361,
-        "hit_rate": 0.399
-      },
-      {
-        "player": "Jared McCain",
-        "n": 714,
-        "brier": 0.0957,
-        "log_loss": 0.2963,
-        "avg_predicted": 0.224,
-        "hit_rate": 0.249
-      },
-      {
-        "player": "Brayden Burries",
-        "n": 714,
-        "brier": 0.1168,
-        "log_loss": 0.3591,
-        "avg_predicted": 0.235,
-        "hit_rate": 0.273
-      },
-      {
-        "player": "Victor Wembanyama",
-        "n": 714,
-        "brier": 0.1565,
-        "log_loss": 0.4672,
-        "avg_predicted": 0.479,
-        "hit_rate": 0.633
-      },
-      {
-        "player": "VJ Edgecombe",
-        "n": 714,
-        "brier": 0.094,
-        "log_loss": 0.3012,
-        "avg_predicted": 0.33,
-        "hit_rate": 0.357
-      },
-      {
-        "player": "AJ Dybantsa",
-        "n": 714,
-        "brier": 0.1031,
-        "log_loss": 0.3243,
-        "avg_predicted": 0.322,
-        "hit_rate": 0.363
-      },
-      {
-        "player": "Kyshawn George",
-        "n": 714,
-        "brier": 0.1179,
-        "log_loss": 0.3655,
-        "avg_predicted": 0.359,
-        "hit_rate": 0.398
-      },
-      {
-        "player": "Kris Dunn",
-        "n": 672,
-        "brier": 0.0768,
-        "log_loss": 0.2409,
-        "avg_predicted": 0.195,
-        "hit_rate": 0.18
-      },
-      {
-        "player": "Rudy Gobert",
-        "n": 672,
-        "brier": 0.0867,
-        "log_loss": 0.2747,
-        "avg_predicted": 0.244,
-        "hit_rate": 0.26
-      },
-      {
-        "player": "Andrew Wiggins",
-        "n": 672,
-        "brier": 0.084,
-        "log_loss": 0.2694,
-        "avg_predicted": 0.228,
-        "hit_rate": 0.161
-      },
-      {
-        "player": "Julius Randle",
-        "n": 672,
-        "brier": 0.1054,
-        "log_loss": 0.3336,
-        "avg_predicted": 0.374,
-        "hit_rate": 0.391
-      },
-      {
-        "player": "Cameron Johnson",
-        "n": 672,
-        "brier": 0.0827,
-        "log_loss": 0.266,
-        "avg_predicted": 0.247,
-        "hit_rate": 0.238
-      },
-      {
-        "player": "Kevin Durant",
-        "n": 672,
-        "brier": 0.107,
-        "log_loss": 0.3434,
-        "avg_predicted": 0.372,
-        "hit_rate": 0.35
-      },
-      {
-        "player": "Brook Lopez",
-        "n": 672,
-        "brier": 0.1206,
-        "log_loss": 0.3823,
-        "avg_predicted": 0.233,
-        "hit_rate": 0.292
-      },
-      {
-        "player": "Matisse Thybulle",
-        "n": 672,
-        "brier": 0.0902,
-        "log_loss": 0.2731,
-        "avg_predicted": 0.19,
-        "hit_rate": 0.171
-      },
-      {
-        "player": "Donovan Mitchell",
-        "n": 672,
-        "brier": 0.1156,
-        "log_loss": 0.3637,
-        "avg_predicted": 0.433,
-        "hit_rate": 0.466
-      },
-      {
-        "player": "John Collins",
-        "n": 672,
-        "brier": 0.1089,
-        "log_loss": 0.3499,
-        "avg_predicted": 0.21,
-        "hit_rate": 0.229
-      },
-      {
-        "player": "Davion Mitchell",
-        "n": 672,
-        "brier": 0.0989,
-        "log_loss": 0.3132,
-        "avg_predicted": 0.372,
-        "hit_rate": 0.393
-      },
-      {
-        "player": "Shai Gilgeous-Alexander",
-        "n": 672,
-        "brier": 0.1504,
-        "log_loss": 0.4531,
-        "avg_predicted": 0.406,
-        "hit_rate": 0.531
-      },
-      {
-        "player": "Jaden McDaniels",
-        "n": 672,
-        "brier": 0.1254,
-        "log_loss": 0.3973,
-        "avg_predicted": 0.305,
-        "hit_rate": 0.396
+        "brier": 0.1066,
+        "log_loss": 0.3459,
+        "avg_predicted": 0.401,
+        "hit_rate": 0.388
       },
       {
         "player": "Jabari Smith Jr.",
-        "n": 672,
-        "brier": 0.0899,
-        "log_loss": 0.2905,
-        "avg_predicted": 0.314,
-        "hit_rate": 0.295
+        "n": 714,
+        "brier": 0.0908,
+        "log_loss": 0.2931,
+        "avg_predicted": 0.313,
+        "hit_rate": 0.297
       },
       {
-        "player": "Tyrese Proctor",
-        "n": 672,
-        "brier": 0.1058,
-        "log_loss": 0.3385,
-        "avg_predicted": 0.209,
-        "hit_rate": 0.162
+        "player": "Jaime Jaquez Jr.",
+        "n": 714,
+        "brier": 0.1086,
+        "log_loss": 0.3375,
+        "avg_predicted": 0.263,
+        "hit_rate": 0.262
       },
       {
-        "player": "Cooper Flagg",
-        "n": 672,
-        "brier": 0.1381,
-        "log_loss": 0.4228,
-        "avg_predicted": 0.424,
-        "hit_rate": 0.499
+        "player": "Jonathan Kuminga",
+        "n": 714,
+        "brier": 0.0925,
+        "log_loss": 0.2972,
+        "avg_predicted": 0.273,
+        "hit_rate": 0.289
       },
       {
-        "player": "Meleek Thomas",
-        "n": 672,
-        "brier": 0.0854,
-        "log_loss": 0.2732,
-        "avg_predicted": 0.242,
-        "hit_rate": 0.223
+        "player": "Deni Avdija",
+        "n": 714,
+        "brier": 0.1359,
+        "log_loss": 0.4227,
+        "avg_predicted": 0.425,
+        "hit_rate": 0.492
       },
       {
-        "player": "Bilal Coulibaly",
-        "n": 672,
-        "brier": 0.0896,
-        "log_loss": 0.2797,
-        "avg_predicted": 0.203,
-        "hit_rate": 0.149
+        "player": "Ja'Kobe Walter",
+        "n": 714,
+        "brier": 0.096,
+        "log_loss": 0.3048,
+        "avg_predicted": 0.252,
+        "hit_rate": 0.217
       },
       {
-        "player": "Daniss Jenkins",
-        "n": 672,
-        "brier": 0.1243,
-        "log_loss": 0.3916,
+        "player": "Ausar Thompson",
+        "n": 714,
+        "brier": 0.1139,
+        "log_loss": 0.3649,
         "avg_predicted": 0.283,
-        "hit_rate": 0.308
+        "hit_rate": 0.364
+      },
+      {
+        "player": "Darius Acuff Jr.",
+        "n": 714,
+        "brier": 0.1041,
+        "log_loss": 0.3385,
+        "avg_predicted": 0.419,
+        "hit_rate": 0.459
+      },
+      {
+        "player": "Alex Sarr",
+        "n": 714,
+        "brier": 0.1196,
+        "log_loss": 0.3775,
+        "avg_predicted": 0.278,
+        "hit_rate": 0.246
       },
       {
         "player": "Zaccharie Risacher",
-        "n": 672,
-        "brier": 0.0993,
-        "log_loss": 0.3099,
+        "n": 714,
+        "brier": 0.1011,
+        "log_loss": 0.3144,
         "avg_predicted": 0.197,
-        "hit_rate": 0.164
+        "hit_rate": 0.16
       }
     ]
   }

@@ -1,25 +1,25 @@
 {
  "league": "nba",
- "generated_at": "2026-12-10T20:39:20+00:00",
+ "generated_at": "2026-12-11T15:12:01+00:00",
  "notice": "Historical sportsbook record and unvalidated model-vs-book comparisons. Lines are the earliest and latest observed by Model Room's 7 AM / noon PT fetches; they are not opening or closing lines. No profitability, return or betting edge is claimed. Summary statistics appear only once a league and market has 250 settled games.",
  "accumulation": {
-  "snapshot_rows": 15772,
-  "fetches": 73,
+  "snapshot_rows": 15796,
+  "fetches": 74,
   "first_collected_at": "2026-11-10T22:53:37+00:00",
-  "last_collected_at": "2026-12-10T20:03:36+00:00",
-  "days_of_history": 29.88,
-  "calendar_days_with_fetches": 31,
+  "last_collected_at": "2026-12-11T15:05:03+00:00",
+  "days_of_history": 30.67,
+  "calendar_days_with_fetches": 32,
   "books": 9,
   "games": 206,
   "games_matched_to_schedule": 206,
-  "series_game_book_market": 5445,
+  "series_game_book_market": 5448,
   "rows_by_market": {
-   "moneyline": 5158,
-   "spread": 5282,
-   "total": 5332
+   "moneyline": 5166,
+   "spread": 5290,
+   "total": 5340
   },
   "comparisons": {
-   "matched": 14944,
+   "matched": 14968,
    "not_matched": {
     "post_start": 465,
     "not_matched_to_schedule": 0,
@@ -29,36 +29,36 @@
    "rule": "each line is paired only with the latest game prediction recorded before that line was collected"
   },
   "games_with_comparisons": {
-   "settled": 188,
-   "upcoming_or_unsettled": 14
+   "settled": 201,
+   "upcoming_or_unsettled": 1
   },
   "settled_events_by_market": {
-   "spread": 186,
-   "total": 188,
-   "moneyline": 188
+   "spread": 199,
+   "total": 201,
+   "moneyline": 201
   },
   "gate": {
    "spread": {
-    "settled": 186,
+    "settled": 199,
     "required": 250
    },
    "total": {
-    "settled": 188,
+    "settled": 201,
     "required": 250
    },
    "moneyline": {
-    "settled": 188,
+    "settled": 201,
     "required": 250
    }
   },
   "odds_api": {
-   "calls_logged": 64,
-   "calls_this_month": 22,
-   "credits_used_this_month_logged": 66,
-   "credits_remaining_last_reported": "300",
-   "as_of": "2026-12-10T20:03:36+00:00"
+   "calls_logged": 65,
+   "calls_this_month": 23,
+   "credits_used_this_month_logged": 69,
+   "credits_remaining_last_reported": "294",
+   "as_of": "2026-12-11T15:05:03+00:00"
   },
-  "stored_comparisons": 14944
+  "stored_comparisons": 14968
  },
  "coverage": {
   "fetches": [
@@ -937,12 +937,24 @@
     "stale_rows": 0,
     "unmatched_to_schedule_rows": 0,
     "unchanged_since_previous_fetch_rows": 63
+   },
+   {
+    "collected_at": "2026-12-11T15:05:03+00:00",
+    "rows": 24,
+    "games": 1,
+    "books": 8,
+    "game_book_pairs_missing_a_book": 0,
+    "missing_market_slots": 0,
+    "scheduled_games_next_72h_without_lines": 0,
+    "stale_rows": 0,
+    "unmatched_to_schedule_rows": 0,
+    "unchanged_since_previous_fetch_rows": 4
    }
   ],
-  "rows_total": 15772,
+  "rows_total": 15796,
   "stale_rows_total": 0,
   "stale_rule": "book's own update time older than 6 h when collected",
-  "unchanged_rows_total": 4020,
+  "unchanged_rows_total": 4024,
   "unchanged_rule": "same line and prices as the previous observation of that game, book and market (not necessarily stale)",
   "post_start_rows_excluded": 465,
   "markets_seen": [
@@ -951,39 +963,39 @@
    "total"
   ],
   "rows_by_market": {
-   "moneyline": 5158,
-   "spread": 5282,
-   "total": 5332
+   "moneyline": 5166,
+   "spread": 5290,
+   "total": 5340
   }
  },
  "movement": {
   "overall": {
-   "series": 5445,
+   "series": 5448,
    "series_with_2plus_observations": 5135,
-   "moved": 3747,
-   "mean_abs_line_change": 0.808,
+   "moved": 3748,
+   "mean_abs_line_change": 0.812,
    "mean_abs_novig_change_pp": 0.93
   },
   "by_market": {
    "moneyline": {
-    "series": 1817,
+    "series": 1818,
     "series_with_2plus_observations": 1713,
     "moved": 1173,
     "mean_abs_line_change": null,
     "mean_abs_novig_change_pp": 1.7
    },
    "spread": {
-    "series": 1809,
+    "series": 1810,
     "series_with_2plus_observations": 1704,
     "moved": 1246,
-    "mean_abs_line_change": 0.672,
+    "mean_abs_line_change": 0.67,
     "mean_abs_novig_change_pp": 0.66
    },
    "total": {
-    "series": 1819,
+    "series": 1820,
     "series_with_2plus_observations": 1718,
-    "moved": 1328,
-    "mean_abs_line_change": 0.944,
+    "moved": 1329,
+    "mean_abs_line_change": 0.952,
     "mean_abs_novig_change_pp": 0.43
    }
   },
@@ -1114,31 +1126,31 @@
  },
  "upcoming": {
   "status": "unvalidated comparisons (games not settled)",
-  "games": 14,
-  "comparisons": 966,
+  "games": 1,
+  "comparisons": 85,
   "abs_model_minus_book_novig_pp": {
-   "median": 4.0,
-   "p90": 11.1
+   "median": 3.55,
+   "p90": 5.67
   },
   "note": "A difference is a disagreement between the model and the book, not a verified edge."
  },
  "settled": {
   "spread": {
-   "settled_games": 186,
+   "settled_games": 199,
    "required_for_summary": 250,
-   "progress_pct": 74.4,
+   "progress_pct": 79.6,
    "status": "insufficient sample: counts only until 250 settled games"
   },
   "total": {
-   "settled_games": 188,
+   "settled_games": 201,
    "required_for_summary": 250,
-   "progress_pct": 75.2,
+   "progress_pct": 80.4,
    "status": "insufficient sample: counts only until 250 settled games"
   },
   "moneyline": {
-   "settled_games": 188,
+   "settled_games": 201,
    "required_for_summary": 250,
-   "progress_pct": 75.2,
+   "progress_pct": 80.4,
    "status": "insufficient sample: counts only until 250 settled games"
   }
  },
@@ -1155,15 +1167,15 @@
   "snapshots_chain_ok": true,
   "after_reconnect": {
    "snapshots": {
-    "rows": 15772,
+    "rows": 15796,
     "ok": true
    },
    "comparisons": {
-    "rows": 14944,
+    "rows": 14968,
     "ok": true
    },
    "reports": {
-    "rows": 181,
+    "rows": 182,
     "ok": true
    }
   },
