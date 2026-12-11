@@ -46,7 +46,8 @@ f="$(grep -rl "export default" "$T/work/src/app/page.tsx")"; echo "this is not v
 sync; check "broken build: old release kept and still live" '[ $rc = 0 ] && grep -q "build FAILED" "$T/srv/state/deploy.log" && [ "$(cur)" = "$good" ]'
 sync; check "broken build is not retried every 2 minutes" '[ $secs -le 5 ]'
 
-( cd "$T/work" && git checkout -q HEAD~1 -- src/app/page.tsx ); touch "$T/srv/state/pin"; commit "test: fixed build while pinned"
+( cd "$T/work" && git checkout -q HEAD~1 -- src/app/page.tsx ); echo "<!-- new code while pinned -->" >> "$T/work/README.md"
+touch "$T/srv/state/pin"; commit "test: new code while pinned"
 python3 - "$T/work/modeling/data/published/nba.json" <<'P'
 import json,sys; p=sys.argv[1]; d=json.load(open(p)); d["sync_test_marker"]="pinned-data"; json.dump(d,open(p,"w"))
 P
