@@ -12,8 +12,11 @@ FORBIDDEN=(NODE_ENV NODE_OPTIONS PORT MODELROOM_PUBLISHED_DIR)   # set by the se
 umask 077
 install -d -m 0750 "$(dirname "$OUT")"
 tmp="$(mktemp "${OUT}.XXXXXX")"; trap 'rm -f "$tmp"' EXIT
-aws ssm get-parameter --region "$REGION" --name "$PARAM" --with-decryption --query Parameter.Value --output text > "$tmp" 2>/dev/null \
+# Captured in memory first: on the Ubuntu snap AWS CLI, output redirected straight into a file came out EMPTY (rc 0).
+value="$(aws ssm get-parameter --region "$REGION" --name "$PARAM" --with-decryption --query Parameter.Value --output text 2>/dev/null)" \
   || { echo "fetch-env: could not read $PARAM (does it exist, and may this server's role read it?)" >&2; exit 1; }
+[ -n "$value" ] || { echo "fetch-env: $PARAM came back empty; nothing written" >&2; exit 1; }
+printf '%s\n' "$value" > "$tmp"; unset value
 
 bad="$(grep -vnE '^([A-Z][A-Z0-9_]*=.*|#.*|[[:space:]]*)$' "$tmp" | cut -d: -f1 | tr '\n' ' ' || true)"
 [ -z "$bad" ] || { echo "fetch-env: lines $bad are not NAME=value; nothing written" >&2; exit 1; }
