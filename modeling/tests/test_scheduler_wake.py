@@ -82,7 +82,7 @@ def test_pregame_slot_is_the_next_wake(tmp_path, monkeypatch):
     done = [{"slot": f"{k}:2026-11-13", "status": "success"} for k in ("lines", "morning", "linesretry", "gamelines", "midday")]
     _plan(tmp_path, monkeypatch, done, games=["2026-11-13T23:00:00+00:00"])
     at, why = R.next_check(now)
-    assert at == datetime(2026, 11, 13, 22, 30, tzinfo=UTC)  # start − 30 min, before the 16:00 PT daily slot
+    assert at == datetime(2026, 11, 13, 22, 0, tzinfo=UTC)  # start − 60 min (− 30 until 2026-12-11), before the 16:00 PT slot
     assert "pregame:nba" in why
 
 

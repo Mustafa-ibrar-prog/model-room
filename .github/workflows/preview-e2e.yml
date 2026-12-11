@@ -27,14 +27,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      PREVIEW_URL: https://model-room-git-preview-computer-citi.vercel.app
+      # The TEST site moved to the AWS TEST server on 2026-12-11 (the Vercel account is over its Hobby limits and
+      # answers 402, so this check had failed every day since Dec 2). A repository variable PREVIEW_URL overrides it;
+      # set it back to the Vercel preview URL to test Vercel again.
+      PREVIEW_URL: ${{ vars.PREVIEW_URL || 'https://3-15-63-183.sslip.io' }}
       TEST_ACCOUNT_PASSWORD: ${{ secrets.TEST_ACCOUNT_PASSWORD }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Wait for Vercel to finish deploying the preview branch
+      - name: Wait for the TEST site to serve the latest preview branch
         run: |
           sha=$(gh api repos/${{ github.repository }}/commits/preview -q .sha)
+          case "$PREVIEW_URL" in
+            *vercel.app*) ;;
+            *)
+              # AWS TEST server: it pulls the preview branch every 2 minutes and rebuilds only when code changed, so
+              # after a code push allow up to 20 minutes for the rebuild; then the site must answer 200.
+              [ "${{ github.event_name }}" = workflow_run ] && { echo "code push: waiting 4 minutes for the server's next sync"; sleep 240; }
+              for i in $(seq 1 64); do
+                code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$PREVIEW_URL/" || echo 000)
+                echo "TEST site: HTTP $code"
+                [ "$code" = 200 ] && exit 0
+                sleep 15
+              done
+              echo "::error::TEST site at $PREVIEW_URL did not answer 200 within 16 minutes"; exit 1;;
+          esac
           for i in $(seq 1 60); do
             state=$(gh api repos/${{ github.repository }}/commits/$sha/status -q '[.statuses[] | select(.context=="Vercel")][0].state // "none"')
             echo "Vercel: $state"

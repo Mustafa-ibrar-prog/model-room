@@ -10,7 +10,11 @@ import { chromium } from "playwright";
 const BASE = (process.env.PREVIEW_URL ?? "").replace(/\/$/, "");
 const PASSWORD = process.env.TEST_ACCOUNT_PASSWORD;
 if (!BASE || !PASSWORD) { console.log("FAIL  PREVIEW_URL and TEST_ACCOUNT_PASSWORD are required"); process.exit(1); }
-if (!/vercel\.app$/.test(new URL(BASE).hostname) || /^model-room\.vercel\.app$/.test(new URL(BASE).hostname)) {
+// Allowed: a Vercel preview deployment (never model-room.vercel.app, production) or the AWS TEST server (2026-12-11).
+const TEST_HOSTS = new Set(["3-15-63-183.sslip.io"]);
+const host = new URL(BASE).hostname;
+const isVercelPreview = /vercel\.app$/.test(host) && !/^model-room\.vercel\.app$/.test(host);
+if (!isVercelPreview && !TEST_HOSTS.has(host)) {
   console.log("FAIL  refusing to run against anything but a preview deployment"); process.exit(1);
 }
 
