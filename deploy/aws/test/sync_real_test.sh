@@ -13,7 +13,7 @@ check() { if eval "$2"; then echo "PASS $1"; pass=$((pass+1)); else echo "FAIL $
 sync() { local s; s=$(date +%s); MODELROOM_ROOT="$T/srv" MODELROOM_REPO_URL="file://$T/origin.git" MODELROOM_RUN_AS='' MODELROOM_RESTART_CMD=true \
   MODELROOM_ENV_FILE="$T/none" bash "$SYNC" > "$T/out" 2>&1; rc=$?; secs=$(( $(date +%s) - s )); }
 commit() {  # $1 = message; working copy changes already made
-  ( cd "$T/work" && git add -A && git -c user.name=test -c user.email=test@example.invalid commit -qm "$1" && git push -q origin HEAD:preview ); }
+  ( cd "$T/work" && git add -A -f && git -c user.name=test -c user.email=test@example.invalid commit -qm "$1" && git push -q origin HEAD:preview ); }
 cur() { basename "$(readlink -f "$T/srv/current")"; }
 
 if [ ! -d "$T/origin.git" ]; then
@@ -21,7 +21,7 @@ if [ ! -d "$T/origin.git" ]; then
   git clone -q --filter=blob:none --no-checkout --single-branch --branch preview https://github.com/Mustafa-ibrar-prog/model-room.git "$T/src"
   git -C "$T/src" sparse-checkout set --no-cone '/*' '!/modeling/preview-ledger/' && git -C "$T/src" checkout -q preview
   mkdir -p "$T/work" && git -C "$T/src" archive preview -- . ':(exclude)modeling/preview-ledger' | tar -xf - -C "$T/work"
-  git init -q -b preview "$T/work" && ( cd "$T/work" && git add -A && git -c user.name=test -c user.email=test@example.invalid commit -qm "preview minus ledgers" )
+  git init -q -b preview "$T/work" && ( cd "$T/work" && git add -A -f && git -c user.name=test -c user.email=test@example.invalid commit -qm "preview minus ledgers" )
   git clone -q --bare "$T/work" "$T/origin.git" && git -C "$T/origin.git" config uploadpack.allowFilter true
   git -C "$T/work" remote add origin "$T/origin.git"
 fi
