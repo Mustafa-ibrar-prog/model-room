@@ -71,21 +71,42 @@ It never launches a second server. It always uses standard CPU credits (no surpl
 5. **Me:** check every page and integration with real data, as was planned for Oracle.
 6. **You (approval needed, outside AWS):** add `https://<address>/auth/callback` to Supabase → Authentication → Redirect URLs. Keep the Vercel entries.
 
-## Settings checklist (names only; copy the values from Vercel Preview)
+## Settings checklist for `/modelroom/test/env` (verified against the code on `preview`, Dec 11 2026)
 
-| Name | Needed for | Notes |
+One `NAME=value` per line, no quotes. Values come from the source shown, never from chat.
+
+| Name | Needed for | Secret | Source |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | sign-in, accounts (**required**; the server refuses the file without it) | no | Supabase → Project Settings → API → Project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` *or* `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | sign-in | no (public key; a secret key here is refused) | Supabase → API → anon / publishable key |
+| `SUPABASE_SERVICE_ROLE_KEY` (*or* `SUPABASE_SECRET_KEY`) | server-side plan checks | **yes** | Supabase → API → service_role / secret key |
+| `APP_URL` | sign-in email links | no | `https://3-15-63-183.sslip.io` |
+| `OWNER_EMAILS` | owner dashboard (exactly one address) | no (personal) | your email, as on Vercel Preview |
+| `MODELROOM_OWNER_DB_URL` | owner dashboard, read-only DB | **yes** | the `owner_reader` pooler URL (docs/owner-dashboard.md) |
+| `R2_ACCOUNT_ID` | R2 archive reads | no | Cloudflare dashboard |
+| `R2_BUCKET` | R2 archive reads | no | `model-room-test-archive` |
+| `R2_READ_ACCESS_KEY_ID` | R2 archive reads | **yes** | R2 read-only API token (best: a new one just for AWS) |
+| `R2_READ_SECRET_ACCESS_KEY` | R2 archive reads | **yes** | same token |
+| `GEMINI_API_KEY` | Model Picks / Parlay analysis | **yes** | Google AI Studio |
+
+Optional (leave out to get the default, which matches Vercel unless you changed it there):
+
+| Name | Default when absent | Set it only to |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | sign-in, accounts | required |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | sign-in | public key only; a secret key here is refused |
-| `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY`) | server-side account checks | secret |
-| `MODELROOM_OWNER_DB_URL` | owner dashboard (read-only) | secret |
-| `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_READ_ACCESS_KEY_ID`, `R2_READ_SECRET_ACCESS_KEY` | archive reads | recommended: a **new read-only R2 token** just for AWS |
-| `GEMINI_API_KEY`, `GEMINI_MODEL`, `MODELROOM_GEMINI`, `GEMINI_SITE_DAILY`, `GEMINI_USER_DAILY`, `MODELROOM_PM_TO_GEMINI` | Model Picks / Parlay analysis | as on Vercel |
-| `MODELROOM_TEST_OPEN_ACCESS`, `MODELROOM_POTD_LIVE`, `MODELROOM_OWNER_LIVE_MARKETS`, `MODELROOM_ENV` | TEST behaviour | as on Vercel |
-| `APP_URL` | links in emails | `https://<address>` |
-| `VERCEL_ENV=preview`, `VERCEL=1` | keeps TEST behaviour identical: noindex header, dev-only shortcuts off | not secrets |
+| `MODELROOM_TEST_OPEN_ACCESS` | open access, logins off | `off` to turn Supabase logins on |
+| `MODELROOM_GEMINI` | on | `off` |
+| `MODELROOM_POTD_LIVE` | on | `off` |
+| `MODELROOM_OWNER_LIVE_MARKETS` | on | `off` |
+| `MODELROOM_PM_TO_GEMINI` | off | `on` |
+| `GEMINI_USER_DAILY` / `GEMINI_SITE_DAILY` | 8 / 150 | other limits |
 
-Never put these in the file: `NODE_ENV`, `NODE_OPTIONS`, `PORT` or `MODELROOM_PUBLISHED_DIR` (the service sets them and the file is refused if they're there). Also leave out `MODELROOM_DEV_SESSION_EMAIL` and `MODELROOM_PM_FIXTURE`, which are for laptop development only. `ENABLE_TIER_PREVIEW` already comes from the preview branch's `.env.production`.
+Do not include: `NODE_ENV`, `NODE_OPTIONS`, `PORT`, `MODELROOM_PUBLISHED_DIR` (set by the service; the file is refused),
+`MODELROOM_DEV_SESSION_EMAIL`, `MODELROOM_PM_FIXTURE` (laptop-only), `MODELROOM_ENV` / `VERCEL_ENV` (only "production"
+changes anything; never set that on TEST), `VERCEL` (not needed), `GEMINI_MODEL` (fixed in code), `ENABLE_TIER_PREVIEW`
+(comes from the preview branch's `.env.production`).
+
+Size: the 11 required lines are about 0.6 KB with new-format Supabase keys, about 1.1 KB with the older long JWT
+keys; with every optional line about 1.3 KB. Standard parameters allow 4 KB.
 
 ## Cost-monitoring checklist
 
