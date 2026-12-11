@@ -20,7 +20,7 @@ if [ ! -d "$T/origin.git" ]; then
   # Small local stand-in for GitHub: the real preview tree minus the ledgers (which the server never downloads).
   git clone -q --filter=blob:none --no-checkout --single-branch --branch preview https://github.com/Mustafa-ibrar-prog/model-room.git "$T/src"
   git -C "$T/src" sparse-checkout set --no-cone '/*' '!/modeling/preview-ledger/' && git -C "$T/src" checkout -q preview
-  mkdir -p "$T/work" && ( cd "$T/src" && git ls-files -z | xargs -0 tar -cf - ) | tar -xf - -C "$T/work"
+  mkdir -p "$T/work" && git -C "$T/src" archive preview -- . ':(exclude)modeling/preview-ledger' | tar -xf - -C "$T/work"
   git init -q -b preview "$T/work" && ( cd "$T/work" && git add -A && git -c user.name=test -c user.email=test@example.invalid commit -qm "preview minus ledgers" )
   git clone -q --bare "$T/work" "$T/origin.git" && git -C "$T/origin.git" config uploadpack.allowFilter true
   git -C "$T/work" remote add origin "$T/origin.git"
