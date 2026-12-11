@@ -13,6 +13,7 @@ BRANCH="${MODELROOM_BRANCH:-preview}"
 ENV_FILE="${MODELROOM_ENV_FILE:-/etc/modelroom/env}"
 RUN_AS="${MODELROOM_RUN_AS-modelroom}"                       # "" = current user (offline tests)
 RESTART_CMD="${MODELROOM_RESTART_CMD:-systemctl restart modelroom-web}"
+PATCH_DIR="${MODELROOM_PATCH_DIR:-$R/bin/next-patch}"
 CHECK_PORT="${MODELROOM_CHECK_PORT:-3001}"
 HEAP_MB="${MODELROOM_HEAP_MB:-384}"
 log() { echo "$(date -Is) $*" >> "$R/state/deploy.log"; echo "$*"; }
@@ -74,6 +75,17 @@ elif [ "$code" != "$(cat "$R/state/code" 2>/dev/null || true)" ] && [ "$code" !=
   rel="$R/releases/$new"; rm -rf "$rel"; mkdir -p "$rel"
   # shellcheck disable=SC2046
   git archive "$new" $(git ls-tree --name-only "$new" | grep -vx modeling) | tar -x -C "$rel"
+  # Next.js security patch (TEST server only; see next-patch/README.md). Refuse to build below 16.4.5.
+  patch_ok=yes
+  if [ -d "$PATCH_DIR" ]; then
+    have="$(cat "$rel/package.json" "$rel/package-lock.json" | sha256sum | cut -d' ' -f1)"
+    if [ "$have" = "$(cat "$PATCH_DIR/BASE")" ]; then
+      cp "$PATCH_DIR/package.json" "$PATCH_DIR/package-lock.json" "$rel/"; log "applied Next.js 16.4.5 patch to $new"
+    else
+      pinned="$(sed -nE 's/^ *"next": *"[~^]?([0-9.]+)".*/\1/p' "$rel/package.json" | head -1)"
+      if [ "$(printf '%s\n' "16.4.5" "$pinned" | sort -V | head -1)" != "16.4.5" ]; then patch_ok=no; fi
+    fi
+  fi
   [ -n "$RUN_AS" ] && chown -R "$RUN_AS:$RUN_AS" "$rel"
   # Build-time env: public values only (NEXT_PUBLIC_* are inlined into the browser bundle anyway) + non-secret flags.
   benv=(PATH="$PATH" HOME="${MODELROOM_RUN_HOME:-$R/home}" NEXT_TELEMETRY_DISABLED=1)
@@ -82,7 +94,9 @@ elif [ "$code" != "$(cat "$R/state/code" 2>/dev/null || true)" ] && [ "$code" !=
       case "$line" in NEXT_PUBLIC_*=*|VERCEL_ENV=*|VERCEL=*|MODELROOM_ENV=*|APP_URL=*) benv+=("$line");; esac
     done < <(grep -E '^[A-Z][A-Z0-9_]*=' "$ENV_FILE" || true)
   fi
-  if ( cd "$rel" && as_user env -i "${benv[@]}" npm ci --no-audit --no-fund --loglevel=error \
+  if [ "$patch_ok" != yes ]; then
+    echo "$code" > "$R/state/failed"; log "build REFUSED $new: dependencies changed and Next.js is below 16.4.5; old release kept"
+  elif ( cd "$rel" && as_user env -i "${benv[@]}" npm ci --no-audit --no-fund --loglevel=error \
          && as_user env -i "${benv[@]}" node node_modules/next/dist/bin/next build ) > "$R/state/build.log" 2>&1; then
     start_check   # candidate server on $CHECK_PORT, same settings as the live service
     ok=no

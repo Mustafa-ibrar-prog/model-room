@@ -35,8 +35,8 @@ state; run bash "$S" apply "${REF[@]}" --yes > "$T/out" 2>&1; rc=$?
 check "apply without --approve-cost: refused, zero writes" '[ $rc = 1 ] && grep -q "needs --approve-cost" "$T/out" && [ "$(writes)" = 0 ]'
 state '.plan.accountPlanType="PAID"'; run bash "$S" apply --approve-cost --yes "${REF[@]}" > "$T/out" 2>&1; rc=$?
 check "account on the Paid plan: STOP, zero writes" '[ $rc = 1 ] && grep -q "plan-not-free-active" "$T/out" && [ "$(writes)" = 0 ]'
-state '.param=false'; run bash "$S" apply --approve-cost --yes "${REF[@]}" > "$T/out" 2>&1; rc=$?
-check "settings parameter missing: STOP, zero writes" '[ $rc = 1 ] && grep -q "settings-parameter-missing" "$T/out" && [ "$(writes)" = 0 ]'
+state '.param=false'; run bash "$S" plan "${REF[@]}" > "$T/out" 2>&1; rc=$?
+check "settings parameter missing: plan notes the server will wait for it" '[ $rc = 0 ] && grep -q "waits up to 2 hours" "$T/out" && [ "$(writes)" = 0 ]'
 state '.plan.accountPlanRemainingCredits.amount=12.5'; run bash "$S" apply --approve-cost --yes "${REF[@]}" > "$T/out" 2>&1; rc=$?
 check "credits below one month: STOP, zero writes" '[ $rc = 1 ] && grep -q "credits-below-one-month" "$T/out" && [ "$(writes)" = 0 ]'
 state '.eligible=["t3.micro"]'; run bash "$S" apply --approve-cost --yes "${REF[@]}" > "$T/out" 2>&1; rc=$?

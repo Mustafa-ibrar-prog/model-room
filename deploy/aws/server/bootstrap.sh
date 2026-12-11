@@ -44,6 +44,7 @@ id modelroom >/dev/null 2>&1 || useradd --system --create-home --home-dir "$R/ho
 install -d -o root -g root -m 0755 "$R" "$R/bin" "$R/releases" "$R/data" "$R/state"
 install -d -o modelroom -g modelroom "$R/home"
 for f in sync.sh fetch-env.sh health.sh rollback.sh; do install -o root -g root -m 0755 "$HERE/$f" "$R/bin/$f"; done
+rm -rf "$R/bin/next-patch" && cp -r "$HERE/next-patch" "$R/bin/next-patch" && chown -R root:root "$R/bin/next-patch"
 install -m 0644 "$HERE"/systemd/*.service "$HERE"/systemd/*.timer /etc/systemd/system/
 install -m 0644 "$HERE/Caddyfile" /etc/caddy/Caddyfile
 mkdir -p /var/log/caddy && chown caddy:caddy /var/log/caddy
@@ -52,7 +53,7 @@ mkdir -p /etc/systemd/system/caddy.service.d && printf '[Service]\nEnvironmentFi
 systemctl daemon-reload
 
 # Settings from Systems Manager (value never printed)
-for i in $(seq 1 30); do AWS_REGION="$AWS_REGION" "$R/bin/fetch-env.sh" && break; status "settings not readable yet (try $i/30)"; sleep 20; done
+for i in $(seq 1 360); do AWS_REGION="$AWS_REGION" "$R/bin/fetch-env.sh" && break; [ $((i % 15)) = 1 ] && status "waiting for the settings parameter (try $i/360)"; sleep 20; done
 [ -s /etc/modelroom/env ] || { status "STOPPED: settings parameter not readable; site not started"; exit 1; }
 
 # Wait until the Elastic IP is attached, so the certificate request reaches this server

@@ -123,7 +123,7 @@ cost_table() {
 gates() {  # every gate must pass before apply creates anything
   GATE_FAIL=""
   [ "$PLAN_TYPE" = FREE ] && [ "$PLAN_STATUS" = ACTIVE ] || GATE_FAIL+=" plan-not-free-active"
-  [ -n "$PARAM_OK" ] || GATE_FAIL+=" settings-parameter-missing"
+  [ -n "$PARAM_OK" ] || note "settings parameter not created yet: the server installs and then waits up to 2 hours for it"
   [ "$CREDITS" != unknown ] && awk -v c="$CREDITS" -v m="$MONTHLY" 'BEGIN{exit !(c>=m)}' || GATE_FAIL+=" credits-below-one-month"
   [ -n "$DEPLOY_REF" ] || GATE_FAIL+=" no-deploy-ref"
   case "$INST_STATE" in ""|running|stopped) ;; *) GATE_FAIL+=" server-busy-$INST_STATE";; esac
@@ -238,7 +238,7 @@ server_cmd() {
   case "$SERVER_ACTION" in
     status)      c='cat /srv/modelroom/state/health.json; /srv/modelroom/bin/rollback.sh status; tail -n 3 /var/lib/modelroom/bootstrap.log; free -m | head -2; df -h / | tail -1';;
     logs)        c='tail -n 30 /srv/modelroom/state/deploy.log; tail -n 20 /srv/modelroom/state/health.log 2>/dev/null; journalctl -u modelroom-web -n 30 --no-pager';;
-    redeploy)    c='rm -f /srv/modelroom/state/synced /srv/modelroom/state/failed && systemctl start modelroom-sync.service && tail -n 3 /srv/modelroom/state/deploy.log';;
+    redeploy)    c='/srv/modelroom/bin/fetch-env.sh; rm -f /srv/modelroom/state/synced /srv/modelroom/state/failed /srv/modelroom/state/code && systemctl start modelroom-sync.service && tail -n 3 /srv/modelroom/state/deploy.log';;
     rollback)    c='/srv/modelroom/bin/rollback.sh rollback';;
     unpin)       c='/srv/modelroom/bin/rollback.sh unpin';;
     refresh-env) c='/srv/modelroom/bin/fetch-env.sh && systemctl restart modelroom-web && echo restarted';;
