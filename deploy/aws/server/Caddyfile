@@ -1,0 +1,17 @@
+# Model Room TEST: HTTPS in front of the site. Caddy gets and renews a free certificate itself
+# (Let's Encrypt, with ZeroSSL as its automatic fallback). SITE_HOST comes from /etc/caddy/site.env.
+{$SITE_HOST} {
+	encode zstd gzip
+	header {
+		-Server
+		Strict-Transport-Security "max-age=86400"
+		X-Robots-Tag "noindex, nofollow"
+	}
+	reverse_proxy 127.0.0.1:3000
+	log {
+		output file /var/log/caddy/modelroom-access.log {
+			roll_size 20MiB
+			roll_keep 3
+		}
+	}
+}

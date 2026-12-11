@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC2034  # rc, first, good are read inside the eval'd check strings
+# Real-build test of server/sync.sh (needs network to github.com and npm; about 5 minutes; no AWS).
+# Makes a local mirror of the public preview branch, then adds commits to it and checks how the sync reacts:
+#   first deploy (build + health check), no change, data-only change (no rebuild), code change (rebuild),
+#   broken build (old release kept), pin (code deploy paused, data still updates).
+# Runs as the current user with no settings file; nothing outside a temp folder is changed.
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"; SYNC="$HERE/../server/sync.sh"
+T="${SYNC_TEST_DIR:-$(mktemp -d)}"; mkdir -p "$T"; echo "test dir: $T"
+pass=0; fail=0
+check() { if eval "$2"; then echo "PASS $1"; pass=$((pass+1)); else echo "FAIL $1"; fail=$((fail+1)); tail -5 "$T/srv/state/deploy.log" 2>/dev/null | sed 's/^/      | /'; fi; }
+sync() { local s; s=$(date +%s); MODELROOM_ROOT="$T/srv" MODELROOM_REPO_URL="file://$T/origin.git" MODELROOM_RUN_AS='' MODELROOM_RESTART_CMD=true \
+  MODELROOM_ENV_FILE="$T/none" bash "$SYNC" > "$T/out" 2>&1; rc=$?; secs=$(( $(date +%s) - s )); }
+commit() {  # $1 = message; working copy changes already made
+  ( cd "$T/work" && git add -A && git -c user.name=test -c user.email=test@example.invalid commit -qm "$1" && git push -q origin HEAD:preview ); }
+cur() { basename "$(readlink -f "$T/srv/current")"; }
+
+if [ ! -d "$T/origin.git" ]; then
+  git clone -q --bare --single-branch --branch preview --depth 1 https://github.com/Mustafa-ibrar-prog/model-room.git "$T/origin.git"
+  git -C "$T/origin.git" config uploadpack.allowFilter true
+  git clone -q "$T/origin.git" "$T/work"
+fi
+
+sync; check "first deploy: built, health-checked, live (${secs}s)" '[ $rc = 0 ] && grep -q "deployed" "$T/srv/state/deploy.log" && [ -L "$T/srv/current" ]'
+check "ledgers never downloaded into the server copy" '[ "$(du -sm "$T/srv/repo" | cut -f1)" -lt 400 ]'
+first="$(cur)"
+sync; check "no change: exits fast, nothing rebuilt (${secs}s)" '[ $rc = 0 ] && [ $secs -le 5 ] && [ "$(cur)" = "$first" ]'
+
+python3 - "$T/work/modeling/data/published/nba.json" <<'P'
+import json,sys; p=sys.argv[1]; d=json.load(open(p)); d["sync_test_marker"]="data-only"; json.dump(d,open(p,"w"))
+P
+commit "test: data-only change"
+sync; check "data-only change: swapped without rebuild (${secs}s)" '[ $rc = 0 ] && [ $secs -le 10 ] && [ "$(cur)" = "$first" ] &&
+  grep -q sync_test_marker "$T/srv/data/current/modeling/data/published/nba.json"'
+
+echo "<!-- sync test -->" >> "$T/work/README.md"; commit "test: code change"
+sync; check "code change: rebuilt and switched (${secs}s)" '[ $rc = 0 ] && [ "$(cur)" != "$first" ] && [ "$(cat "$T/srv/state/previous")" = "$T/srv/releases/$first" ]'
+good="$(cur)"
+
+f="$(grep -rl "export default" "$T/work/src/app/page.tsx")"; echo "this is not valid tsx {{{" >> "$f"; commit "test: broken build"
+sync; check "broken build: old release kept and still live" '[ $rc = 0 ] && grep -q "build FAILED" "$T/srv/state/deploy.log" && [ "$(cur)" = "$good" ]'
+sync; check "broken build is not retried every 2 minutes" '[ $secs -le 5 ]'
+
+( cd "$T/work" && git checkout -q HEAD~1 -- src/app/page.tsx ); touch "$T/srv/state/pin"; commit "test: fixed build while pinned"
+python3 - "$T/work/modeling/data/published/nba.json" <<'P'
+import json,sys; p=sys.argv[1]; d=json.load(open(p)); d["sync_test_marker"]="pinned-data"; json.dump(d,open(p,"w"))
+P
+commit "test: data while pinned"
+sync; check "pinned: code not deployed, data still updated" '[ $rc = 0 ] && [ "$(cur)" = "$good" ] && grep -q pinned-data "$T/srv/data/current/modeling/data/published/nba.json" && grep -q "pinned" "$T/srv/state/deploy.log"'
+check "tidy keeps at most 3 releases" '[ "$(find "$T/srv/releases" -mindepth 1 -maxdepth 1 -type d | wc -l)" -le 3 ]'
+
+echo "passed $pass, failed $fail"; [ "$fail" = 0 ]

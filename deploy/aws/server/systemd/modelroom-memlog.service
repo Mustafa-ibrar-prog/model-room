@@ -1,0 +1,6 @@
+[Unit]
+Description=Model Room TEST memory log (reads /proc/meminfo only)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'awk -v t="$(date -Is)" '\''/^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree):/{v=v","$2} END{print t v}'\'' /proc/meminfo >> /var/log/modelroom-mem.csv'

@@ -1,0 +1,29 @@
+[Unit]
+Description=Model Room TEST site (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=modelroom
+Group=modelroom
+WorkingDirectory=/srv/modelroom/current
+EnvironmentFile=/etc/modelroom/env
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=384
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=MODELROOM_PUBLISHED_DIR=/srv/modelroom/data/current/modeling/data/published
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+# 384 MB JavaScript heap (as on the Oracle plan); the whole process is capped below that of the 2 GB machine
+MemoryHigh=600M
+MemoryMax=800M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

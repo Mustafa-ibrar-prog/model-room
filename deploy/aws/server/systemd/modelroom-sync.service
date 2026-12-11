@@ -1,0 +1,10 @@
+[Unit]
+Description=Model Room TEST: follow the preview branch (data swap, rebuild on code change)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/srv/modelroom/bin/sync.sh
+TimeoutStartSec=40min
+Nice=10
