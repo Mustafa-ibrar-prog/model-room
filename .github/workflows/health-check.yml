@@ -71,7 +71,8 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == 'yes'
         with:
-          ref: main
+          # main for cron and workflow_run (their ref is main); the chosen branch for a manual TEST run.
+          ref: ${{ github.ref }}
           fetch-depth: 1
 
       - name: Refresh status (recomputed now from the preview branch's refresh log and game times)

@@ -145,6 +145,8 @@ jobs:
           fetch-depth: 0
 
       - name: Bring main into the preview branch
+        env:
+          RUN_REF: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -152,6 +154,14 @@ jobs:
             git fetch origin preview
             git checkout -B preview origin/preview
             git merge --no-edit origin/main
+            # TEST-only runs (2026-12-11): when this workflow is started by hand on another branch (test/pipeline or
+            # a branch under review), that branch is merged in after main. Runs from main, including every Supabase
+            # and cron run, never reach this: their ref is main.
+            if [ -n "$RUN_REF" ] && [ "$RUN_REF" != main ]; then
+              git fetch origin "$RUN_REF"
+              git merge --no-edit "origin/$RUN_REF" || { git merge --abort; echo "::error::could not merge $RUN_REF into preview"; exit 1; }
+              echo "merged TEST branch $RUN_REF ($(git rev-parse --short "origin/$RUN_REF")) after main"
+            fi
           else
             git checkout -B preview
           fi
