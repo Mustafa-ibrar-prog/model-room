@@ -7,7 +7,12 @@
 		Strict-Transport-Security "max-age=86400"
 		X-Robots-Tag "noindex, nofollow"
 	}
-	reverse_proxy 127.0.0.1:3000
+	# Next.js runs on plain HTTP behind Caddy. If it is told the visitor used https, its internal 404 rewrite (src/proxy.ts)
+	# becomes an "external" https://localhost:3000 request and fails (500 on /owner). Caddy terminates TLS, so drop the
+	# header; the app defaults to https for links and uses APP_URL for sign-in emails. X-Forwarded-For/Host are kept.
+	reverse_proxy 127.0.0.1:3000 {
+		header_up -X-Forwarded-Proto
+	}
 	log {
 		output file /var/log/caddy/modelroom-access.log {
 			roll_size 20MiB

@@ -46,7 +46,9 @@ install -d -o modelroom -g modelroom "$R/home"
 for f in sync.sh fetch-env.sh health.sh rollback.sh; do install -o root -g root -m 0755 "$HERE/$f" "$R/bin/$f"; done
 rm -rf "$R/bin/next-patch" && cp -r "$HERE/next-patch" "$R/bin/next-patch" && chown -R root:root "$R/bin/next-patch"
 install -m 0644 "$HERE"/systemd/*.service "$HERE"/systemd/*.timer /etc/systemd/system/
-install -m 0644 "$HERE/Caddyfile" /etc/caddy/Caddyfile
+if SITE_HOST="$SITE_HOST" caddy validate --config "$HERE/Caddyfile" --adapter caddyfile >/dev/null 2>&1; then
+  install -m 0644 "$HERE/Caddyfile" /etc/caddy/Caddyfile
+else status "new Caddyfile did not validate; keeping the current one"; fi
 mkdir -p /var/log/caddy && chown caddy:caddy /var/log/caddy
 printf 'SITE_HOST=%s\n' "$SITE_HOST" > /etc/caddy/site.env
 mkdir -p /etc/systemd/system/caddy.service.d && printf '[Service]\nEnvironmentFile=/etc/caddy/site.env\n' > /etc/systemd/system/caddy.service.d/site.conf
