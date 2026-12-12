@@ -34,11 +34,17 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "force = refresh now; plan = refresh only if a slot is due (what the scheduler sends)"
+        description: "force = refresh now; plan = refresh only if a slot is due (what the scheduler sends); scheduler-* = TEST scheduler branch setting only, no refresh (test/pipeline only)"
         required: false
         default: force
         type: choice
-        options: [force, plan]
+        options: [force, plan, scheduler-check, scheduler-install, scheduler-ref, scheduler-uninstall]
+      scheduler_ref:
+        description: "scheduler-ref only: the branch the TEST scheduler dispatches"
+        required: false
+        default: main
+        type: choice
+        options: [main, test/pipeline]
       trigger:
         description: "who started the run (logged)"
         required: false
@@ -49,7 +55,52 @@ permissions:
   contents: write
 
 jobs:
+  # TEST scheduler branch setting (2026-12-11; supabase/test-only/scheduler_ref, scripts/scheduler-config.sh). Only
+  # when started by hand in a scheduler-* mode, and never from main. The refresh jobs below are skipped in these modes.
+  # Every change is one database transaction, after the live functions are saved as an artifact (kept 90 days).
+  scheduler-config:
+    if: startsWith(github.event.inputs.mode, 'scheduler-') && github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    concurrency:
+      group: scheduler-config
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            supabase/test-only
+      - name: Connect to the TEST project (nothing printed)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          bash scripts/odds-store-connect.sh
+          grep -q '^ODDS_STORE=off' "$GITHUB_ENV" && { echo "::error::TEST database not reachable; nothing changed"; exit 1; } || true
+      - name: Scheduler setting (${{ github.event.inputs.mode }})
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+          REF: ${{ github.event.inputs.scheduler_ref }}
+        run: |
+          case "$MODE" in
+            scheduler-check)     bash scripts/scheduler-config.sh check ;;
+            scheduler-install)   bash scripts/scheduler-config.sh install ;;
+            scheduler-ref)       bash scripts/scheduler-config.sh ref "$REF" ;;
+            scheduler-uninstall) bash scripts/scheduler-config.sh uninstall ;;
+          esac
+      - name: Keep the backup of the live functions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scheduler-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/scheduler-backup
+          if-no-files-found: ignore
+          retention-days: 90
+
   plan:
+    if: ${{ !startsWith(github.event.inputs.mode || '', 'scheduler-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:

@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# TEST scheduler branch setting (Model Room, prepared 2026-12-11). Run by hand, from the Preview workflow on a TEST
+# branch (mode scheduler-check / scheduler-install / scheduler-ref / scheduler-uninstall), or locally against a
+# scratch database in tests.
+#
+#   bash scripts/scheduler-config.sh check                 read-only: which version is live, which branch it asks for
+#   bash scripts/scheduler-config.sh install               supabase/test-only/scheduler_ref/install.sql
+#   bash scripts/scheduler-config.sh ref main|test/pipeline   set_ref.sql
+#   bash scripts/scheduler-config.sh uninstall             uninstall.sql (the original function, byte for byte)
+#
+# Connection: $MODELROOM_ODDS_DB_URL (set by scripts/odds-store-connect.sh), else $SUPABASE_DB_URL. Never printed.
+# Before any change the live state is saved to $SCHEDCFG_BACKUP_DIR (default $RUNNER_TEMP/scheduler-backup):
+# the full pg_get_functiondef() text of every scheduler function, the md5 of dispatch_refresh's body, the
+# refresh_ref setting and the function privileges. No secrets: the GitHub token stays in Vault and is not read.
+# Each change runs as ONE transaction, so a failure or a dropped connection leaves everything as it was.
+set -euo pipefail
+
+MODE="${1:?mode: check | install | ref <branch> | uninstall}"
+REF="${2:-}"
+HERE="$(cd "$(dirname "$0")/.." && pwd)/supabase/test-only/scheduler_ref"
+URL="${MODELROOM_ODDS_DB_URL:-${SUPABASE_DB_URL:-}}"
+[ -n "$URL" ] || { echo "::error::no database URL (MODELROOM_ODDS_DB_URL / SUPABASE_DB_URL)"; exit 2; }
+[ -z "${GITHUB_ACTIONS:-}" ] || echo "::add-mask::$URL"
+BK="${SCHEDCFG_BACKUP_DIR:-${RUNNER_TEMP:-/tmp}/scheduler-backup}/$(date -u +%Y%m%dT%H%M%SZ)-$MODE"
+ORIG=bc43bf62833713201a77a683fb09ab0e
+NEW=7ee37d95aec3b758eda1cdd139dce7c5
+
+q() { PGCONNECT_TIMEOUT=10 psql "$URL" -v ON_ERROR_STOP=1 -qtA "$@"; }
+
+state() {  # one line: version, branch dispatched, refresh_ref row, scheduler on/off
+  q <<'SQL'
+select json_build_object(
+  'dispatch_refresh_md5', (select md5(prosrc) from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()')),
+  'dispatch_ref_exists', to_regprocedure('scheduler.dispatch_ref()') is not null,
+  'refresh_ref_setting', (select value from private.app_settings where key = 'refresh_ref'),
+  'refresh_scheduler', (select value from private.app_settings where key = 'refresh_scheduler'))
+SQL
+}
+
+describe() {
+  python3 -c '
+import json, sys
+d = json.loads(sys.argv[1]); o, n = sys.argv[2], sys.argv[3]
+v = {o: "original (20261113 migration)", n: "installed (branch from the refresh_ref setting)"}.get(d["dispatch_refresh_md5"], "UNKNOWN")
+ref = (d["refresh_ref_setting"] or "main") if d["dispatch_refresh_md5"] == n else "main (hardcoded)"
+row, fn, on = d["refresh_ref_setting"], d["dispatch_ref_exists"], d["refresh_scheduler"]
+print(f"dispatch_refresh: {v} | dispatches ask for: {ref} | refresh_ref row: {row} | dispatch_ref(): {fn} | scheduler: {on}")
+' "$1" "$ORIG" "$NEW"
+}
+
+backup() {
+  mkdir -p "$BK"
+  q -c "select pg_get_functiondef(p.oid) || E';\n' from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'scheduler' order by p.proname" > "$BK/scheduler_functions.sql"
+  q -c "select p.proname || ' ' || coalesce(p.proacl::text, '(default)') from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'scheduler' order by 1" > "$BK/privileges.txt"
+  state > "$BK/state.json"
+  sha256sum "$BK"/* > "$BK/SHA256SUMS"
+  echo "backup of the live state: $BK ($(wc -l < "$BK/scheduler_functions.sql") lines of function definitions)"
+}
+
+apply() {  # apply <file> [psql -v args]: one transaction, all or nothing
+  local f="$1"; shift
+  (cd "$HERE" && PGCONNECT_TIMEOUT=10 psql "$URL" --single-transaction -v ON_ERROR_STOP=1 -q "$@" -f "$f")
+}
+
+before=$(state); echo "before: $(describe "$before")"
+case "$MODE" in
+  check) exit 0 ;;
+  install)   backup; apply install.sql ;;
+  ref)       case "$REF" in main|test/pipeline) ;; *) echo "::error::ref must be main or test/pipeline"; exit 2;; esac
+             backup; apply set_ref.sql -v ref="$REF" ;;
+  uninstall) backup; apply uninstall.sql ;;
+  *) echo "::error::unknown mode $MODE"; exit 2 ;;
+esac
+after=$(state); echo "after:  $(describe "$after")"
