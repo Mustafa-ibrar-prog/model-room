@@ -23,8 +23,12 @@ as_user() { if [ -n "$RUN_AS" ]; then runuser -u "$RUN_AS" -- "$@"; else "$@"; f
 # Without systemd (offline tests) it is started directly with only the public build-time values.
 start_check() {
   if [ -n "$RUN_AS" ] && command -v systemd-run >/dev/null; then
+    # A candidate stopped by the previous sync can stay loaded as "failed", and then systemd refuses to start a new
+    # unit with the same name (seen 2026-12-11: every rebuild after the first one stalled here). Clear it first, and
+    # --collect makes systemd unload the unit however it ends.
     systemctl stop modelroom-check.service 2>/dev/null || true
-    systemd-run --quiet --unit=modelroom-check --property=User="$RUN_AS" --property=WorkingDirectory="$rel" \
+    systemctl reset-failed modelroom-check.service 2>/dev/null || true
+    systemd-run --quiet --collect --unit=modelroom-check --property=User="$RUN_AS" --property=WorkingDirectory="$rel" \
       --property=EnvironmentFile="$ENV_FILE" --property=MemoryMax=900M \
       --setenv=NODE_ENV=production --setenv=NODE_OPTIONS="--max-old-space-size=$HEAP_MB" \
       --setenv=MODELROOM_PUBLISHED_DIR="$R/data/current/modeling/data/published" \
@@ -38,7 +42,7 @@ start_check() {
   fi
 }
 stop_check() {
-  if [ -z "$pid" ]; then systemctl stop modelroom-check.service 2>/dev/null || true
+  if [ -z "$pid" ]; then systemctl stop modelroom-check.service 2>/dev/null || true; systemctl reset-failed modelroom-check.service 2>/dev/null || true
   else kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi
 }
 
