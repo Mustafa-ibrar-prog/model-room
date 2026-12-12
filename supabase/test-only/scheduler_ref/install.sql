@@ -9,6 +9,19 @@
 -- install: lets the TEST scheduler's branch come from one settings row (private.app_settings key 'refresh_ref').
 -- No row is written here, so after install every dispatch still asks for main: nothing changes until set_ref.sql.
 
+-- TEST database only: refuse anywhere private.app_settings.test_account_controls is not exactly 'on'. Only the TEST
+-- project's setup workflow sets it (supabase-preview.yml); a production database never has it.
+do $test_only$
+begin
+  if to_regclass('private.app_settings') is null then
+    raise exception 'private.app_settings does not exist: this is not the Model Room TEST database, refusing';
+  end if;
+  if coalesce((select value from private.app_settings where key = 'test_account_controls'), '<missing>') <> 'on' then
+    raise exception 'private.app_settings.test_account_controls is %, not on: this is not the Model Room TEST database, refusing',
+      coalesce((select value from private.app_settings where key = 'test_account_controls'), '<missing>');
+  end if;
+end $test_only$;
+
 do $guard$
 declare h text; sd boolean; cfg text[];
 begin

@@ -65,7 +65,8 @@ def db():
     run((D / "tests" / "fake_supabase.sql").read_text())
     for m in MIGRATIONS:
         run("\n".join(l for l in (ROOT / f"supabase/migrations/{m}.sql").read_text().splitlines() if not l.startswith("create extension")))
-    run("insert into private.app_settings values ('refresh_scheduler', 'on'); insert into vault.secrets (name, secret) values ('model_room_github_dispatch', 'x');")
+    run("insert into private.app_settings values ('refresh_scheduler', 'on'), ('test_account_controls', 'on');"
+        " insert into vault.secrets (name, secret) values ('model_room_github_dispatch', 'x');")
     yield url
     subprocess.run(["psql", f"{BASE} dbname=postgres", "-qc", f"drop database {name} with (force)"], capture_output=True)
 
@@ -202,3 +203,66 @@ def test_the_duplicate_dispatch_guard_is_unchanged(db, tmp_path):
     sql(db, "select scheduler.dispatch_refresh()")                                  # within 4 minutes: no second dispatch
     assert sql(db, "select count(*) from net.sent") == "1"
     assert sql(db, "select reason from scheduler.plan") == "dispatched; waiting for the run to report"
+
+
+# ---------------------------------------------------------------- TEST-database guard and owner reporting (2026-12-12)
+@pytest.mark.parametrize("setting", [None, "off", "ON", " on", "true", ""])
+def test_install_is_refused_outside_the_test_database(db, tmp_path, setting):
+    sql(db, "delete from private.app_settings where key = 'test_account_controls'")
+    if setting is not None:
+        sql(db, f"insert into private.app_settings values ('test_account_controls', '{setting}')")
+    before = live(db)
+    r = cfg(db, tmp_path, "install", check=False)
+    assert "this is not the Model Room TEST database, refusing" in r.stderr
+    assert ("<missing>" if setting is None else f"test_account_controls is {setting},") in r.stderr
+    assert live(db) == before and dispatched_ref(db) == "main"                    # nothing changed
+    assert "NOT the TEST database: install and switching are refused" in cfg(db, tmp_path, "check").stdout
+
+
+def test_switching_is_refused_outside_the_test_database(db, tmp_path):
+    cfg(db, tmp_path, "install")
+    sql(db, "update private.app_settings set value = 'off' where key = 'test_account_controls'")
+    before = live(db)
+    r = cfg(db, tmp_path, "ref", "test/pipeline", check=False)
+    assert "not the Model Room TEST database" in r.stderr and live(db) == before and dispatched_ref(db) == "main"
+
+
+def test_a_missing_settings_table_is_refused(db, tmp_path):
+    before = live(db)
+    sql(db, "alter table private.app_settings rename to app_settings_moved")
+    r = subprocess.run(["psql", db, "--single-transaction", "-v", "ON_ERROR_STOP=1", "-qf", "install.sql"], cwd=D, text=True, capture_output=True)
+    assert r.returncode != 0 and "private.app_settings does not exist" in r.stderr
+    sql(db, "alter table private.app_settings_moved rename to app_settings")
+    assert live(db) == before
+
+
+def test_uninstall_still_works_if_the_test_flag_is_off(db, tmp_path):
+    """Rollback must never be blocked: uninstall does not require the TEST flag (it only restores the original)."""
+    original = live(db)
+    cfg(db, tmp_path, "install")
+    sql(db, "update private.app_settings set value = 'off' where key = 'test_account_controls'")
+    cfg(db, tmp_path, "uninstall")
+    assert live(db) == original
+
+
+def test_check_reports_user_owner_and_permissions(db, tmp_path):
+    out = cfg(db, tmp_path, "check").stdout
+    assert "test_account_controls=on (TEST database)" in out
+    assert "current_user=postgres session_user=postgres" in out
+    assert "dispatch_refresh owner=postgres | can replace it: True | can create in scheduler: True" in out
+
+
+def test_a_user_without_ownership_is_reported_and_install_fails_safely(db, tmp_path):
+    role = "sched_reader_" + uuid.uuid4().hex[:6]
+    sql(db, f"create role {role} login; grant usage on schema private, scheduler to {role}; grant select on private.app_settings to {role}")
+    try:
+        as_reader = f"{db} user={role}"
+        out = cfg(as_reader, tmp_path, "check").stdout
+        assert f"current_user={role} session_user={role}" in out
+        assert "dispatch_refresh owner=postgres | can replace it: False | can create in scheduler: False" in out
+        before = live(db)
+        r = cfg(as_reader, tmp_path, "install", check=False)
+        assert "permission denied" in r.stderr or "must be owner" in r.stderr
+        assert live(db) == before and dispatched_ref(db) == "main"
+    finally:
+        sql(db, f"drop owned by {role}; drop role {role}")

@@ -33,7 +33,13 @@ select json_build_object(
   'dispatch_refresh_md5', (select md5(prosrc) from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()')),
   'dispatch_ref_exists', to_regprocedure('scheduler.dispatch_ref()') is not null,
   'refresh_ref_setting', (select value from private.app_settings where key = 'refresh_ref'),
-  'refresh_scheduler', (select value from private.app_settings where key = 'refresh_scheduler'))
+  'refresh_scheduler', (select value from private.app_settings where key = 'refresh_scheduler'),
+  'test_account_controls', (select value from private.app_settings where key = 'test_account_controls'),
+  'current_user', current_user::text,
+  'session_user', session_user::text,
+  'function_owner', (select pg_get_userbyid(proowner) from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()')),
+  'can_replace_function', (select pg_has_role(current_user, proowner, 'USAGE') from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()')),
+  'can_create_in_scheduler', has_schema_privilege(current_user, 'scheduler', 'CREATE'))
 SQL
 }
 
@@ -45,6 +51,11 @@ v = {o: "original (20261113 migration)", n: "installed (branch from the refresh_
 ref = (d["refresh_ref_setting"] or "main") if d["dispatch_refresh_md5"] == n else "main (hardcoded)"
 row, fn, on = d["refresh_ref_setting"], d["dispatch_ref_exists"], d["refresh_scheduler"]
 print(f"dispatch_refresh: {v} | dispatches ask for: {ref} | refresh_ref row: {row} | dispatch_ref(): {fn} | scheduler: {on}")
+tac, cu, su = d["test_account_controls"], d["current_user"], d["session_user"]
+own, rep, crt = d["function_owner"], d["can_replace_function"], d["can_create_in_scheduler"]
+db = "TEST database" if tac == "on" else "NOT the TEST database: install and switching are refused"
+print(f"  database: test_account_controls={tac} ({db}) | current_user={cu} session_user={su}"
+      f" | dispatch_refresh owner={own} | can replace it: {rep} | can create in scheduler: {crt}")
 ' "$1" "$ORIG" "$NEW"
 }
 
