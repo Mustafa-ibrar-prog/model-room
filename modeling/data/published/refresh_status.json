@@ -1,9 +1,9 @@
 {
  "last_success": {
-  "slot": "midday:2026-12-11",
+  "slot": "pregame:nba:2026-12-12T01:00:00+00:00",
   "status": "success",
-  "at": "2026-12-11T21:15:43+00:00",
-  "note": "supabase run 48872916456"
+  "at": "2026-12-12T00:10:44+00:00",
+  "note": "manual-test-pr26 run 48902349198"
  },
  "last_success_by_kind": {
   "manual": {
@@ -25,16 +25,16 @@
    "note": "supabase run 48872916456"
   },
   "afternoon": {
-   "slot": "afternoon:2026-12-10",
+   "slot": "afternoon:2026-12-11",
    "status": "success",
-   "at": "2026-12-11T00:27:21+00:00",
-   "note": "supabase run 48677559221"
+   "at": "2026-12-12T00:10:44+00:00",
+   "note": "manual-test-pr26 run 48902349198"
   },
   "pregame": {
-   "slot": "pregame:nba:2026-12-11T03:30:00+00:00",
+   "slot": "pregame:nba:2026-12-12T01:00:00+00:00",
    "status": "success",
-   "at": "2026-12-11T03:16:13+00:00",
-   "note": "supabase run 48702456171"
+   "at": "2026-12-12T00:10:44+00:00",
+   "note": "manual-test-pr26 run 48902349198"
   },
   "inactives": {
    "slot": "inactives:nfl:2026-12-11T01:15:00+00:00",
@@ -123,13 +123,9 @@
    "note": "supabase run 47725000838; nfl data delayed: every final game in those seasons has play-by-play  4 missing, e.g. ['2026_13_BUF_NE', '2026_13_CAR_MIN', '2026_13_MIA_DEN']"
   }
  ],
- "missed": [
-  "lines:2026-12-10",
-  "linesretry:2026-12-10",
-  "lines:2026-12-11",
-  "linesretry:2026-12-11"
- ],
- "schedule": "5:30 AM player points, 7:00 AM, 9:30 AM player-points retry, 12:00 PM game lines, 12:30 PM and 4:00 PM PT, NFL kickoff \u2212 90 min, every game \u2212 30 min",
- "next_check": "2026-12-12T00:00:00+00:00",
+ "missed": [],
+ "schedule": "7:00 AM full refresh, 12:00 PM game lines, 12:30 PM full refresh, 4:00 PM full refresh PT; NFL kickoff \u2212 90 min; every game \u2212 60 min",
+ "expected_success_since": "2026-12-11T20:30:00+00:00",
+ "next_check": "2026-12-12T04:10:44+00:00",
  "triggers": "Supabase wakes a run only when a slot is due (pg_cron checks every 5 min inside Postgres); GitHub's own schedule every 6 hours is the backup"
 }
