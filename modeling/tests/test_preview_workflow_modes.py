@@ -27,7 +27,8 @@ def needs(job):
 def test_scheduler_modes_are_offered_with_a_two_value_branch_choice():
     _, on = load()
     inputs = on["workflow_dispatch"]["inputs"]
-    assert inputs["mode"]["options"] == ["force", "plan", "scheduler-check", "scheduler-install", "scheduler-ref", "scheduler-uninstall"]
+    assert inputs["mode"]["options"] == ["force", "plan", "scheduler-check", "scheduler-backup", "scheduler-install",
+                                         "scheduler-ref", "scheduler-uninstall"]
     assert inputs["mode"]["default"] == "force"
     assert inputs["scheduler_ref"]["options"] == ["main", "test/pipeline"] and inputs["scheduler_ref"]["default"] == "main"
 
@@ -71,3 +72,25 @@ def test_normal_runs_never_reach_the_scheduler_job():
     d, on = load()
     assert "push" in on and "schedule" in on
     assert d["jobs"]["scheduler-config"]["if"].startswith("startsWith(github.event.inputs.mode, 'scheduler-')")
+
+
+def test_backup_mode_runs_only_from_test_pipeline_and_verifies_the_saved_artifact():
+    d, _ = load()
+    steps = d["jobs"]["scheduler-config"]["steps"]
+    run = "\n".join(s.get("run", "") for s in steps)
+    assert '[ "${{ github.ref_name }}" = test/pipeline ] || { echo "::error::scheduler-backup runs only from test/pipeline"; exit 1; }' in run
+    assert "bash scripts/scheduler-config.sh backup ;;" in run
+    names = [s.get("name", "") for s in steps]
+    up = names.index("Keep the backup of the live functions")
+    dl = names.index("Download the saved backup (scheduler-backup only)")
+    ver = names.index("Verify the saved backup (scheduler-backup only)")
+    assert up < dl < ver                                                          # verified after it was saved
+    assert steps[up]["id"] == "upload"
+    assert steps[dl]["uses"].startswith("actions/download-artifact@") and steps[dl]["with"]["name"] == "scheduler-backup-${{ github.run_id }}"
+    for i in (dl, ver):
+        assert steps[i]["if"] == "github.event.inputs.mode == 'scheduler-backup' && success()"
+    v = steps[ver]["run"]
+    assert "steps.upload.outputs.artifact-id" in str(steps[ver]["env"]) and "bash scripts/scheduler-config.sh verify-backup" in v
+    assert "diff -r" in v
+    # Still no schedule can reach it, and it can only read the repository.
+    assert d["jobs"]["scheduler-config"]["permissions"] == {"contents": "read"}

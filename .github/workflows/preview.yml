@@ -38,7 +38,7 @@ on:
         required: false
         default: force
         type: choice
-        options: [force, plan, scheduler-check, scheduler-install, scheduler-ref, scheduler-uninstall]
+        options: [force, plan, scheduler-check, scheduler-backup, scheduler-install, scheduler-ref, scheduler-uninstall]
       scheduler_ref:
         description: "scheduler-ref only: the branch the TEST scheduler dispatches"
         required: false
@@ -86,11 +86,15 @@ jobs:
         run: |
           case "$MODE" in
             scheduler-check)     bash scripts/scheduler-config.sh check ;;
+            scheduler-backup)    # read-only backup (2026-12-14): only from test/pipeline
+                                 [ "${{ github.ref_name }}" = test/pipeline ] || { echo "::error::scheduler-backup runs only from test/pipeline"; exit 1; }
+                                 bash scripts/scheduler-config.sh backup ;;
             scheduler-install)   bash scripts/scheduler-config.sh install ;;
             scheduler-ref)       bash scripts/scheduler-config.sh ref "$REF" ;;
             scheduler-uninstall) bash scripts/scheduler-config.sh uninstall ;;
           esac
       - name: Keep the backup of the live functions
+        id: upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -98,6 +102,26 @@ jobs:
           path: ${{ runner.temp }}/scheduler-backup
           if-no-files-found: ignore
           retention-days: 90
+
+      # scheduler-backup only: download the artifact just saved and check it, so the backup is proven readable and
+      # intact before any install is approved. Read-only against the database.
+      - name: Download the saved backup (scheduler-backup only)
+        if: github.event.inputs.mode == 'scheduler-backup' && success()
+        uses: actions/download-artifact@v4
+        with:
+          name: scheduler-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/backup-verify
+      - name: Verify the saved backup (scheduler-backup only)
+        if: github.event.inputs.mode == 'scheduler-backup' && success()
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          echo "artifact: scheduler-backup-${{ github.run_id }} | id ${ARTIFACT_ID:-?} | digest ${ARTIFACT_DIGEST:-?}"
+          d=$(find "$RUNNER_TEMP/backup-verify" -name SHA256SUMS -printf '%h\n' | head -1)
+          [ -n "$d" ] || { echo "::error::the downloaded artifact has no backup"; exit 1; }
+          diff -r "$d" "$RUNNER_TEMP/scheduler-backup/$(basename "$d")" && echo "downloaded copy is identical to the saved files"
+          bash scripts/scheduler-config.sh verify-backup "$d"
 
   plan:
     if: ${{ !startsWith(github.event.inputs.mode || '', 'scheduler-') }}
