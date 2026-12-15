@@ -7,6 +7,11 @@
 #   bash scripts/scheduler-config.sh install               supabase/test-only/scheduler_ref/install.sql
 #   bash scripts/scheduler-config.sh ref main|test/pipeline   set_ref.sql
 #   bash scripts/scheduler-config.sh uninstall             uninstall.sql (the original function, byte for byte)
+#   bash scripts/scheduler-config.sh backup                read-only: save the backup below and nothing else
+#                                                          (refused unless test_account_controls is 'on')
+#   bash scripts/scheduler-config.sh verify-backup <dir>   read-only: check a saved backup's SHA256SUMS and that its
+#                                                          dispatch_refresh() body matches the live function and the
+#                                                          20261113 original
 #
 # Connection: $MODELROOM_ODDS_DB_URL (set by scripts/odds-store-connect.sh), else $SUPABASE_DB_URL. Never printed.
 # Before any change the live state is saved to $SCHEDCFG_BACKUP_DIR (default $RUNNER_TEMP/scheduler-backup):
@@ -15,7 +20,7 @@
 # Each change runs as ONE transaction, so a failure or a dropped connection leaves everything as it was.
 set -euo pipefail
 
-MODE="${1:?mode: check | install | ref <branch> | uninstall}"
+MODE="${1:?mode: check | install | ref <branch> | uninstall | backup | verify-backup <dir>}"
 REF="${2:-}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)/supabase/test-only/scheduler_ref"
 URL="${MODELROOM_ODDS_DB_URL:-${SUPABASE_DB_URL:-}}"
@@ -25,7 +30,9 @@ BK="${SCHEDCFG_BACKUP_DIR:-${RUNNER_TEMP:-/tmp}/scheduler-backup}/$(date -u +%Y%
 ORIG=bc43bf62833713201a77a683fb09ab0e
 NEW=7ee37d95aec3b758eda1cdd139dce7c5
 
-q() { PGCONNECT_TIMEOUT=10 psql "$URL" -v ON_ERROR_STOP=1 -qtA "$@"; }
+# Every read goes through q(), always in a read-only transaction (the database refuses any write). Changes are
+# made only by apply(), with the reviewed SQL files.
+q() { PGCONNECT_TIMEOUT=10 PGOPTIONS="-c default_transaction_read_only=on" psql "$URL" -v ON_ERROR_STOP=1 -qtA "$@"; }
 
 state() {  # one line: version, branch dispatched, refresh_ref row, scheduler on/off
   q <<'SQL'
@@ -63,9 +70,33 @@ backup() {
   mkdir -p "$BK"
   q -c "select pg_get_functiondef(p.oid) || E';\n' from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'scheduler' order by p.proname" > "$BK/scheduler_functions.sql"
   q -c "select p.proname || ' ' || coalesce(p.proacl::text, '(default)') from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'scheduler' order by 1" > "$BK/privileges.txt"
+  q -c "select 'schema scheduler ' || coalesce(nspacl::text, '(default)') from pg_namespace where nspname = 'scheduler'" >> "$BK/privileges.txt"
   state > "$BK/state.json"
-  sha256sum "$BK"/* > "$BK/SHA256SUMS"
+  (cd "$BK" && sha256sum scheduler_functions.sql privileges.txt state.json > SHA256SUMS)   # relative names: checkable anywhere
   echo "backup of the live state: $BK ($(wc -l < "$BK/scheduler_functions.sql") lines of function definitions)"
+}
+
+verify_backup() {  # verify_backup <dir>: read-only; exit 1 on any mismatch
+  local d="$1" live
+  [ -f "$d/SHA256SUMS" ] || { echo "::error::no SHA256SUMS in $d"; return 1; }
+  if (cd "$d" && sha256sum --quiet -c SHA256SUMS); then echo "checksums: OK ($(wc -l < "$d/SHA256SUMS") files)"
+  else echo "::error::checksums: FAILED"; return 1; fi
+  live=$(q -c "select md5(prosrc) from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()')")
+  python3 - "$d" "$live" "$ORIG" <<'PY'
+import hashlib, json, re, sys
+d, live, orig = sys.argv[1:4]
+sql = open(f"{d}/scheduler_functions.sql").read()
+i = sql.find("CREATE OR REPLACE FUNCTION scheduler.dispatch_refresh()")
+m = re.compile(r"\nAS (\$[A-Za-z_]*\$)(.*?)\1", re.S).search(sql, i) if i >= 0 else None
+if not m:
+    print("::error::fingerprint: scheduler.dispatch_refresh() not found in the backup"); sys.exit(1)
+saved = hashlib.md5(m.group(2).encode()).hexdigest()
+recorded = json.load(open(f"{d}/state.json"))["dispatch_refresh_md5"]
+print(f"fingerprint: backup {saved} | recorded at backup time {recorded} | live now {live} | 20261113 original {orig}")
+if not (saved == recorded == live == orig):
+    print("::error::fingerprint: MISMATCH (the backup is not of the live original function)"); sys.exit(1)
+print("fingerprint: OK (backup = live = 20261113 original)")
+PY
 }
 
 apply() {  # apply <file> [psql -v args]: one transaction, all or nothing
@@ -76,6 +107,12 @@ apply() {  # apply <file> [psql -v args]: one transaction, all or nothing
 before=$(state); echo "before: $(describe "$before")"
 case "$MODE" in
   check) exit 0 ;;
+  backup)    python3 -c 'import json,sys; sys.exit(0 if json.loads(sys.argv[1])["test_account_controls"] == "on" else 1)' "$before" \
+               || { echo "::error::test_account_controls is not on: not the Model Room TEST database, backup refused"; exit 3; }
+             backup; echo "backup only: nothing installed, uninstalled or switched"; exit 0 ;;
+  verify-backup) python3 -c 'import json,sys; sys.exit(0 if json.loads(sys.argv[1])["test_account_controls"] == "on" else 1)' "$before" \
+               || { echo "::error::test_account_controls is not on: not the Model Room TEST database, refused"; exit 3; }
+             verify_backup "${REF:?verify-backup needs the backup folder}"; exit $? ;;
   install)   backup; apply install.sql ;;
   ref)       case "$REF" in main|test/pipeline) ;; *) echo "::error::ref must be main or test/pipeline"; exit 2;; esac
              backup; apply set_ref.sql -v ref="$REF" ;;
