@@ -23,15 +23,54 @@ import type { EngineBoard, EngineGame } from "@/types/engine";
 
 const UNAVAILABLE: Freshness = { status: "unavailable", reasons: [], resultsThrough: null, lastIngest: null, modelRunAt: null };
 
-/** Projections older than this are shown as delayed, whatever they said when generated. */
-const STALE_AFTER_HOURS = 30;
+/**
+ * When projections count as delayed (2026-12-11; was a flat 30 hours).
+ *
+ * Projections are rebuilt by the full refreshes at 7:00 AM, 12:30 PM and 4:00 PM Pacific
+ * (modeling/modelroom/refresh_plan.py), each with a 3-hour window to succeed. A board is delayed once the
+ * window of a full refresh has closed and the board is still older than that refresh. Overnight, a board
+ * from yesterday's 4:00 PM refresh is current; at 10:01 AM it is delayed. Whatever the slots say, a board
+ * older than STALE_HARD_HOURS (the 15-hour overnight gap plus the window) is delayed.
+ */
+const FULL_REFRESH_PT: ReadonlyArray<readonly [number, number]> = [[7, 0], [12, 30], [16, 0]];
+const REFRESH_WINDOW_HOURS = 3;
+const STALE_HARD_HOURS = 20;
+
+/** UTC instant of a wall-clock time in America/Los_Angeles (daylight saving handled). */
+function pacific(y: number, mo: number, d: number, h: number, mi: number): Date {
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23",
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const wall = (t: number) => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  };
+  const first = guess - (wall(guess) - guess);
+  return new Date(first - (wall(first) - guess));
+}
+
+/** Start of the most recent full refresh whose window has closed by `now`. */
+export function lastExpectedRefresh(now: Date): Date {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles",
+    year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now).map((x) => [x.type, x.value]));
+  let best = 0;
+  for (const back of [1, 0]) {
+    const day = new Date(Date.UTC(+p.year, +p.month - 1, +p.day - back));
+    for (const [h, m] of FULL_REFRESH_PT) {
+      const at = pacific(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), h, m).getTime();
+      if (at + REFRESH_WINDOW_HOURS * 3_600_000 <= now.getTime() && at > best) best = at;
+    }
+  }
+  return new Date(best);
+}
 
 export function freshness(b: EngineBoard, now: Date = new Date()): Freshness {
-  const ageHours = (now.getTime() - Date.parse(b.generated_at)) / 3_600_000;
-  const stale = Number.isFinite(ageHours) && ageHours > STALE_AFTER_HOURS;
+  const made = Date.parse(b.generated_at);
+  const ageHours = (now.getTime() - made) / 3_600_000;
+  const stale = Number.isFinite(ageHours) && (made < lastExpectedRefresh(now).getTime() || ageHours > STALE_HARD_HOURS);
   return {
     status: stale ? "delayed" : b.data.freshness.status,
-    reasons: stale ? [`Projections are ${Math.round(ageHours)} hours old`, ...b.data.freshness.reasons] : b.data.freshness.reasons,
+    reasons: stale ? [`Projections are ${Math.round(ageHours)} hours old; a scheduled refresh has not been published`, ...b.data.freshness.reasons] : b.data.freshness.reasons,
     resultsThrough: b.data.freshness.results_through,
     lastIngest: b.data.freshness.last_ingest,
     modelRunAt: b.generated_at,

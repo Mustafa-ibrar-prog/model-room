@@ -136,3 +136,45 @@ def test_pregame_slots_that_never_started_are_missed(tmp_path, monkeypatch):
     assert "pregame:nba:2026-11-05T00:00:00+00:00" in m                 # never attempted: still missed
     assert "pregame:nba:2026-11-05T02:00:00+00:00" not in m             # ran
     assert {"inactives:nfl:2026-11-06T01:15:00+00:00", "pregame:nfl:2026-11-06T01:15:00+00:00"} <= set(m)
+
+
+
+def test_retired_slots_are_never_missed_and_never_listed(tmp_path, monkeypatch):
+    """2026-12-11: status() used the slot table without the retirement rule, so 5:30 / 9:30 AM slots retired on
+    Nov 28 were reported as missed every day, and the published schedule text still listed them."""
+    pub = tmp_path / "published"
+    pub.mkdir()
+    monkeypatch.setattr(R, "PUBLISHED", pub)
+    monkeypatch.setattr(R, "LOG", tmp_path / "log.jsonl")
+    t = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc)  # noqa: E731
+    for k in ("morning", "gamelines", "midday", "afternoon"):
+        for d in ("2026-12-10", "2026-12-11"):
+            R.record([f"{k}:{d}"], "success", None, t("2026-12-10T00:00:00"))
+    st = R.status(t("2026-12-12T03:30:00"))                                # 7:30 PM PT Dec 11
+    assert st["missed"] == []
+    assert "5:30" not in st["schedule"] and "9:30" not in st["schedule"] and "player-points retry" not in st["schedule"]
+    assert "every game − 60 min" in st["schedule"] and "12:30 PM full refresh" in st["schedule"]
+
+
+def test_pregame_slot_opens_60_minutes_before_the_start(tmp_path, monkeypatch):
+    pub = tmp_path / "published"
+    pub.mkdir()
+    (pub / "nba.json").write_text(json.dumps({"upcoming": [{"start_time": "2026-12-12T03:00:00+00:00", "status": "scheduled"}]}))
+    monkeypatch.setattr(R, "PUBLISHED", pub)
+    monkeypatch.setattr(R, "LOG", tmp_path / "log.jsonl")
+    t = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc)  # noqa: E731
+    R.record(["afternoon:2026-12-11"], "success", None, t("2026-12-12T00:20:00"))
+    assert not [s for s in R.due(t("2026-12-12T01:59:00")) if s["kind"] == "pregame"]          # 61 min before: not yet
+    assert [s["id"] for s in R.due(t("2026-12-12T02:00:00")) if s["kind"] == "pregame"] == ["pregame:nba:2026-12-12T03:00:00+00:00"]
+    assert not [s for s in R.due(t("2026-12-12T03:00:00")) if s["kind"] == "pregame"]          # started: window closed
+    # Same slot id as under − 30: a slot that already succeeded is never run again after the change.
+    R.record(["pregame:nba:2026-12-12T03:00:00+00:00"], "success", None, t("2026-12-12T02:20:00"))
+    assert not R.due(t("2026-12-12T02:30:00"))
+
+
+def test_expected_success_since_follows_the_full_refreshes():
+    t = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc)  # noqa: E731
+    assert R.expected_success_since(t("2026-12-11T10:00:00")) == t("2026-12-11T00:00:00")   # 2 AM PST → yesterday 4 PM
+    assert R.expected_success_since(t("2026-12-11T18:01:00")) == t("2026-12-11T15:00:00")   # 10:01 AM → today 7 AM
+    assert R.expected_success_since(t("2026-12-11T23:31:00")) == t("2026-12-11T20:30:00")   # 3:31 PM → 12:30 PM (not 12:00 lines)
+    assert R.expected_success_since(t("2027-06-02T17:01:00")) == t("2027-06-02T14:00:00")   # PDT
