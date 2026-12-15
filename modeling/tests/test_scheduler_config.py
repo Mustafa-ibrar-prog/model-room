@@ -266,3 +266,91 @@ def test_a_user_without_ownership_is_reported_and_install_fails_safely(db, tmp_p
         assert live(db) == before and dispatched_ref(db) == "main"
     finally:
         sql(db, f"drop owned by {role}; drop role {role}")
+
+
+# ---------------------------------------------------------------- backup-only mode (2026-12-14)
+def catalog(url):
+    """Everything backup mode must leave untouched: scheduler functions (full definitions and ACLs), schema ACL,
+    settings rows, and the table list."""
+    return sql(url, """select json_build_object(
+      'fns', (select json_agg(pg_get_functiondef(p.oid) || coalesce(p.proacl::text, '') order by p.proname)
+              from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'scheduler'),
+      'schema_acl', (select nspacl::text from pg_namespace where nspname = 'scheduler'),
+      'settings', (select json_agg(json_build_array(key, value) order by key) from private.app_settings),
+      'tables', (select json_agg(c.oid::regclass::text order by 1) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+                 where n.nspname in ('scheduler', 'private') and c.relkind in ('r', 'v')))""")
+
+
+def test_backup_mode_saves_and_changes_nothing(db, tmp_path):
+    before = catalog(db)
+    r = cfg(db, tmp_path, "backup")
+    assert "backup only: nothing installed, uninstalled or switched" in r.stdout and "after:" not in r.stdout
+    assert catalog(db) == before
+    bk = sorted((tmp_path / "backup").glob("*-backup"))[0]
+    assert sorted(p.name for p in bk.iterdir()) == ["SHA256SUMS", "privileges.txt", "scheduler_functions.sql", "state.json"]
+    assert "schema scheduler " in (bk / "privileges.txt").read_text()
+    assert json.loads((bk / "state.json").read_text())["dispatch_refresh_md5"] == ORIG
+
+
+def test_backup_mode_is_refused_outside_the_test_database(db, tmp_path):
+    sql(db, "update private.app_settings set value = 'off' where key = 'test_account_controls'")
+    before = catalog(db)
+    r = cfg(db, tmp_path, "backup", check=False)
+    assert r.returncode == 3 and "backup refused" in r.stdout
+    assert not (tmp_path / "backup").exists() and catalog(db) == before
+
+
+def test_reads_run_in_read_only_transactions(db):
+    s = SCRIPT.read_text()
+    assert 'q() { PGCONNECT_TIMEOUT=10 PGOPTIONS="-c default_transaction_read_only=on" psql' in s
+    # The same connection option makes the database itself refuse a write.
+    r = subprocess.run(["psql", db, "-v", "ON_ERROR_STOP=1", "-qc", "insert into private.app_settings values ('x', 'y')"],
+                       env={**os.environ, "PGOPTIONS": "-c default_transaction_read_only=on"}, text=True, capture_output=True)
+    assert r.returncode != 0 and "read-only transaction" in r.stderr
+    assert sql(db, "select count(*) from private.app_settings where key = 'x'") == "0"
+
+
+def test_verify_backup_passes_on_an_intact_copy_anywhere(db, tmp_path):
+    cfg(db, tmp_path, "backup")
+    bk = sorted((tmp_path / "backup").glob("*-backup"))[0]
+    copy = tmp_path / "downloaded" / bk.name
+    shutil.copytree(bk, copy)                                                      # like the artifact download
+    r = cfg(db, tmp_path, "verify-backup", str(copy))
+    assert "checksums: OK (3 files)" in r.stdout
+    assert f"fingerprint: backup {ORIG} | recorded at backup time {ORIG} | live now {ORIG} | 20261113 original {ORIG}" in r.stdout
+    assert "fingerprint: OK" in r.stdout
+
+
+def test_verify_backup_fails_on_a_changed_file(db, tmp_path):
+    cfg(db, tmp_path, "backup")
+    bk = sorted((tmp_path / "backup").glob("*-backup"))[0]
+    with open(bk / "privileges.txt", "a") as f:
+        f.write("tampered\n")
+    r = cfg(db, tmp_path, "verify-backup", str(bk), check=False)
+    assert r.returncode != 0 and "checksums: FAILED" in r.stdout and "fingerprint" not in r.stdout
+
+
+def test_verify_backup_fails_when_the_body_does_not_match(db, tmp_path):
+    cfg(db, tmp_path, "backup")
+    bk = sorted((tmp_path / "backup").glob("*-backup"))[0]
+    fn = bk / "scheduler_functions.sql"
+    fn.write_text(fn.read_text().replace("'main'", "'other'", 1))                   # a backup of a different body
+    subprocess.run("sha256sum scheduler_functions.sql privileges.txt state.json > SHA256SUMS", shell=True, cwd=bk, check=True)
+    r = cfg(db, tmp_path, "verify-backup", str(bk), check=False)
+    assert r.returncode != 0 and "checksums: OK" in r.stdout and "fingerprint: MISMATCH" in r.stdout
+
+
+def test_verify_backup_fails_once_the_live_function_has_changed(db, tmp_path):
+    cfg(db, tmp_path, "backup")
+    bk = sorted((tmp_path / "backup").glob("*-backup"))[0]
+    cfg(db, tmp_path, "install")                                                    # live is no longer the original
+    r = cfg(db, tmp_path, "verify-backup", str(bk), check=False)
+    assert r.returncode != 0 and f"live now {NEW}" in r.stdout and "fingerprint: MISMATCH" in r.stdout
+
+
+def test_verify_backup_refuses_outside_the_test_database(db, tmp_path):
+    cfg(db, tmp_path, "backup")
+    bk = sorted((tmp_path / "backup").glob("*-backup"))[0]
+    sql(db, "update private.app_settings set value = 'off' where key = 'test_account_controls'")
+    r = cfg(db, tmp_path, "verify-backup", str(bk), check=False)
+    assert r.returncode == 3 and "refused" in r.stdout
