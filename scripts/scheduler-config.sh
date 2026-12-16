@@ -3,6 +3,8 @@
 # branch (mode scheduler-check / scheduler-install / scheduler-ref / scheduler-uninstall), or locally against a
 # scratch database in tests.
 #
+# Every mode first prints the project ref (scripts/supabase_project_ref.py) and, with SCHEDCFG_EXPECT_REF set,
+# refuses any other project.
 #   bash scripts/scheduler-config.sh check                 read-only: which version is live, which branch it asks for,
 #                                                          and the lease heartbeat's security (RLS, privileges, definer)
 #   bash scripts/scheduler-config.sh install               supabase/test-only/scheduler_ref/install.sql
@@ -198,6 +200,14 @@ apply() {  # apply <file> [psql -v args]: one transaction, all or nothing
   (cd "$dir" && PGCONNECT_TIMEOUT=10 psql "$URL" --single-transaction -v ON_ERROR_STOP=1 -q "$@" -f "$f")
 }
 
+# Which Supabase project (2026-12-16): the ref only, taken from the address; the address itself is never printed.
+# With SCHEDCFG_EXPECT_REF set (the workflow sets the TEST project's ref), every mode stops here, before any
+# database query, unless the address is exactly that project.
+if [ -n "${SCHEDCFG_EXPECT_REF:-}" ]; then
+  PROJECT_DB_URL="$URL" python3 "$(dirname "$0")/supabase_project_ref.py" --expect "$SCHEDCFG_EXPECT_REF" || exit 1
+else
+  PROJECT_DB_URL="$URL" python3 "$(dirname "$0")/supabase_project_ref.py"
+fi
 before=$(state); echo "before: $(describe "$before")"
 case "$MODE" in
   check) lease_security; exit $? ;;

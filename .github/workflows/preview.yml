@@ -103,6 +103,7 @@ jobs:
         env:
           MODE: ${{ github.event.inputs.mode }}
           REF: ${{ github.event.inputs.scheduler_ref }}
+          SCHEDCFG_EXPECT_REF: vrkulxnmjhunvftdcexa   # the TEST Supabase project; any other project is refused
           LEASE_STATE: ${{ github.event.inputs.lease_heartbeat }}
         run: |
           case "$MODE" in
@@ -141,6 +142,7 @@ jobs:
           ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
           ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
           EXPECT: ${{ github.event.inputs.backup_expect || 'original' }}
+          SCHEDCFG_EXPECT_REF: vrkulxnmjhunvftdcexa   # the TEST Supabase project; any other project is refused
         run: |
           echo "artifact: scheduler-backup-${{ github.run_id }} | id ${ARTIFACT_ID:-?} | digest ${ARTIFACT_DIGEST:-?}"
           d=$(find "$RUNNER_TEMP/backup-verify" -name SHA256SUMS -printf '%h\n' | head -1)
