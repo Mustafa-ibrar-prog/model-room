@@ -159,3 +159,95 @@ def test_the_workflow_expects_the_test_project_in_every_scheduler_step():
     for s in runs_script:
         assert s["env"]["SCHEDCFG_EXPECT_REF"] == TEST_REF
     assert "scripts" in job["steps"][0]["with"]["sparse-checkout"]          # the helper is checked out
+
+
+# ---------------------------------------------------------------- the job-level guard (before any connection)
+GUARD = "Check this is the TEST Supabase project (prints the ref only)"
+CONNECT = "Connect to the TEST project (nothing printed)"
+
+
+def job_steps():
+    yaml = pytest.importorskip("yaml")
+    return yaml.safe_load(WF.read_text())["jobs"]["scheduler-config"]["steps"]
+
+
+def test_the_guard_is_the_first_step_after_checkout():
+    steps = job_steps()
+    names = [s.get("name", s.get("uses")) for s in steps]
+    assert names[0] == "actions/checkout@v4" and names[1] == GUARD and names[2] == CONNECT
+    g = steps[1]
+    assert g["run"] == 'python3 scripts/supabase_project_ref.py --expect "$SCHEDCFG_EXPECT_REF"'
+    assert g["env"] == {"PROJECT_DB_URL": "${{ secrets.SUPABASE_DB_URL }}", "SCHEDCFG_EXPECT_REF": TEST_REF}
+    assert "if" not in g and "continue-on-error" not in g                  # a failure stops the job
+    # Every later step that can reach the database runs only after earlier steps succeeded.
+    for s in steps[2:]:
+        if "psql" in s.get("run", "") or ".sh" in s.get("run", "") or "secrets." in str(s.get("env", {})):
+            assert "always()" not in s.get("if", "") and "failure()" not in s.get("if", ""), s.get("name")
+            assert not s.get("continue-on-error"), s.get("name")
+    # Checkout (the only step before the guard) never sees the database secret.
+    assert "secrets" not in str(steps[0])
+
+
+def run_job(tmp_path, secret, mode="scheduler-check"):
+    """Run the scheduler-config job's `run:` steps in order, as GitHub does (stop after a failure; only
+    `if: always()` steps still run), with a recording `psql` first on PATH. Returns (log, psql calls)."""
+    import re as _re
+    bin_ = tmp_path / "bin"
+    bin_.mkdir()
+    calls = tmp_path / "psql-calls"
+    (bin_ / "psql").write_text(f'#!/bin/sh\necho call >> "{calls}"\nexit 0\n')
+    (bin_ / "psql").chmod(0o755)
+    gh_env = tmp_path / "github_env"
+    gh_env.write_text("")
+    values = {"secrets.SUPABASE_DB_URL": secret, "github.event.inputs.mode": mode, "github.run_id": "1"}
+    sub = lambda t: _re.sub(r"\$\{\{\s*([^}]+?)\s*\}\}", lambda m: values.get(m.group(1), ""), t)
+    log, failed = [], False
+    for s in job_steps():
+        if "run" not in s:
+            continue
+        cond = s.get("if", "success()")
+        if failed and "always()" not in cond:
+            log.append(("skipped", s["name"], ""))
+            continue
+        if not failed and "scheduler-backup" in cond and mode != "scheduler-backup":
+            continue
+        env = {k: v for k, v in os.environ.items() if k not in ("SUPABASE_DB_URL", "MODELROOM_ODDS_DB_URL", "PROJECT_DB_URL",
+                                                               "SCHEDCFG_EXPECT_REF", "GITHUB_ACTIONS")}
+        env.update({"PATH": f"{bin_}:{env['PATH']}", "GITHUB_ENV": str(gh_env), "RUNNER_TEMP": str(tmp_path)})
+        for line in gh_env.read_text().splitlines():
+            if "=" in line:
+                k, _, v = line.partition("=")
+                env[k] = v
+        env.update({k: sub(str(v)) for k, v in (s.get("env") or {}).items()})
+        r = subprocess.run(["bash", "-e", "-c", sub(s["run"])], cwd=ROOT, env=env, text=True, capture_output=True, timeout=120)
+        log.append(("ok" if r.returncode == 0 else "failed", s["name"], r.stdout + r.stderr))
+        failed = failed or r.returncode != 0
+    n = len(calls.read_text().splitlines()) if calls.exists() else 0
+    return log, n
+
+
+@pytest.mark.parametrize("secret", [
+    f"postgresql://postgres:{SECRET}@db.{OTHER}.supabase.co:5432/postgres",                       # another project
+    f"postgresql://postgres.{OTHER}:{SECRET}@aws-0-us-east-2.pooler.supabase.com:5432/postgres",   # another, via pooler
+    f"postgresql://postgres:{SECRET}@db.{TEST_REF}.supabase.co.attacker.net:5432/postgres",       # lookalike host
+    f"postgresql://postgres:{SECRET}@localhost:5432/postgres",                                     # not Supabase
+    "",                                                                                            # secret missing
+])
+@pytest.mark.parametrize("mode", ["scheduler-check", "scheduler-lease", "scheduler-uninstall"])
+def test_a_wrong_or_unknown_project_stops_the_job_before_any_database_query(tmp_path, secret, mode):
+    log, psql_calls = run_job(tmp_path, secret, mode)
+    assert log[0][:2] == ("failed", GUARD), log
+    assert "refusing" in log[0][2]
+    assert psql_calls == 0                                                 # not one connection attempt
+    assert ("skipped", CONNECT, "") in log
+    assert all(status == "skipped" for status, _, _ in log[1:]), log       # nothing else ran
+    out = "".join(o for _, _, o in log)
+    assert SECRET not in out and "attacker" not in out and "localhost" not in out
+
+
+def test_the_test_project_passes_the_guard_and_only_then_connects(tmp_path):
+    log, psql_calls = run_job(tmp_path, f"postgresql://postgres:{SECRET}@db.{TEST_REF}.supabase.co:5432/postgres")
+    assert log[0] == ("ok", GUARD, f"project ref: {TEST_REF}\nproject ref: OK (expected {TEST_REF})\n")
+    assert log[1][1] == CONNECT and log[1][0] == "ok"
+    assert psql_calls > 0                                                  # connections start only after the guard
+    assert SECRET not in "".join(o for _, _, o in log[:1])

@@ -93,6 +93,15 @@ jobs:
           sparse-checkout: |
             scripts
             supabase/test-only
+      # Project-ref guard (2026-12-16): before any database connection, the raw SUPABASE_DB_URL must point at the TEST
+      # Supabase project. Prints the project ref only (scripts/supabase_project_ref.py), never the address. If it
+      # fails, every later step that connects is skipped; scheduler-config.sh checks again in every mode.
+      - name: Check this is the TEST Supabase project (prints the ref only)
+        env:
+          PROJECT_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SCHEDCFG_EXPECT_REF: vrkulxnmjhunvftdcexa
+        run: python3 scripts/supabase_project_ref.py --expect "$SCHEDCFG_EXPECT_REF"
+
       - name: Connect to the TEST project (nothing printed)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
