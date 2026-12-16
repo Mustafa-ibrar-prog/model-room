@@ -28,7 +28,9 @@ def test_scheduler_modes_are_offered_with_a_two_value_branch_choice():
     _, on = load()
     inputs = on["workflow_dispatch"]["inputs"]
     assert inputs["mode"]["options"] == ["force", "plan", "scheduler-check", "scheduler-backup", "scheduler-install",
-                                         "scheduler-ref", "scheduler-uninstall"]
+                                         "scheduler-ref", "scheduler-uninstall",
+                                         # lease heartbeat (2026-12-15, test_scheduler_lease.py)
+                                         "scheduler-lease-install", "scheduler-lease", "scheduler-lease-uninstall"]
     assert inputs["mode"]["default"] == "force"
     assert inputs["scheduler_ref"]["options"] == ["main", "test/pipeline"] and inputs["scheduler_ref"]["default"] == "main"
 

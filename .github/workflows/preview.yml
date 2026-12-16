@@ -38,7 +38,8 @@ on:
         required: false
         default: force
         type: choice
-        options: [force, plan, scheduler-check, scheduler-backup, scheduler-install, scheduler-ref, scheduler-uninstall]
+        options: [force, plan, scheduler-check, scheduler-backup, scheduler-install, scheduler-ref, scheduler-uninstall,
+                  scheduler-lease-install, scheduler-lease, scheduler-lease-uninstall]
       scheduler_ref:
         description: "scheduler-ref only: the branch the TEST scheduler dispatches"
         required: false
@@ -50,6 +51,25 @@ on:
         required: false
         default: manual
         type: string
+      # Lease heartbeat (TEST, 2026-12-15; supabase/test-only/lease_heartbeat). The TEST scheduler fills `lease` with a
+      # per-dispatch token only when its lease_heartbeat setting is on and it dispatches a branch other than main.
+      lease:
+        description: "set by the TEST scheduler only (per-dispatch lease token); leave empty"
+        required: false
+        default: ""
+        type: string
+      lease_heartbeat:
+        description: "scheduler-lease only: switch the TEST lease heartbeat on or off"
+        required: false
+        default: "off"
+        type: choice
+        options: ["off", "on"]
+      backup_expect:
+        description: "scheduler-backup only: the live dispatch_refresh() version the backup must match"
+        required: false
+        default: original
+        type: choice
+        options: [original, installed, lease]
 
 permissions:
   contents: write
@@ -83,6 +103,7 @@ jobs:
         env:
           MODE: ${{ github.event.inputs.mode }}
           REF: ${{ github.event.inputs.scheduler_ref }}
+          LEASE_STATE: ${{ github.event.inputs.lease_heartbeat }}
         run: |
           case "$MODE" in
             scheduler-check)     bash scripts/scheduler-config.sh check ;;
@@ -92,6 +113,9 @@ jobs:
             scheduler-install)   bash scripts/scheduler-config.sh install ;;
             scheduler-ref)       bash scripts/scheduler-config.sh ref "$REF" ;;
             scheduler-uninstall) bash scripts/scheduler-config.sh uninstall ;;
+            scheduler-lease-install)   bash scripts/scheduler-config.sh lease-install ;;
+            scheduler-lease)           bash scripts/scheduler-config.sh lease "$LEASE_STATE" ;;
+            scheduler-lease-uninstall) bash scripts/scheduler-config.sh lease-uninstall ;;
           esac
       - name: Keep the backup of the live functions
         id: upload
@@ -116,12 +140,13 @@ jobs:
         env:
           ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
           ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          EXPECT: ${{ github.event.inputs.backup_expect || 'original' }}
         run: |
           echo "artifact: scheduler-backup-${{ github.run_id }} | id ${ARTIFACT_ID:-?} | digest ${ARTIFACT_DIGEST:-?}"
           d=$(find "$RUNNER_TEMP/backup-verify" -name SHA256SUMS -printf '%h\n' | head -1)
           [ -n "$d" ] || { echo "::error::the downloaded artifact has no backup"; exit 1; }
           diff -r "$d" "$RUNNER_TEMP/scheduler-backup/$(basename "$d")" && echo "downloaded copy is identical to the saved files"
-          bash scripts/scheduler-config.sh verify-backup "$d"
+          bash scripts/scheduler-config.sh verify-backup "$d" "$EXPECT"
 
   plan:
     if: ${{ !startsWith(github.event.inputs.mode || '', 'scheduler-') }}
@@ -286,6 +311,19 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: bash scripts/odds-store-connect.sh
+
+      # Lease heartbeat (TEST, 2026-12-15; supabase/test-only/lease_heartbeat, scripts/scheduler-heartbeat.sh). A run
+      # the TEST scheduler started with a lease token keeps THAT dispatch's 15-minute lease alive while it refreshes,
+      # so no second run is started halfway through. Claim refused, no token, or no database: nothing happens and the
+      # refresh goes on exactly as before. Never fails the refresh; stopped by the step before the scheduler report.
+      - name: Keep the scheduler lease while this refresh runs
+        if: steps.plan.outputs.data == 'yes' && github.event_name == 'workflow_dispatch' && github.event.inputs.trigger == 'supabase' && github.event.inputs.lease != ''
+        continue-on-error: true
+        env:
+          LEASE_TOKEN: ${{ github.event.inputs.lease }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: bash scripts/scheduler-heartbeat.sh start
 
       - name: Download, validate and project
         id: data
@@ -577,6 +615,15 @@ jobs:
           path: ${{ runner.temp }}/unpublished-*.bundle
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Stop the scheduler lease heartbeat
+        if: always()
+        continue-on-error: true
+        env:
+          LEASE_TOKEN: ${{ github.event.inputs.lease }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: bash scripts/scheduler-heartbeat.sh stop
 
       # When the next slot opens, from the refresh log this run just wrote. A slot that failed is still due, so the
       # planner asks for a retry in 10 minutes while its window is open.
