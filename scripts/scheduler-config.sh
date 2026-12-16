@@ -9,9 +9,16 @@
 #   bash scripts/scheduler-config.sh uninstall             uninstall.sql (the original function, byte for byte)
 #   bash scripts/scheduler-config.sh backup                read-only: save the backup below and nothing else
 #                                                          (refused unless test_account_controls is 'on')
-#   bash scripts/scheduler-config.sh verify-backup <dir>   read-only: check a saved backup's SHA256SUMS and that its
+#   bash scripts/scheduler-config.sh verify-backup <dir> [original|installed|lease]
+#                                                          read-only: check a saved backup's SHA256SUMS and that its
 #                                                          dispatch_refresh() body matches the live function and the
-#                                                          20261113 original
+#                                                          expected version (default: the 20261113 original)
+#
+# Lease heartbeat (2026-12-15, supabase/test-only/lease_heartbeat; needs install above in place):
+#   bash scripts/scheduler-config.sh lease-install         lease_heartbeat/install.sql (setting stays off)
+#   bash scripts/scheduler-config.sh lease on|off          lease_heartbeat/set_lease.sql (off = first rollback step)
+#   bash scripts/scheduler-config.sh lease-uninstall       lease_heartbeat/uninstall.sql (back to the installed version,
+#                                                          7ee37d95, byte for byte; the branch setting is kept)
 #
 # Connection: $MODELROOM_ODDS_DB_URL (set by scripts/odds-store-connect.sh), else $SUPABASE_DB_URL. Never printed.
 # Before any change the live state is saved to $SCHEDCFG_BACKUP_DIR (default $RUNNER_TEMP/scheduler-backup):
@@ -20,15 +27,17 @@
 # Each change runs as ONE transaction, so a failure or a dropped connection leaves everything as it was.
 set -euo pipefail
 
-MODE="${1:?mode: check | install | ref <branch> | uninstall | backup | verify-backup <dir>}"
+MODE="${1:?mode: check | install | ref <branch> | uninstall | backup | verify-backup <dir> [version] | lease-install | lease on|off | lease-uninstall}"
 REF="${2:-}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)/supabase/test-only/scheduler_ref"
+LHERE="$(cd "$(dirname "$0")/.." && pwd)/supabase/test-only/lease_heartbeat"
 URL="${MODELROOM_ODDS_DB_URL:-${SUPABASE_DB_URL:-}}"
 [ -n "$URL" ] || { echo "::error::no database URL (MODELROOM_ODDS_DB_URL / SUPABASE_DB_URL)"; exit 2; }
 [ -z "${GITHUB_ACTIONS:-}" ] || echo "::add-mask::$URL"
 BK="${SCHEDCFG_BACKUP_DIR:-${RUNNER_TEMP:-/tmp}/scheduler-backup}/$(date -u +%Y%m%dT%H%M%SZ)-$MODE"
 ORIG=bc43bf62833713201a77a683fb09ab0e
 NEW=7ee37d95aec3b758eda1cdd139dce7c5
+LEASE=0001fc73647d309a0a91eba6a584dd9e
 
 # Every read goes through q(), always in a read-only transaction (the database refuses any write). Changes are
 # made only by apply(), with the reviewed SQL files.
@@ -46,16 +55,19 @@ select json_build_object(
   'session_user', session_user::text,
   'function_owner', (select pg_get_userbyid(proowner) from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()')),
   'can_replace_function', (select pg_has_role(current_user, proowner, 'USAGE') from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()')),
-  'can_create_in_scheduler', has_schema_privilege(current_user, 'scheduler', 'CREATE'))
+  'can_create_in_scheduler', has_schema_privilege(current_user, 'scheduler', 'CREATE'),
+  'lease_table_exists', to_regclass('scheduler.lease') is not null,
+  'lease_heartbeat_setting', (select value from private.app_settings where key = 'lease_heartbeat'))
 SQL
 }
 
 describe() {
   python3 -c '
 import json, sys
-d = json.loads(sys.argv[1]); o, n = sys.argv[2], sys.argv[3]
-v = {o: "original (20261113 migration)", n: "installed (branch from the refresh_ref setting)"}.get(d["dispatch_refresh_md5"], "UNKNOWN")
-ref = (d["refresh_ref_setting"] or "main") if d["dispatch_refresh_md5"] == n else "main (hardcoded)"
+d = json.loads(sys.argv[1]); o, n, l = sys.argv[2], sys.argv[3], sys.argv[4]
+v = {o: "original (20261113 migration)", n: "installed (branch from the refresh_ref setting)",
+     l: "installed + lease heartbeat (branch from the refresh_ref setting)"}.get(d["dispatch_refresh_md5"], "UNKNOWN")
+ref = (d["refresh_ref_setting"] or "main") if d["dispatch_refresh_md5"] in (n, l) else "main (hardcoded)"
 row, fn, on = d["refresh_ref_setting"], d["dispatch_ref_exists"], d["refresh_scheduler"]
 print(f"dispatch_refresh: {v} | dispatches ask for: {ref} | refresh_ref row: {row} | dispatch_ref(): {fn} | scheduler: {on}")
 tac, cu, su = d["test_account_controls"], d["current_user"], d["session_user"]
@@ -63,7 +75,12 @@ own, rep, crt = d["function_owner"], d["can_replace_function"], d["can_create_in
 db = "TEST database" if tac == "on" else "NOT the TEST database: install and switching are refused"
 print(f"  database: test_account_controls={tac} ({db}) | current_user={cu} session_user={su}"
       f" | dispatch_refresh owner={own} | can replace it: {rep} | can create in scheduler: {crt}")
-' "$1" "$ORIG" "$NEW"
+lt = bool(d.get("lease_table_exists"))
+if d["dispatch_refresh_md5"] == l or lt:
+    lh = d.get("lease_heartbeat_setting") or "off"
+    sends = lh == "on" and d["dispatch_refresh_md5"] == l and lt and ref.split()[0] != "main"
+    print(f"  lease heartbeat: setting={lh} | lease table: {lt} | dispatches carry a lease token: {bool(sends)}")
+' "$1" "$ORIG" "$NEW" "$LEASE"
 }
 
 backup() {
@@ -76,15 +93,21 @@ backup() {
   echo "backup of the live state: $BK ($(wc -l < "$BK/scheduler_functions.sql") lines of function definitions)"
 }
 
-verify_backup() {  # verify_backup <dir>: read-only; exit 1 on any mismatch
-  local d="$1" live
+verify_backup() {  # verify_backup <dir> [original|installed|lease]: read-only; exit 1 on any mismatch
+  local d="$1" want="${2:-original}" exp label live
+  case "$want" in
+    original)  exp=$ORIG;  label="20261113 original" ;;
+    installed) exp=$NEW;   label="installed (scheduler_ref)" ;;
+    lease)     exp=$LEASE; label="installed + lease heartbeat" ;;
+    *) echo "::error::verify-backup: expected version must be original, installed or lease"; return 2 ;;
+  esac
   [ -f "$d/SHA256SUMS" ] || { echo "::error::no SHA256SUMS in $d"; return 1; }
   if (cd "$d" && sha256sum --quiet -c SHA256SUMS); then echo "checksums: OK ($(wc -l < "$d/SHA256SUMS") files)"
   else echo "::error::checksums: FAILED"; return 1; fi
   live=$(q -c "select md5(prosrc) from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()')")
-  python3 - "$d" "$live" "$ORIG" <<'PY'
+  python3 - "$d" "$live" "$exp" "$label" <<'PY'
 import hashlib, json, re, sys
-d, live, orig = sys.argv[1:4]
+d, live, orig, label = sys.argv[1:5]
 sql = open(f"{d}/scheduler_functions.sql").read()
 i = sql.find("CREATE OR REPLACE FUNCTION scheduler.dispatch_refresh()")
 m = re.compile(r"\nAS (\$[A-Za-z_]*\$)(.*?)\1", re.S).search(sql, i) if i >= 0 else None
@@ -92,16 +115,17 @@ if not m:
     print("::error::fingerprint: scheduler.dispatch_refresh() not found in the backup"); sys.exit(1)
 saved = hashlib.md5(m.group(2).encode()).hexdigest()
 recorded = json.load(open(f"{d}/state.json"))["dispatch_refresh_md5"]
-print(f"fingerprint: backup {saved} | recorded at backup time {recorded} | live now {live} | 20261113 original {orig}")
+print(f"fingerprint: backup {saved} | recorded at backup time {recorded} | live now {live} | {label} {orig}")
 if not (saved == recorded == live == orig):
-    print("::error::fingerprint: MISMATCH (the backup is not of the live original function)"); sys.exit(1)
-print("fingerprint: OK (backup = live = 20261113 original)")
+    print(f"::error::fingerprint: MISMATCH (the backup is not of the live {label} function)"); sys.exit(1)
+print(f"fingerprint: OK (backup = live = {label})")
 PY
 }
 
 apply() {  # apply <file> [psql -v args]: one transaction, all or nothing
-  local f="$1"; shift
-  (cd "$HERE" && PGCONNECT_TIMEOUT=10 psql "$URL" --single-transaction -v ON_ERROR_STOP=1 -q "$@" -f "$f")
+  local f="$1" dir="$HERE"; shift
+  case "$f" in lease/*) dir="$LHERE"; f="${f#lease/}" ;; esac
+  (cd "$dir" && PGCONNECT_TIMEOUT=10 psql "$URL" --single-transaction -v ON_ERROR_STOP=1 -q "$@" -f "$f")
 }
 
 before=$(state); echo "before: $(describe "$before")"
@@ -112,11 +136,15 @@ case "$MODE" in
              backup; echo "backup only: nothing installed, uninstalled or switched"; exit 0 ;;
   verify-backup) python3 -c 'import json,sys; sys.exit(0 if json.loads(sys.argv[1])["test_account_controls"] == "on" else 1)' "$before" \
                || { echo "::error::test_account_controls is not on: not the Model Room TEST database, refused"; exit 3; }
-             verify_backup "${REF:?verify-backup needs the backup folder}"; exit $? ;;
+             verify_backup "${REF:?verify-backup needs the backup folder}" "${3:-original}"; exit $? ;;
   install)   backup; apply install.sql ;;
   ref)       case "$REF" in main|test/pipeline) ;; *) echo "::error::ref must be main or test/pipeline"; exit 2;; esac
              backup; apply set_ref.sql -v ref="$REF" ;;
   uninstall) backup; apply uninstall.sql ;;
+  lease-install)   backup; apply lease/install.sql ;;
+  lease)     case "$REF" in on|off) ;; *) echo "::error::lease must be on or off"; exit 2;; esac
+             backup; apply lease/set_lease.sql -v state="$REF" ;;
+  lease-uninstall) backup; apply lease/uninstall.sql ;;
   *) echo "::error::unknown mode $MODE"; exit 2 ;;
 esac
 after=$(state); echo "after:  $(describe "$after")"

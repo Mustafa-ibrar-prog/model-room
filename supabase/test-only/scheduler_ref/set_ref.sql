@@ -5,6 +5,7 @@
 -- Known versions of scheduler.dispatch_refresh() (md5 of its body, pg_proc.prosrc):
 --   original   bc43bf62833713201a77a683fb09ab0e  supabase/migrations/20261113000100_scheduler_wake.sql
 --   installed  7ee37d95aec3b758eda1cdd139dce7c5  the same body with 'main' replaced by scheduler.dispatch_ref()
+--   lease      0001fc73647d309a0a91eba6a584dd9e  lease_heartbeat/install.sql (installed + per-dispatch lease token)
 --
 -- set_ref: choose the branch the TEST scheduler dispatches. psql variable :ref must be main or test/pipeline.
 -- Requires install.sql to be in place. Rolling back = running this again with ref=main.
@@ -27,7 +28,7 @@ declare h text; sd boolean; cfg text[];
 begin
   select md5(prosrc), prosecdef, proconfig into h, sd, cfg from pg_proc where oid = to_regprocedure('scheduler.dispatch_refresh()');
   if h is null then raise exception 'scheduler.dispatch_refresh() does not exist: refusing to change the branch (install.sql is not in place)'; end if;
-  if h not in ('7ee37d95aec3b758eda1cdd139dce7c5') then
+  if h not in ('7ee37d95aec3b758eda1cdd139dce7c5', '0001fc73647d309a0a91eba6a584dd9e') then  -- installed, or installed + lease heartbeat
     raise exception 'scheduler.dispatch_refresh() is not a version this script knows (md5 %): refusing to change the branch (install.sql is not in place)', h;
   end if;
   if not sd or cfg is distinct from array['search_path=""'] then
