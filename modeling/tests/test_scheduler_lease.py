@@ -1022,3 +1022,61 @@ def test_the_parser_matches_postgresql_function_definition_output(db_on, tmp_pat
     got, tag = parsed_md5(text)
     assert (got, tag) == (LEASE, "$function$")
     assert "fingerprint: OK" in cfg(db_on, tmp_path, "verify-backup", str(bk), "lease").stdout
+
+
+# ---------------------------------------------------------------- scheduler-check: lease security (2026-12-16)
+@needs_pg
+def test_check_reports_lease_security_all_pass(db, tmp_path):
+    before = live(db)
+    r = cfg(db, tmp_path, "check")
+    out = r.stdout
+    assert "lease security (read-only; intended privileged role = the owner, postgres):" in out
+    for line in ("PASS  RLS on scheduler.lease: enabled=True, policies=0",
+                 "PASS  table privileges: owner only",
+                 "PASS  PUBLIC on scheduler.lease: no privileges",
+                 "PASS  anon on scheduler.lease: no access", "PASS  anon EXECUTE on the lease functions: none",
+                 "PASS  authenticated on scheduler.lease: no access", "PASS  authenticated EXECUTE on the lease functions: none",
+                 "PASS  owner_reader on scheduler.lease: no access", "PASS  owner_reader EXECUTE on the lease functions: none",
+                 "PASS  lease functions present: claim_lease, release_lease, renew_lease",
+                 "PASS  claim_lease EXECUTE: owner postgres; granted to postgres",
+                 "PASS  renew_lease SECURITY DEFINER, empty search_path: definer=True, config=['search_path=\"\"']",
+                 "lease security: all checks passed"):
+        assert line in out, line
+    assert "FAIL" not in out
+    assert live(db) == before                                              # read-only
+
+
+@needs_pg
+def test_check_without_the_lease_has_nothing_to_check(db_installed_only, tmp_path):
+    r = cfg(db_installed_only, tmp_path, "check")
+    assert "lease security: the lease heartbeat is not installed (nothing to check)" in r.stdout
+
+
+@needs_pg
+@pytest.mark.parametrize("tamper, fail", [
+    ("alter table scheduler.lease disable row level security", "RLS on scheduler.lease"),
+    ("grant select on scheduler.lease to owner_reader", "owner_reader on scheduler.lease"),
+    ("grant select on scheduler.lease to public", "PUBLIC on scheduler.lease"),
+    ("grant select (token) on scheduler.lease to authenticated", "table privileges"),
+    ("grant update on scheduler.lease to anon", "anon on scheduler.lease"),
+    ("grant execute on function scheduler.renew_lease(uuid, bigint, integer) to anon", "anon EXECUTE on the lease functions"),
+    ("grant execute on function scheduler.claim_lease(uuid, bigint, integer) to public", "claim_lease EXECUTE"),
+    ("grant execute on function scheduler.release_lease(uuid, bigint, integer) to owner_reader", "owner_reader EXECUTE on the lease functions"),
+    ("alter function scheduler.claim_lease(uuid, bigint, integer) set search_path = public", "claim_lease SECURITY DEFINER, empty search_path"),
+    ("alter function scheduler.release_lease(uuid, bigint, integer) security invoker", "release_lease SECURITY DEFINER, empty search_path"),
+    ("drop function scheduler.release_lease(uuid, bigint, integer)", "lease functions present"),
+    ("grant execute on function scheduler.renew_lease(uuid, bigint, integer) to {extra}", "renew_lease EXECUTE"),
+])
+def test_check_fails_on_any_weakened_lease_security(db, tmp_path, tamper, fail):
+    extra = "lease_extra_" + uuid.uuid4().hex[:8]                         # roles are server-wide: unique, removed after
+    if "{extra}" in tamper:
+        sql(db, f"create role {extra}")
+    sql(db, tamper.format(extra=extra))
+    before = live(db)
+    r = cfg(db, tmp_path, "check", check=False)
+    assert r.returncode == 1
+    assert f"FAIL  {fail}" in r.stdout, r.stdout
+    assert "::error::lease security: FAILED:" in r.stdout
+    assert live(db) == before                                              # the check reports, never repairs
+    if "{extra}" in tamper:
+        sql(db, f"drop owned by {extra}; drop role {extra}")

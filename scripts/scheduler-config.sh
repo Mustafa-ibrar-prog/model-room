@@ -3,7 +3,8 @@
 # branch (mode scheduler-check / scheduler-install / scheduler-ref / scheduler-uninstall), or locally against a
 # scratch database in tests.
 #
-#   bash scripts/scheduler-config.sh check                 read-only: which version is live, which branch it asks for
+#   bash scripts/scheduler-config.sh check                 read-only: which version is live, which branch it asks for,
+#                                                          and the lease heartbeat's security (RLS, privileges, definer)
 #   bash scripts/scheduler-config.sh install               supabase/test-only/scheduler_ref/install.sql
 #   bash scripts/scheduler-config.sh ref main|test/pipeline   set_ref.sql
 #   bash scripts/scheduler-config.sh uninstall             uninstall.sql (the original function, byte for byte)
@@ -122,6 +123,75 @@ print(f"fingerprint: OK (backup = live = {label})")
 PY
 }
 
+# Read-only security check of the lease heartbeat objects (2026-12-16). Catalog queries only, in a read-only
+# transaction like every other read here. Exit 1 (with ::error:: lines) if any check fails; nothing to check (and
+# exit 0) when the lease heartbeat is not installed. The intended privileged role is the objects' owner.
+lease_security() {
+  local js
+  js=$(q <<'SQL'
+select case when to_regclass('scheduler.lease') is null then 'null'::json else json_build_object(
+  'table_owner', (select pg_get_userbyid(relowner) from pg_class where oid = to_regclass('scheduler.lease')),
+  'rls', (select relrowsecurity from pg_class where oid = to_regclass('scheduler.lease')),
+  'policies', (select count(*) from pg_policy where polrelid = to_regclass('scheduler.lease')),
+  'table_grants', (select coalesce(json_agg(json_build_object(
+        'grantee', case when a.grantee = 0 then 'PUBLIC' else pg_get_userbyid(a.grantee) end, 'privilege', a.privilege_type)), '[]'::json)
+      from pg_class c, aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a where c.oid = to_regclass('scheduler.lease')),
+  'column_grants', (select count(*) from pg_attribute where attrelid = to_regclass('scheduler.lease') and attacl is not null),
+  'functions', (select coalesce(json_agg(json_build_object(
+        'name', p.proname, 'owner', pg_get_userbyid(p.proowner), 'security_definer', p.prosecdef, 'config', p.proconfig,
+        'execute', (select coalesce(json_agg(case when a.grantee = 0 then 'PUBLIC' else pg_get_userbyid(a.grantee) end), '[]'::json)
+                      from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a where a.privilege_type = 'EXECUTE'))
+        order by p.proname), '[]'::json)
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'scheduler' and p.proname in ('claim_lease', 'renew_lease', 'release_lease')),
+  'effective', (select coalesce(json_object_agg(r.rolname, json_build_object(
+        'table', has_table_privilege(r.oid, to_regclass('scheduler.lease'), 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER'),
+        'execute', exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                            where n.nspname = 'scheduler' and p.proname in ('claim_lease', 'renew_lease', 'release_lease')
+                              and has_function_privilege(r.oid, p.oid, 'EXECUTE')))), '{}'::json)
+      from pg_roles r where r.rolname in ('anon', 'authenticated', 'owner_reader'))
+) end
+SQL
+) || { echo "::error::lease security: the catalog query failed"; return 1; }
+  python3 - "$js" <<'PY'
+import json, sys
+d = json.loads(sys.argv[1])
+if d is None:
+    print("lease security: the lease heartbeat is not installed (nothing to check)")
+    sys.exit(0)
+bad = []
+def check(ok, label, detail):
+    print(("  PASS  " if ok else "  FAIL  ") + label + ": " + detail)
+    if not ok:
+        bad.append(label)
+owner = d["table_owner"]
+print(f"lease security (read-only; intended privileged role = the owner, {owner}):")
+check(d["rls"] is True, "RLS on scheduler.lease", f"enabled={d['rls']}, policies={d['policies']}")
+others = sorted({g["grantee"] for g in d["table_grants"]} - {owner})
+check(not others and d["column_grants"] == 0, "table privileges",
+      "owner only" if not others and d["column_grants"] == 0 else f"also granted to {', '.join(others) or '-'}; column grants {d['column_grants']}")
+check("PUBLIC" not in others, "PUBLIC on scheduler.lease", "no privileges" if "PUBLIC" not in others else "HAS privileges")
+for role in ("anon", "authenticated", "owner_reader"):
+    e = d["effective"].get(role)
+    if e is None:
+        print(f"  n/a   {role}: role does not exist")
+        continue
+    check(not e["table"], f"{role} on scheduler.lease", "no access" if not e["table"] else "HAS access")
+    check(not e["execute"], f"{role} EXECUTE on the lease functions", "none" if not e["execute"] else "HAS EXECUTE")
+names = [f["name"] for f in d["functions"]]
+check(names == ["claim_lease", "release_lease", "renew_lease"], "lease functions present", ", ".join(names) or "none")
+for f in d["functions"]:
+    ex = sorted(set(f["execute"]))
+    check(ex == [owner] and f["owner"] == owner, f"{f['name']} EXECUTE", f"owner {f['owner']}; granted to {', '.join(ex) or 'nobody'}")
+    check(f["security_definer"] is True and f["config"] == ['search_path=""'], f"{f['name']} SECURITY DEFINER, empty search_path",
+          f"definer={f['security_definer']}, config={f['config']}")
+if bad:
+    print("::error::lease security: FAILED: " + "; ".join(bad))
+    sys.exit(1)
+print("lease security: all checks passed")
+PY
+}
+
 apply() {  # apply <file> [psql -v args]: one transaction, all or nothing
   local f="$1" dir="$HERE"; shift
   case "$f" in lease/*) dir="$LHERE"; f="${f#lease/}" ;; esac
@@ -130,7 +200,7 @@ apply() {  # apply <file> [psql -v args]: one transaction, all or nothing
 
 before=$(state); echo "before: $(describe "$before")"
 case "$MODE" in
-  check) exit 0 ;;
+  check) lease_security; exit $? ;;
   backup)    python3 -c 'import json,sys; sys.exit(0 if json.loads(sys.argv[1])["test_account_controls"] == "on" else 1)' "$before" \
                || { echo "::error::test_account_controls is not on: not the Model Room TEST database, backup refused"; exit 3; }
              backup; echo "backup only: nothing installed, uninstalled or switched"; exit 0 ;;
