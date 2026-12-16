@@ -867,3 +867,158 @@ def test_scheduler_job_runs_the_lease_modes():
     assert ver["env"]["EXPECT"] == "${{ github.event.inputs.backup_expect || 'original' }}"
     assert 'verify-backup "$d" "$EXPECT"' in ver["run"]
     assert job["if"] == "startsWith(github.event.inputs.mode, 'scheduler-') && github.ref_name != 'main'"
+
+
+# ---------------------------------------------------------------- end-to-end backup verification (review of PR #30)
+def script_regex():
+    """The exact pattern verify_backup() in scripts/scheduler-config.sh uses to find the function body."""
+    m = re.search(r're\.compile\(r"(.+?)", re\.S\)', CFG.read_text())
+    return re.compile(m.group(1), re.S)
+
+
+def parsed_md5(text):
+    i = text.find("CREATE OR REPLACE FUNCTION scheduler.dispatch_refresh()")
+    m = script_regex().search(text, i)
+    return hashlib.md5(m.group(2).encode()).hexdigest(), m.group(1)
+
+
+def new_backup(url, tmp_path):
+    cfg(url, tmp_path, "backup")
+    return sorted((tmp_path / "backup").glob("*-backup"))[-1]
+
+
+def resum(bk):
+    subprocess.run("sha256sum scheduler_functions.sql privileges.txt state.json > SHA256SUMS", shell=True, cwd=bk, check=True)
+
+
+@needs_pg
+@pytest.mark.parametrize("version", ["installed", "lease"])
+def test_real_backup_verifies_against_its_expected_version(version, tmp_path):
+    """Steps 1-3: a real backup() of each live version, verified end to end (checksums, saved body, state, live)."""
+    name, url = build(lease=(version == "lease"))
+    try:
+        want = {"installed": NEW, "lease": LEASE}[version]
+        assert md5(url) == want
+        bk = new_backup(url, tmp_path)
+        assert json.loads((bk / "state.json").read_text())["dispatch_refresh_md5"] == want
+        copy = tmp_path / "downloaded" / bk.name
+        shutil.copytree(bk, copy)                                        # as the workflow's artifact download
+        r = cfg(url, tmp_path, "verify-backup", str(copy), version)
+        label = {"installed": "installed (scheduler_ref)", "lease": "installed + lease heartbeat"}[version]
+        assert "checksums: OK (3 files)" in r.stdout
+        assert f"fingerprint: backup {want} | recorded at backup time {want} | live now {want} | {label} {want}" in r.stdout
+        assert f"fingerprint: OK (backup = live = {label})" in r.stdout
+        # Independently of the script: the saved body is byte for byte the live prosrc.
+        assert parsed_md5((copy / "scheduler_functions.sql").read_text()) == (want, "$function$")
+        # Every other expected version is rejected for the same backup.
+        for other in {"original", "installed", "lease"} - {version}:
+            r = cfg(url, tmp_path, "verify-backup", str(copy), other, check=False)
+            assert r.returncode == 1 and "fingerprint: MISMATCH" in r.stdout, other
+        # The saved definitions replay to the identical function (the backup is a usable restore point).
+        before = live(url)
+        sql(url, "create or replace function scheduler.dispatch_refresh() returns void language plpgsql security definer set search_path = '' as $$ begin null; end $$")
+        psql(url, "--single-transaction", "-f", str(copy / "scheduler_functions.sql"))
+        assert live(url) == before
+    finally:
+        drop(name)
+
+
+@needs_pg
+@pytest.mark.parametrize("version", ["installed", "lease"])
+def test_a_corrupted_saved_definition_is_rejected(version, tmp_path):
+    """Step 4: one character changed inside the saved dispatch_refresh() body."""
+    name, url = build(lease=(version == "lease"))
+    try:
+        bk = new_backup(url, tmp_path)
+        fn = bk / "scheduler_functions.sql"
+        text = fn.read_text()
+        a = text.index("CREATE OR REPLACE FUNCTION scheduler.dispatch_refresh()")
+        b = text.index("'dispatched; waiting for the run to report'", a)
+        fn.write_text(text[:b] + text[b:].replace("dispatched;", "dispatched,", 1))
+        r = cfg(url, tmp_path, "verify-backup", str(bk), version, check=False)    # as saved: checksums catch it
+        assert r.returncode == 1 and "checksums: FAILED" in r.stdout and "fingerprint" not in r.stdout
+        resum(bk)                                                          # even with matching checksums...
+        r = cfg(url, tmp_path, "verify-backup", str(bk), version, check=False)
+        assert r.returncode == 1 and "checksums: OK" in r.stdout and "fingerprint: MISMATCH" in r.stdout
+        assert f"live now {md5(url)}" in r.stdout and re.search(r"fingerprint: backup ([0-9a-f]{32})", r.stdout).group(1) != md5(url)
+        # A truncated definition (no closing dollar quote) is rejected too, never read as a body.
+        fn.write_text(text[:text.index("$function$", a) + len("$function$")] + "\ndeclare\n")
+        resum(bk)
+        r = cfg(url, tmp_path, "verify-backup", str(bk), version, check=False)
+        assert r.returncode == 1 and "scheduler.dispatch_refresh() not found in the backup" in r.stdout
+    finally:
+        drop(name)
+
+
+@needs_pg
+def test_a_backup_of_a_different_fingerprint_is_rejected(tmp_path):
+    """Step 5: a backup of the installed version (7ee37d95) does not pass once the lease version is live, either way."""
+    name, url = build(lease=False)
+    try:
+        bk = new_backup(url, tmp_path)                                     # saved: 7ee37d95
+        apply(url, LH, "install.sql")                                      # live:  0001fc73
+        for want in ("lease", "installed"):
+            r = cfg(url, tmp_path, "verify-backup", str(bk), want, check=False)
+            assert r.returncode == 1 and "checksums: OK" in r.stdout
+            assert f"fingerprint: backup {NEW} | recorded at backup time {NEW} | live now {LEASE}" in r.stdout
+            assert "fingerprint: MISMATCH" in r.stdout
+        # A state.json edited to claim the live version (with matching checksums) is still caught by the saved body.
+        st = json.loads((bk / "state.json").read_text())
+        st["dispatch_refresh_md5"] = LEASE
+        (bk / "state.json").write_text(json.dumps(st))
+        resum(bk)
+        r = cfg(url, tmp_path, "verify-backup", str(bk), "lease", check=False)
+        assert r.returncode == 1 and f"fingerprint: backup {NEW} | recorded at backup time {LEASE} | live now {LEASE}" in r.stdout
+        # And a saved body swapped for a different function's definition is caught by its md5.
+        text = (bk / "scheduler_functions.sql").read_text()
+        live_def = sql(url, "select pg_get_functiondef('scheduler.dispatch_refresh()'::regprocedure)")
+        a = text.index("CREATE OR REPLACE FUNCTION scheduler.dispatch_refresh()")
+        e = text.index("$function$", text.index("AS $function$", a) + 13) + len("$function$")
+        (bk / "scheduler_functions.sql").write_text(text[:a] + live_def + text[e:])
+        resum(bk)
+        r = cfg(url, tmp_path, "verify-backup", str(bk), "lease")          # now genuinely a backup of the live version
+        assert "fingerprint: OK" in r.stdout
+        r = cfg(url, tmp_path, "verify-backup", str(bk), "installed", check=False)
+        assert r.returncode == 1 and "fingerprint: MISMATCH" in r.stdout
+    finally:
+        drop(name)
+
+
+@needs_pg
+def test_the_parser_matches_postgresql_function_definition_output(db_on, tmp_path):
+    """Step 6: the script's pattern against PostgreSQL 16's exact pg_get_functiondef() text."""
+    pat = script_regex()
+    assert pat.pattern == r"\nAS (\$[A-Za-z_]*\$)(.*?)\1"
+    d = sql(db_on, "select pg_get_functiondef('scheduler.dispatch_refresh()'::regprocedure)")
+    # The exact header PostgreSQL writes; the body starts right after "AS $function$" and ends at the closing tag.
+    assert d.startswith("CREATE OR REPLACE FUNCTION scheduler.dispatch_refresh()\n RETURNS void\n LANGUAGE plpgsql\n"
+                        " SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n")
+    assert d.endswith("\n$function$")
+    m = pat.search(d)
+    assert m.group(1) == "$function$"
+    assert m.group(2) == psql(db_on, "-c", "select prosrc from pg_proc where oid = 'scheduler.dispatch_refresh()'::regprocedure").stdout[:-1]
+    prosrc_md5 = md5(db_on)
+    assert hashlib.md5(m.group(2).encode()).hexdigest() == prosrc_md5 == LEASE
+    # Bodies containing $function$, $$ or other tags: PostgreSQL picks another tag ($functionx$) and the
+    # backreference still closes on the right one, so the extracted text is exactly prosrc.
+    bodies = {
+        "plain": "begin null; end",
+        "has_function_tag": "begin perform '$function$ and $$ and $x$'; end",
+        "has_functionx_too": "begin perform '$function$ $functionx$'; end",
+        "nested_quote": "begin execute $q$select 1$q$; end",
+        "ends_with_newlines": "\nbegin\n  null;\nend\n\n",
+    }
+    for i, (k, b) in enumerate(bodies.items()):
+        sql(db_on, f"create function scheduler.zz_parse_{i}() returns void language plpgsql as $outer${b}$outer$")
+        d = sql(db_on, f"select pg_get_functiondef('scheduler.zz_parse_{i}()'::regprocedure)")
+        m = pat.search(d)
+        assert m.group(2) == b, k
+        assert hashlib.md5(m.group(2).encode()).hexdigest() == sql(db_on, f"select md5(prosrc) from pg_proc where oid = 'scheduler.zz_parse_{i}()'::regprocedure"), k
+    # Inside a real backup, functions are saved in name order; the lazy match stops at dispatch_refresh's own
+    # closing tag and never runs into the next function (claim_lease sorts before it, release_lease/renew_lease after).
+    bk = new_backup(db_on, tmp_path)
+    text = (bk / "scheduler_functions.sql").read_text()
+    assert text.index("FUNCTION scheduler.claim_lease") < text.index("FUNCTION scheduler.dispatch_refresh()") < text.index("FUNCTION scheduler.renew_lease")
+    got, tag = parsed_md5(text)
+    assert (got, tag) == (LEASE, "$function$")
+    assert "fingerprint: OK" in cfg(db_on, tmp_path, "verify-backup", str(bk), "lease").stdout
