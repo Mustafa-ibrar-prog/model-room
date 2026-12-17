@@ -1,9 +1,9 @@
 {
  "last_success": {
-  "slot": "morning:2026-12-16",
+  "slot": "gamelines:2026-12-17",
   "status": "success",
-  "at": "2026-12-16T15:18:48+00:00",
-  "note": "supabase run 49826705034"
+  "at": "2026-12-17T20:34:26+00:00",
+  "note": "supabase run 50149669164"
  },
  "last_success_by_kind": {
   "manual": {
@@ -55,10 +55,10 @@
    "note": "supabase run 46042305146"
   },
   "gamelines": {
-   "slot": "gamelines:2026-12-15",
+   "slot": "gamelines:2026-12-17",
    "status": "success",
-   "at": "2026-12-15T20:10:03+00:00",
-   "note": "supabase run 49634049149"
+   "at": "2026-12-17T20:34:26+00:00",
+   "note": "supabase run 50149669164"
   }
  },
  "recent_failures": [
@@ -123,9 +123,19 @@
    "note": "supabase run 49188157888; nfl data delayed: every final game in those seasons has play-by-play  3 missing, e.g. ['2026_14_LAC_LV', '2026_14_LA_SF', '2026_14_NYG_SEA']"
   }
  ],
- "missed": [],
+ "missed": [
+  "gamelines:2026-12-16",
+  "midday:2026-12-16",
+  "afternoon:2026-12-16",
+  "morning:2026-12-17",
+  "pregame:nba:2026-12-17T00:00:00+00:00",
+  "pregame:nba:2026-12-17T00:30:00+00:00",
+  "pregame:nba:2026-12-17T01:00:00+00:00",
+  "pregame:nba:2026-12-17T01:30:00+00:00",
+  "pregame:nba:2026-12-17T02:30:00+00:00"
+ ],
  "schedule": "7:00 AM full refresh, 12:00 PM game lines, 12:30 PM full refresh, 4:00 PM full refresh PT; NFL kickoff \u2212 90 min; every game \u2212 60 min",
- "expected_success_since": "2026-12-16T00:00:00+00:00",
- "next_check": "2026-12-16T19:18:48+00:00",
+ "expected_success_since": "2026-12-17T15:00:00+00:00",
+ "next_check": "2026-12-17T20:44:26+00:00",
  "triggers": "Supabase wakes a run only when a slot is due (pg_cron checks every 5 min inside Postgres); GitHub's own schedule every 6 hours is the backup"
 }
