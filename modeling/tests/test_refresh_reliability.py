@@ -535,6 +535,9 @@ case "$mode" in
   fail)     echo "{\"$cmd\":\"complete line\"}" >> "$L/tracked.jsonl"; exit 1 ;;
   hang)     printf '{"%s":"half a li' "$cmd" >> "$L/tracked.jsonl"; echo partial > "$L/new_$cmd.jsonl"; sleep 60 ;;
   stubborn) trap '' TERM; printf '{"%s":"half' "$cmd" >> "$L/tracked.jsonl"; sleep 60 ;;
+  malformed) echo '{"broken": ' >> "$L/tracked.jsonl" ;;
+  nonewline) printf '{"whole":"but no newline"}' > "$L/new_$cmd.jsonl" ;;
+  fail_partial) echo "{\"$cmd\":\"complete line\"}" >> "$L/tracked.jsonl"; printf '{"half' >> "$L/tracked.jsonl"; exit 1 ;;
 esac
 '''
 
@@ -652,3 +655,160 @@ def test_step_cancelled_by_the_runner_publishes_nothing(step_repo):
     for name in ("Privacy scan of the decision lines about to be published", "Publish Gemini decisions to the preview branch"):
         st = next(s for s in steps if s.get("name") == name)
         assert "steps.gemini.outcome == 'success'" in st["if"] and "always()" not in st["if"]
+
+
+# ======================================================================== review fix C: truncated responses
+def _truncating_server(monkeypatch, plan):
+    """A real HTTP/1.1 server on 127.0.0.1. plan: list of 'ok' | 'short' (Content-Length, body cut off) |
+    'chunked_short' (chunked, body cut off) | 'garbage' (complete, not JSON), one per request (the last repeats)."""
+    served = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            mode = plan[min(len(served), len(plan) - 1)]
+            served.append(mode)
+            ans = json.dumps({"evaluations": [{"o": "o1", "decision": "pass", "side": "over", "quality": "low", "reason": "x"}]})
+            body = json.dumps({"candidates": [{"content": {"parts": [{"text": ans}]}}], "usageMetadata": {"candidatesTokenCount": 2}}).encode()
+            if mode == "garbage":
+                body = b"<html>proxy error</html>"
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Connection", "close")
+            if mode == "chunked_short":
+                self.send_header("Transfer-Encoding", "chunked")
+                self.end_headers()
+                self.wfile.write(f"{len(body):x}\r\n".encode() + body[:20])
+            else:
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body[:20] if mode == "short" else body)
+            self.wfile.flush()
+            self.close_connection = True
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    for k in ("http_proxy", "HTTP_PROXY", "all_proxy", "ALL_PROXY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("MODELROOM_GEMINI_DEADLINE", raising=False)
+    monkeypatch.setattr(client, "BASE", f"http://127.0.0.1:{srv.server_address[1]}/v1beta")
+    return srv, served
+
+
+@pytest.mark.parametrize("mode, exc", [("short", "JSONDecodeError"), ("chunked_short", "IncompleteRead"), ("garbage", "JSONDecodeError")])
+def test_a_truncated_or_garbled_response_is_an_ordinary_failed_request(monkeypatch, capsys, mode, exc):
+    srv, served = _truncating_server(monkeypatch, [mode])
+    try:
+        o = client.generate_json("s", "u", {"type": "object"})            # used to raise and stop the whole run
+    finally:
+        srv.shutdown()
+    assert not o.ok and o.reason == "error"
+    assert len(served) == len(client.models())                          # every model in the fallback was tried
+    err = capsys.readouterr().err
+    assert f"incomplete or unreadable response ({exc})" in err and "proxy error" not in err
+
+
+@pytest.mark.parametrize("first", ["short", "chunked_short"])
+def test_the_next_model_recovers_from_a_truncated_response(monkeypatch, first):
+    srv, served = _truncating_server(monkeypatch, [first, "ok"])
+    try:
+        o = client.generate_json("s", "u", {"type": "object"})
+    finally:
+        srv.shutdown()
+    assert o.ok and served == [first, "ok"] and o.json["evaluations"][0]["decision"] == "pass"
+
+
+def _raise_then(exc_seq):
+    """A fake `post` raising the given exceptions (or returning) in turn, then answering normally."""
+    calls = []
+
+    def post(model, body):
+        calls.append(model)
+        e = exc_seq[min(len(calls), len(exc_seq)) - 1] if len(calls) <= len(exc_seq) else None
+        if e is not None:
+            raise e
+        return _ok(json.loads(body["contents"][0]["parts"][0]["text"])["OPPORTUNITIES"])
+    return post, calls
+
+
+def test_decide_game_survives_a_truncated_answer_and_the_single_retry_covers_it(monkeypatch):
+    import http.client as hc
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("MODELROOM_GEMINI_DEADLINE", raising=False)
+    n = len(client.models())
+    # every model's first answer is cut off -> generate_json fails "error" -> decide_game's one retry succeeds
+    post, calls = _raise_then([hc.IncompleteRead(b"{"), json.JSONDecodeError("x", "{", 1), hc.IncompleteRead(b"")][:n])
+    orig = client.generate_json
+    monkeypatch.setattr(client, "generate_json", lambda *a, **k: orig(*a, **{**k, "post": post}))
+    r = decide.decide_game("nba", G, _cands(2), {}, [], [], NOW)
+    assert r["status"] == "ok" and r["coverage"]["evaluated"] == 8 and len(calls) == n + 1   # n failed + 1 retry
+
+
+def test_one_bad_game_cannot_stop_the_league_s_run(tmp_path, monkeypatch):
+    import http.client as hc
+    from modelroom.archive.store import LocalStore
+    from modelroom.common import ledger
+    from modelroom.common.paths import ledger_path
+    monkeypatch.setenv("MODELROOM_AI_SHADOWS", "off")
+    monkeypatch.setenv("MODELROOM_LEDGER_DIR", str(tmp_path / "ledger"))
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("MODELROOM_GEMINI_DEADLINE", raising=False)
+    store = LocalStore(tmp_path / "r2")
+    good, bad = _cands(1, "g1"), _cands(1, "g2")
+    for c in good + bad:
+        c.update(league="nba", home="AAA", away="BBB", game="BBB @ AAA", team="AAA")
+    games = [{**G, "game_id": "g1"}, {**G, "game_id": "g2", "start_time": "2026-12-19T03:00:00+00:00"}]
+    for c in bad:
+        c["start_time"] = games[1]["start_time"]
+    monkeypatch.setattr(decide, "build", lambda lg, now, reader: {"games": games, "candidates": good + bad, "players": {},
+                                                                  "research": {"items": [], "errors": [], "counts": {}}, "model_versions": {}}
+                        if lg == "nba" else {"games": [], "candidates": [], "players": {}, "research": None, "model_versions": {}})
+
+    def post(model, body):
+        pack = json.loads(body["contents"][0]["parts"][0]["text"])
+        if "7:00 PM" in pack["GAME"]["start_pt"]:                       # game 2 (03:00 UTC): its answers are always cut off
+            raise hc.IncompleteRead(b'{"cand')
+        opps = pack.get("OPPORTUNITIES")
+        return _ok(opps or [])
+    orig = client.generate_json
+    monkeypatch.setattr(client, "generate_json", lambda *a, **k: orig(*a, **{**k, "post": post}))
+    out = decide.run(("nba", "nfl"), now=NOW, store=store, reader=store)  # no exception
+    cov = out["nba"]["coverage_this_run"]
+    assert cov["failed_games"] == 1 and cov["failures"] == {"unavailable: error": 1}
+    rows = ledger.read_series(ledger_path("gemini_decisions"))
+    assert {r["event_game_id"] if "event_game_id" in r else r["game_id"] for r in rows} == {"g1"}   # g1 published, g2 not
+    assert out["nfl"]["status"] == "no games in the window"             # the run went on to the next league
+
+
+# ======================================================================== point 4: what a Python error may publish
+def test_step_publishes_complete_lines_from_a_python_error_but_never_a_partial_one(step_repo):
+    p, _ = run_step(step_repo, 60, DECIDE="fail")
+    assert p.returncode == 0 and "decisions not made this refresh (exit 1)" in p.stdout
+    assert ledger_state(step_repo)["tracked.jsonl"].endswith('{"decide":"complete line"}\n')        # whole lines kept
+    p, _ = run_step(step_repo, 60, DECIDE="fail_partial")
+    assert p.returncode == 1 and "partial or malformed ledger line" in p.stdout
+    assert ledger_state(step_repo) == PUBLISHED                         # one half line: everything from the step goes
+
+
+@pytest.mark.parametrize("mode", ["malformed", "nonewline"])
+def test_step_never_lets_a_malformed_line_through(step_repo, mode):
+    p, _ = run_step(step_repo, 60, DECIDE=mode)
+    assert p.returncode == 1 and "partial or malformed ledger line" in p.stdout
+    assert ledger_state(step_repo) == PUBLISHED
+
+
+def test_the_publishing_policy_is_written_down():
+    sh = STEP.read_text()
+    for s in ("an ordinary Python error in grade or", "COMPLETE decisions/grades written before the",
+              "stopped at the hard stop, or killed", "every unpublished ledger change this step made is discarded",
+              "a partial or malformed\n#     not whole JSON lines", "cancelled by the runner"):
+        assert s.replace("\n#     ", " ").split()[0] in sh
+    assert "partial or malformed" in sh and "COMPLETE decisions/grades" in sh

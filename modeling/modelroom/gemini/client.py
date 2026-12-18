@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -176,6 +177,13 @@ def generate_json(system: str, user: str, schema: dict, max_tokens: int = 8000, 
         except (TimeoutError, OSError):
             last = Outcome(False, model, reason="timeout", latency_s=round(time.time() - t0, 1))
             log(f"request {model}: timeout after {last.latency_s}s")
+            continue
+        except (http.client.HTTPException, ValueError) as e:
+            # 2026-12-18: a response cut off or garbled on the way (IncompleteRead, a body that is not JSON, a broken
+            # status line...) is an ordinary failed request, like a 5xx: the next model is tried, then the caller's
+            # single retry. It used to escape and stop the whole league's decisions run.
+            last = Outcome(False, model, reason="error", latency_s=round(time.time() - t0, 1))
+            log(f"request {model}: incomplete or unreadable response ({type(e).__name__}) after {last.latency_s}s")
             continue
         lat = round(time.time() - t0, 1)
         if st == 429:
