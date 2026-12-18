@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -152,14 +153,39 @@ def due(now: datetime) -> list[dict]:
     return sorted((s for s in slots(now) if s["id"] not in done), key=lambda s: s["at"])
 
 
-def next_check(now: datetime) -> tuple[datetime, str]:
+def _recently_failed(now: datetime) -> set[str]:
+    """Slots whose latest log line is a failure less than RETRY_AFTER ago (they wait out the retry delay)."""
+    last: dict[str, dict] = {}
+    for r in log_entries():
+        last[r.get("slot")] = r
+    out = set()
+    for sid, r in last.items():
+        if r.get("status") == "failed":
+            try:
+                if now - _ts(r["at"]) < RETRY_AFTER:
+                    out.add(sid)
+            except (KeyError, ValueError):
+                out.add(sid)                      # unreadable time: be conservative
+    return out
+
+
+def next_check(now: datetime, attempted: set[str] | None = None) -> tuple[datetime, str]:
     """When the scheduler should next ask whether a refresh is due, and why.
 
-    Something still due now  → a short retry, so a failed slot is tried again while its window is open.
+    Due, and not yet tried   → now (2026-12-18): a slot that opened while the reporting run was busy (attempted = the
+                               slots that run covered) and has no recent failure is picked up at the scheduler's next
+                               tick, instead of waiting RETRY_AFTER on top of the run. The dispatch side still applies
+                               its own limits (never two dispatches within 4 minutes, the lease, the 12-dispatch back-off).
+    Due, tried or failed     → a short retry (RETRY_AFTER), so a failed slot is tried again while its window is open but
+                               a slot this run could not finish is never re-dispatched in a tight loop.
     Nothing due              → the start of the next slot that has not succeeded, never more than MAX_SLEEP away.
     Earlier than `now` is never returned, so the scheduler cannot be put into a dispatch loop."""
     d = due(now)
     if d:
+        tried = set(attempted or ()) | _recently_failed(now)
+        fresh = [s for s in d if s["id"] not in tried]
+        if fresh:
+            return now, "due now: " + ",".join(s["id"] for s in fresh[:4])
         return now + RETRY_AFTER, "retry: " + ",".join(s["id"] for s in d[:4])
     done = {r["slot"] for r in log_entries() if r.get("status") == "success"}
     ahead = sorted((s for s in all_slots(now) if s["at"] > now and s["id"] not in done), key=lambda s: s["at"])
@@ -171,13 +197,20 @@ def next_check(now: datetime) -> tuple[datetime, str]:
     return now + MAX_SLEEP, f"sleeping the maximum; next slot {nxt['id']} at {nxt['at'].isoformat(timespec='minutes')}"
 
 
-def record(slot_ids: list[str], status: str, note: str | None = None, now: datetime | None = None) -> None:
+def record(slot_ids: list[str], status: str, note: str | None = None, now: datetime | None = None) -> list[str]:
+    """Append one line per slot; returns the slots written. A slot that already succeeded is never recorded as a new
+    success (2026-12-18: a queued run used to re-record a slot an earlier run had finished); failures are always kept."""
     now = now or datetime.now(UTC)
+    done = {r["slot"] for r in log_entries() if r.get("status") == "success"} if status == "success" else set()
+    wrote = []
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a") as f:
-        for s in slot_ids:
-            if s:
-                f.write(json.dumps({"slot": s, "status": status, "at": now.isoformat(timespec="seconds"), "note": note}) + "\n")
+        for s in dict.fromkeys(x for x in slot_ids if x):
+            if s in done:
+                continue
+            f.write(json.dumps({"slot": s, "status": status, "at": now.isoformat(timespec="seconds"), "note": note}) + "\n")
+            wrote.append(s)
+    return wrote
 
 
 def pending(slot_ids: list[str]) -> list[str]:
@@ -276,10 +309,15 @@ def main(argv=None) -> int:
     ap.add_argument("--slots", default="")
     ap.add_argument("--status", default="success", choices=["success", "failed"])
     ap.add_argument("--note")
+    ap.add_argument("--attempted", default="", help="next: the slots the reporting run covered (comma-separated)")
     a = ap.parse_args(argv)
     now = _ts(a.now) if a.now else datetime.now(UTC)
     if a.cmd == "record":
-        record(a.slots.split(","), a.status, a.note, now)
+        asked = [x for x in a.slots.split(",") if x]
+        wrote = record(asked, a.status, a.note, now)
+        skipped = [x for x in dict.fromkeys(asked) if x not in wrote]
+        if skipped:
+            print(f"refresh log: already done, not recorded again: {','.join(skipped)}", file=sys.stderr)
         return 0
     if a.cmd == "pending":
         left = pending(a.slots.split(","))
@@ -290,7 +328,7 @@ def main(argv=None) -> int:
                 f.write(f"pending={','.join(left)}\n")
         return 0
     if a.cmd == "next":
-        at, why = next_check(now)
+        at, why = next_check(now, {x for x in a.attempted.split(",") if x})
         print(json.dumps({"at": at.isoformat(timespec="seconds"), "reason": why}))
         gh = os.environ.get("GITHUB_OUTPUT")
         if gh:
