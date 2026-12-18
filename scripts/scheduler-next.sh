@@ -12,7 +12,8 @@ url="${MODELROOM_ODDS_DB_URL:-${SUPABASE_DB_URL:-}}"
 echo "::add-mask::$url"
 command -v psql >/dev/null || { say "psql not available; leaving the wake time alone"; exit 0; }
 
-plan=$(cd modeling && python3 modelroom/refresh_plan.py next 2>&1) || { say "could not work out the next check: $plan"; exit 0; }
+# ATTEMPTED (2026-12-18): the slots the reporting run covered; a due slot it did not cover is asked for at once.
+plan=$(cd modeling && python3 modelroom/refresh_plan.py next --attempted "${ATTEMPTED:-}" 2>&1) || { say "could not work out the next check: $plan"; exit 0; }
 at=$(printf '%s' "$plan" | python3 -c 'import json,sys; print(json.load(sys.stdin)["at"])' 2>/dev/null) || { say "unreadable plan: $plan"; exit 0; }
 why=$(printf '%s' "$plan" | python3 -c 'import json,sys; print(json.load(sys.stdin)["reason"])' 2>/dev/null)
 
