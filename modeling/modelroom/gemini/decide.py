@@ -33,6 +33,7 @@ import argparse
 import hashlib
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -52,6 +53,7 @@ REFRESH_STALE_H = 3
 MAX_CALLS_PER_RUN = int(os.environ.get("MODELROOM_AI_MAX_CALLS", "16"))
 DAILY_CAP = int(os.environ.get("MODELROOM_AI_DAILY_CALLS", "500"))
 PARALLEL = 3
+SHADOW_MIN_S = 480                 # 2026-12-18: shadow tests (3 variants per game) only with at least 8 minutes left
 VERSION = "ai-decision-4"          # 4: evidence follow-up and chunk retry (2026-11-30); 3: statistical evidence counts
 PREFIX = "v1/gemini"
 
@@ -347,6 +349,9 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
         chunks.append(cur)
     gl = [c for c in cands if c["kind"] == "game"]
     evals, notes, raws, outs, packs, all_ids, raw_by_cid = [], [], [], [], 0, {}, {}
+    cut = False                                       # the time budget ran out before every chunk was asked
+    t_game = time.time()
+    client.log(f"{league} {g['game_id']} ({v.get('name', 'live')}): {len(cands)} opportunities in {len(chunks)} request(s)")
     for part in chunks:
         ctx = part if any(c["kind"] == "game" for c in part) else gl[:1] + part        # every request sees the game model
         pack, ids = game_pack(league, g, ctx, players, research, les, now, hide)
@@ -356,6 +361,9 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
             o = client.generate_json(system, pack, schema, max_tokens=24000)          # one retry: empty, cut-off or failed answer
         outs.append(o)
         if not o.ok:
+            if o.reason == "budget":
+                cut = True
+                break
             if o.reason == "quota":
                 break
             continue
@@ -372,12 +380,14 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
     # of silently dropping it. The answer goes through the same validator.
     bare = [e["candidate_id"] for e in evals if e["decision"] == "pass" and any(x.get("decision") == "recommend" and ids_all.get(x.get("o")) == e["candidate_id"]
                                                                                   for x in raws for ids_all in [all_ids])]
-    if bare:
+    if bare and not cut:
         part = [cmap[c] for c in bare][:20]
         ctx = gl[:1] + [c for c in part if c["kind"] != "game"] if gl and all(c["kind"] != "game" for c in part) else part
         pack, ids = game_pack(league, g, ctx, players, research, les, now, hide)
         fo = client.generate_json(system + FOLLOW_UP, pack, schema, max_tokens=12000)
         outs.append(fo)
+        if not fo.ok and fo.reason == "budget":
+            cut = True                                # the follow-up never ran: the game is not finished
         if fo.ok:
             want = {c["id"] for c in part}
             raw_by_cid.update({ids[x["o"]]: x for x in (fo.json or {}).get("evaluations", []) if ids.get(x.get("o")) in want})
@@ -427,8 +437,12 @@ def decide_game(league: str, g: dict, cands: list[dict], players: dict, items: l
         d = by_kind["game_line" if c["kind"] == "game" else c["market"]]
         d["evaluated"] += not e.get("not_evaluated")
         d["recommended"] += e["decision"] == "recommend"
+    # A game the time budget cut short is NOT ok, whatever was answered: it gets no public lines, keeps its earlier
+    # decision and is asked again at the next refresh (2026-12-18). Never half a game's decisions.
+    status = "unavailable: budget" if cut else ("ok" if ok else f"unavailable: {o.reason}")
+    client.log(f"{league} {g['game_id']} ({v.get('name', 'live')}): {status} after {len(outs)} request(s), {round(time.time() - t_game, 1)}s")
     return {"league": league, "version": v.get("version", VERSION), "variant": v.get("name", "live"), "game": g, "run_at": now.isoformat(timespec="seconds"),
-            "status": "ok" if ok else f"unavailable: {o.reason}", "ai_model": ",".join(sorted({x.model for x in ok})) or None, "usage": o.usage,
+            "status": status, "ai_model": ",".join(sorted({x.model for x in ok})) or None, "usage": o.usage,
             "latency_s": round(sum(x.latency_s for x in outs), 1),
             "web_search": "on" if client.search_enabled() else "off", "candidates": cands, "players": pl, "research": research,
             "lessons": les, "evaluations": evals, "game_notes": gnotes, "information_gaps": gaps,
@@ -505,6 +519,7 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
         skipped_cap = todo[room:]
         todo = [] if stop else todo[:room]
         results: dict[str, dict] = {}
+        client.log(f"{lg}: {len(todo)} game(s) to decide, {len(by_game) - len(todo) - len(skipped_cap)} unchanged, {len(skipped_cap)} over the cap")
         if todo:
             with ThreadPoolExecutor(PARALLEL) as ex:
                 futs = {g["game_id"]: ex.submit(decide_game, lg, g, by_game[g["game_id"]], b["players"], b["research"]["items"], les, now) for g in todo}
@@ -565,9 +580,14 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
             res = ledger.append_daily(pub, now, game_rows(lg, g, r, key, put["sha256"], prior))
             summary["public_lines"] = summary.get("public_lines", 0) + res.appended
         summary["coverage_this_run"] = {**{k: v for k, v in cov.items() if k != "models"}, "models": sorted(m for m in cov["models"] if m)}
-        if not stop and os.environ.get("MODELROOM_AI_SHADOWS", "on") == "on":
+        left = client.remaining()
+        if not stop and os.environ.get("MODELROOM_AI_SHADOWS", "on") == "on" and left is not None and left < SHADOW_MIN_S:
+            summary["shadows"] = {"status": f"skipped: time budget ({int(left)}s left)"}
+            client.log(f"{lg}: shadow tests skipped ({int(left)}s left, they need {SHADOW_MIN_S}s)")
+        elif not stop and os.environ.get("MODELROOM_AI_SHADOWS", "on") == "on":
             summary["shadows"], stop = run_shadows(lg, b, results, les, now, reader, store, write, used)
             used += summary["shadows"].get("requests", 0)
+        summary["budget_cut_games"] = sum(1 for r in results.values() if r.get("status") == "unavailable: budget")
         if write:
             store.put(f"{PREFIX}/{lg}/slate.json", json.dumps(slate, sort_keys=True, separators=(",", ":"), default=str).encode())
         out[lg] = summary

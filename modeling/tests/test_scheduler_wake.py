@@ -64,7 +64,8 @@ def test_next_check_waits_for_the_next_slot(tmp_path, monkeypatch):
 def test_a_slot_still_due_asks_for_a_retry(tmp_path, monkeypatch):
     now = datetime(2026, 11, 13, 16, 0, tzinfo=UTC)  # 08:00 PT, inside the 07:00 window
     _plan(tmp_path, monkeypatch, [{"slot": "morning:2026-11-13", "status": "failed"}])
-    at, why = R.next_check(now)
+    # The run that just failed reports the slots it covered (2026-12-18): those wait the retry delay.
+    at, why = R.next_check(now, {"lines:2026-11-13", "morning:2026-11-13"})
     assert at == now + timedelta(minutes=10) and "retry" in why and "morning:2026-11-13" in why
 
 
