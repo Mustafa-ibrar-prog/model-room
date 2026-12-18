@@ -14,9 +14,18 @@ const odds = (a: number | null | undefined) => (a == null ? "–" : a > 0 ? `+${
 const time = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "2-digit" }) + " PT" : "";
 
-/** The threshold a card opens on: the books' line, else a Polymarket line, else the model's coin flip. */
-export function startK(c: PropCard): number {
+/** Which market line a card opens on first. The Parlay Builder keeps "book"; the NBA props explorer uses "polymarket". */
+export type StartPref = "book" | "polymarket";
+
+/** The threshold a card opens on: the books' line, else a Polymarket line, else the model's coin flip. With
+ *  prefer = "polymarket" (NBA props explorer, TEST) the player's own Polymarket line comes first; everything else,
+ *  including the fallback when the player has no Polymarket contract on offer, is unchanged. */
+export function startK(c: PropCard, prefer: StartPref = "book"): number {
   const has = (k: number) => c.thresholds.includes(k);
+  if (prefer === "polymarket") {
+    const k = pmStartK(c);
+    if (k !== null) return k;
+  }
   if (c.bookLine !== null && has(c.bookLine + 0.5)) return c.bookLine + 0.5;
   const pmk = c.pm.map((x) => x.line).filter(has).sort((a, b) => Math.abs(a - c.projection) - Math.abs(b - c.projection))[0];
   if (pmk !== undefined) return pmk;
@@ -27,6 +36,26 @@ export function startK(c: PropCard): number {
     if (Math.abs(p - 0.5) < Math.abs(pb - 0.5)) best = k;
   }
   return best;
+}
+
+/** This player's Polymarket line for the stat, if one is offered at a threshold the card lists: an open contract with
+ *  a two-sided price first, then any open contract, then any listed one; ties go to the line nearest the projection. */
+export function pmStartK(c: PropCard): number | null {
+  const rank = (x: PropCard["pm"][number]) => (x.status !== "open" ? 2 : x.bid !== null && x.ask !== null ? 0 : 1);
+  const best = c.pm
+    .filter((x) => c.thresholds.includes(x.line))
+    .sort((a, b) => rank(a) - rank(b) || Math.abs(a.line - c.projection) - Math.abs(b.line - c.projection) || a.line - b.line)[0];
+  return best ? best.line : null;
+}
+
+/** One plain sentence on the Polymarket price at the selected threshold, saying so clearly when there is none. */
+export function pmNote(c: PropCard, s: Selection): string {
+  const cents = (x: number | null) => (x === null ? "none" : `${Math.round(x * 100)}¢`);
+  if (c.pmFetchedAt === null) return "No Polymarket price available (live Polymarket prices aren't loaded)";
+  if (!c.pm.length) return "No Polymarket market for this player";
+  if (!s.pm) return `No Polymarket market at this threshold (Polymarket lists ${s.otherPmLines.map((x) => `${x}+`).join(", ")})`;
+  if (s.pm.implied === null) return `Polymarket has no two-sided price at this threshold (bid ${cents(s.pm.bid)}, ask ${cents(s.pm.ask)})`;
+  return `Polymarket ${pct(s.pm.implied)} (bid ${cents(s.pm.bid)} / ask ${cents(s.pm.ask)})`;
 }
 
 export function useAdd(league: League, onAdd: (l: LegOption) => void) {
@@ -104,10 +133,10 @@ export function Gap({ s }: { s: Selection }) {
 }
 
 /** One player, one stat: pick Over / Under and a threshold; every number follows the selection. */
-export function PropRow({ c, league, inSlip, onAdd, head, as = "li", addText = "Add" }: { c: PropCard; league: League; inSlip: Set<string>; onAdd: (l: LegOption) => void;
-  head?: ReactNode; as?: "li" | "div"; addText?: string }) {
+export function PropRow({ c, league, inSlip, onAdd, head, as = "li", addText = "Add", prefer = "book" }: { c: PropCard; league: League; inSlip: Set<string>; onAdd: (l: LegOption) => void;
+  head?: ReactNode; as?: "li" | "div"; addText?: string; prefer?: StartPref }) {
   const [side, setSide] = useState<1 | -1>(1);
-  const [K, setK] = useState<number>(() => startK(c));
+  const [K, setK] = useState<number>(() => startK(c, prefer));
   const [open, setOpen] = useState(false);
   const s = useMemo(() => propSelection(c, K, side), [c, K, side]);
   const id = s.id;
@@ -149,6 +178,7 @@ export function PropRow({ c, league, inSlip, onAdd, head, as = "li", addText = "
       </div>
       <div className="mt-2 space-y-1.5 text-sm">
         <p className="text-mute">{marketLine(s, c.pmFetchedAt !== null)}</p>
+        {prefer === "polymarket" ? <p className="text-mute" data-pm-note>{pmNote(c, s)}</p> : null}
         <p className="text-mute">
           {s.last10 ? (
             <><span className="text-faint">Recent games:</span> {s.last10.last5Hits} of last {s.last10.last5Games} · <Record10 r={s.last10} /></>
@@ -239,7 +269,7 @@ export function ExplorerPick({ c, league, head }: { c: PropCard; league: League;
   }, []);
   return (
     <article className="rounded-xl bg-navy-900">
-      <PropRow c={c} league={league} inSlip={ids} onAdd={add} head={head} as="div" addText="Add to parlay" />
+      <PropRow c={c} league={league} inSlip={ids} onAdd={add} head={head} as="div" addText="Add to parlay" prefer={league === "nba" ? "polymarket" : "book"} />
       {note ? <p className="px-3 pb-2.5 text-[0.75rem] text-mute">{note} <a href="/parlay" className="font-600 text-model hover:underline">Open parlay</a></p> : null}
     </article>
   );
