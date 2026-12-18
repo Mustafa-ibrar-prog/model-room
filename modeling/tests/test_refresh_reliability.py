@@ -366,8 +366,10 @@ def test_the_gemini_step_has_a_deadline_inside_the_job_limit_and_cannot_block_pr
     gem = next(s for s in steps if s.get("id") == "gemini")
     assert gem["continue-on-error"] is True and gem["timeout-minutes"] == 30
     assert job["timeout-minutes"] == 45                                 # not raised
-    assert "export MODELROOM_GEMINI_DEADLINE=$(( ${DEPLOY_STARTED_AT:-$(date +%s)} + (45 - 8) * 60 ))" in gem["run"]
-    assert "less than 3 minutes left before the deadline" in gem["run"]
+    assert gem["run"].strip().splitlines() == ["pip install -q -e . boto3", "bash ../scripts/gemini-step.sh"]
+    sh = (ROOT / "scripts" / "gemini-step.sh").read_text()
+    assert "JOB_LIMIT_MIN=${JOB_LIMIT_MIN:-45}" in sh and "RESERVE_MIN=${RESERVE_MIN:-8}" in sh   # the job's 45, kept in step
+    assert "MIN_DECIDE_S=${MIN_DECIDE_S:-180}" in sh and "SOFT_MARGIN_S=${SOFT_MARGIN_S:-60}" in sh
     # projections are published (and recorded) before the Gemini step starts
     assert names.index("Publish projections to the preview branch") < names.index("Gemini decisions and grading (TEST, free tier)")
     # decisions are published only from a Gemini step that finished normally (never from one cut off midway)
@@ -377,3 +379,276 @@ def test_the_gemini_step_has_a_deadline_inside_the_job_limit_and_cannot_block_pr
     assert "steps.scan2.outcome == 'success'" in pubd["if"]
     # the scheduler is told when to wake whatever Gemini does
     assert next(s for s in steps if s.get("name") == "Tell the scheduler when to wake next")["if"] == "always()"
+
+
+# ======================================================================== review fix A: strict request deadlines
+import http.server  # noqa: E402
+import os  # noqa: E402
+import shutil  # noqa: E402
+import signal  # noqa: E402
+import threading  # noqa: E402
+
+
+class _Stall:
+    """The review's case: the first byte arrives just before the limit, then a read blocks as long as it is allowed."""
+    status = 200
+
+    def __init__(self, limit):
+        self.limit, self.n = limit, 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self, n=-1):
+        self.n += 1
+        time.sleep(self.limit * 0.95 if self.n == 1 else self.limit)
+        return b"{" if self.n == 1 else b"}"
+
+
+def test_a_stalled_response_cannot_exceed_its_limit(monkeypatch):
+    # Before: a 2-second limit took 3.9 s (the check only ran between reads). Now the request returns at its limit.
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(client.urllib.request, "urlopen", lambda req, timeout: _Stall(timeout))
+    t0 = time.time()
+    with pytest.raises(TimeoutError):
+        client._post("m1", {}, limit=2)
+    assert time.time() - t0 < 2.6
+
+
+@pytest.fixture
+def local_gemini(monkeypatch):
+    """A real HTTP server on 127.0.0.1 playing Gemini; `mode` picks its behaviour per test."""
+    state = {"mode": "ok"}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            body = json.dumps({"candidates": [{"content": {"parts": [{"text": "{}"}]}}]}).encode()
+            if state["mode"] == "before_headers":
+                time.sleep(6)
+            if state["mode"] in ("chunked", "chunked_stall"):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Transfer-Encoding", "chunked")
+                self.send_header("Connection", "close")
+                self.end_headers()
+                for i, part in enumerate((body[:7], body[7:])):
+                    if i and state["mode"] == "chunked_stall":
+                        time.sleep(6)
+                    self.wfile.write(f"{len(part):x}\r\n".encode() + part + b"\r\n")
+                    self.wfile.flush()
+                self.wfile.write(b"0\r\n\r\n")
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            if state["mode"] == "stall_body":
+                self.wfile.write(body[:5])
+                self.wfile.flush()
+                time.sleep(6)
+            elif state["mode"] == "trickle":
+                for b in body:
+                    self.wfile.write(bytes([b]))
+                    self.wfile.flush()
+                    time.sleep(0.3)
+                return
+            self.wfile.write(body if state["mode"] == "ok" else body[5:])
+
+    H.protocol_version = "HTTP/1.1"
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    for k in ("http_proxy", "HTTP_PROXY", "all_proxy", "ALL_PROXY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(client, "BASE", f"http://127.0.0.1:{srv.server_address[1]}/v1beta")
+    yield state
+    srv.shutdown()
+
+
+@pytest.mark.parametrize("mode", ["stall_body", "trickle", "before_headers", "chunked_stall"])
+def test_real_socket_stalls_end_at_the_limit(local_gemini, mode):
+    local_gemini["mode"] = mode
+    t0 = time.time()
+    with pytest.raises((TimeoutError, OSError)):
+        client._post("m1", {"x": 1}, limit=2)
+    assert time.time() - t0 < 2.6, mode
+    # the abandoned request's own thread also ends within about its limit (every read waits only for the time left)
+    for _ in range(40):
+        if not [t for t in threading.enumerate() if t.name == "gemini-m1"]:
+            break
+        time.sleep(0.1)
+    assert not [t for t in threading.enumerate() if t.name == "gemini-m1"]
+
+
+@pytest.mark.parametrize("mode", ["ok", "chunked"])
+def test_real_socket_normal_answer_is_unchanged(local_gemini, mode):
+    local_gemini["mode"] = mode
+    st, d = client._post("m1", {"x": 1}, limit=5)
+    assert st == 200 and d["candidates"][0]["content"]["parts"][0]["text"] == "{}"
+    o = client.generate_json("s", "u", {"type": "object"})
+    assert o.ok and o.json == {}
+
+
+def test_each_read_waits_only_for_the_time_left():
+    class Sock:
+        def __init__(self):
+            self.timeouts = []
+
+        def settimeout(self, t):
+            self.timeouts.append(t)
+
+    class Resp:
+        def __init__(self):
+            self.fp = type("fp", (), {})()
+            self.fp.raw = type("raw", (), {})()
+            self.fp.raw._sock = Sock()
+            self.n = 0
+
+        def read1(self, n):
+            self.n += 1
+            time.sleep(0.2)
+            return b"x" if self.n < 4 else b""
+    r = Resp()
+    assert client._read_by(r, time.time() + 2) == b"xxx"
+    t = r.fp.raw._sock.timeouts
+    assert len(t) == 4 and all(0 < x <= 2 for x in t) and t == sorted(t, reverse=True)   # shrinking with the time left
+
+
+# ======================================================================== review fix B: grading and decisions bounded
+STEP = ROOT / "scripts" / "gemini-step.sh"
+STUB = r'''#!/usr/bin/env bash
+# stand-in for `python -m modelroom.gemini <cmd> --league <lg>`: behaviour from GRADE / DECIDE
+cmd=$3; mode=$( [ "$cmd" = grade ] && echo "${GRADE:-ok}" || echo "${DECIDE:-ok}" )
+echo "$cmd deadline=${MODELROOM_GEMINI_DEADLINE:-}" >> "$CALLS"
+L="$MODELROOM_LEDGER_DIR"
+case "$mode" in
+  ok)       echo "{\"$cmd\":\"complete line\"}" >> "$L/tracked.jsonl"; echo "{\"new\":1}" > "$L/new_$cmd.jsonl" ;;
+  fail)     echo "{\"$cmd\":\"complete line\"}" >> "$L/tracked.jsonl"; exit 1 ;;
+  hang)     printf '{"%s":"half a li' "$cmd" >> "$L/tracked.jsonl"; echo partial > "$L/new_$cmd.jsonl"; sleep 60 ;;
+  stubborn) trap '' TERM; printf '{"%s":"half' "$cmd" >> "$L/tracked.jsonl"; sleep 60 ;;
+esac
+'''
+
+
+@pytest.fixture
+def step_repo(tmp_path):
+    if shutil.which("timeout") is None:
+        pytest.skip("needs coreutils timeout")
+    repo = tmp_path / "repo"
+    (repo / "modeling" / "preview-ledger").mkdir(parents=True)
+    led = repo / "modeling" / "preview-ledger"
+    (led / "tracked.jsonl").write_text('{"published":"before this step"}\n')
+    g = lambda *a: subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True)  # noqa: E731
+    g("init", "-q")
+    g("-c", "user.name=t", "-c", "user.email=t@t", "add", "-A")
+    g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "published")
+    stub = tmp_path / "python-stub"
+    stub.write_text(STUB)
+    stub.chmod(0o755)
+    return {"repo": repo, "led": led, "stub": stub, "calls": tmp_path / "calls", "tmp": tmp_path}
+
+
+def run_step(r, hard_in, **env):
+    """Run scripts/gemini-step.sh from modeling/ with the hard stop `hard_in` seconds away."""
+    e = {k: v for k, v in os.environ.items() if not k.startswith(("MODELROOM_GEMINI", "GITHUB_"))}
+    e.update({"PYTHON": str(r["stub"]), "CALLS": str(r["calls"]), "MODELROOM_LEDGER_DIR": str(r["led"]),
+              "NBA_OK": "1", "NFL_OK": "1", "DEPLOY_STARTED_AT": str(int(time.time()) + hard_in - (45 - 8) * 60),
+              "SOFT_MARGIN_S": "1", "MIN_DECIDE_S": "1", "KILL_AFTER_S": "1"})
+    e.update({k: str(v) for k, v in env.items()})
+    t0 = time.time()
+    p = subprocess.run(["bash", str(STEP)], cwd=r["repo"] / "modeling", env=e, text=True, capture_output=True, timeout=90)
+    return p, time.time() - t0
+
+
+def calls(r):
+    return r["calls"].read_text().splitlines() if r["calls"].exists() else []
+
+
+def ledger_state(r):
+    return {p.name: p.read_text() for p in sorted(r["led"].iterdir())}
+
+
+PUBLISHED = {"tracked.jsonl": '{"published":"before this step"}\n'}
+
+
+def test_step_normal_completion_keeps_whole_results(step_repo):
+    p, _ = run_step(step_repo, 60)
+    assert p.returncode == 0, p.stdout + p.stderr
+    assert [c.split()[0] for c in calls(step_repo)] == ["grade", "decide"]
+    hard = int(re.search(r"\((\d+)s from now\)", p.stdout).group(1))
+    assert 55 <= hard <= 60
+    soft = int(calls(step_repo)[1].split("deadline=")[1])
+    assert abs(soft - (time.time() + hard - 1)) < 5                     # requests stop SOFT_MARGIN_S before the hard stop
+    st = ledger_state(step_repo)
+    assert st["tracked.jsonl"].endswith('{"grade":"complete line"}\n{"decide":"complete line"}\n')
+    assert "new_grade.jsonl" in st and "new_decide.jsonl" in st         # kept for the scan and the decisions publish
+
+
+def test_step_grading_stopped_at_the_limit_fails_and_leaves_nothing_half_written(step_repo):
+    p, took = run_step(step_repo, 3, GRADE="hang")
+    assert p.returncode == 1 and "::error::Gemini grading was stopped at the time limit" in p.stdout
+    assert took < 8 and [c.split()[0] for c in calls(step_repo)] == ["grade"]      # decisions never started
+    assert ledger_state(step_repo) == PUBLISHED                         # half line reverted, new file removed
+
+
+def test_step_decisions_stopped_at_the_limit_fail_and_are_discarded(step_repo):
+    p, took = run_step(step_repo, 4, DECIDE="hang")
+    assert p.returncode == 1 and "::error::Gemini decisions were stopped" not in p.stdout
+    assert "::error::Gemini decisions was stopped at the time limit" in p.stdout
+    assert took < 9 and ledger_state(step_repo) == PUBLISHED           # grading's complete line goes too: all or nothing
+
+
+def test_step_a_command_ignoring_term_is_killed_and_still_fails(step_repo):
+    p, took = run_step(step_repo, 3, GRADE="stubborn")
+    assert p.returncode == 1 and "grading was stopped" in p.stdout and took < 9
+    assert ledger_state(step_repo) == PUBLISHED
+
+
+def test_step_python_errors_stay_warnings_with_whole_lines(step_repo):
+    p, _ = run_step(step_repo, 60, GRADE="fail")
+    assert p.returncode == 0 and "::warning::Gemini grading did not finish (exit 1)" in p.stdout
+    assert [c.split()[0] for c in calls(step_repo)] == ["grade", "decide"]
+    assert '{"grade":"complete line"}' in ledger_state(step_repo)["tracked.jsonl"]
+
+
+def test_step_skips_decisions_without_enough_time_and_starts_nothing_past_the_limit(step_repo):
+    p, _ = run_step(step_repo, 60, MIN_DECIDE_S=600)
+    assert p.returncode == 0 and "decisions skipped this refresh" in p.stdout
+    assert [c.split()[0] for c in calls(step_repo)] == ["grade"]
+    step_repo["calls"].unlink()
+    p, _ = run_step(step_repo, -5)
+    assert p.returncode == 0 and "not started: the time limit has passed" in p.stdout and calls(step_repo) == []
+    p, _ = run_step(step_repo, 60, NBA_OK=0, NFL_OK=0)
+    assert p.returncode == 0 and "no league data ready" in p.stdout and calls(step_repo) == []
+
+
+def test_step_cancelled_by_the_runner_publishes_nothing(step_repo):
+    # A cancelled run: the runner signals the step; the step does not succeed, and every later step that could
+    # publish Gemini output is gated on its success (only the heartbeat stop and the scheduler report always run).
+    e = {k: v for k, v in os.environ.items() if not k.startswith("MODELROOM_GEMINI")}
+    e.update({"PYTHON": str(step_repo["stub"]), "CALLS": str(step_repo["calls"]), "MODELROOM_LEDGER_DIR": str(step_repo["led"]),
+              "NBA_OK": "1", "DEPLOY_STARTED_AT": str(int(time.time()) + 60 - 37 * 60), "GRADE": "hang"})
+    p = subprocess.Popen(["bash", str(STEP)], cwd=step_repo["repo"] / "modeling", env=e, start_new_session=True,
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    for _ in range(50):
+        if calls(step_repo):
+            break
+        time.sleep(0.1)
+    os.killpg(p.pid, signal.SIGTERM)
+    assert p.wait(timeout=20) != 0
+    steps = _deploy()["steps"]
+    after = steps[[s.get("id") for s in steps].index("gemini") + 1:]
+    always = [s["name"] for s in after if "always()" in str(s.get("if", ""))]
+    assert always == ["Stop the scheduler lease heartbeat", "Tell the scheduler when to wake next"]
+    for name in ("Privacy scan of the decision lines about to be published", "Publish Gemini decisions to the preview branch"):
+        st = next(s for s in steps if s.get("name") == name)
+        assert "steps.gemini.outcome == 'success'" in st["if"] and "always()" not in st["if"]

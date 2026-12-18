@@ -5,8 +5,8 @@
 - Free tier only. Billing is never touched. A 429 means the free quota (or a feature the free tier does not include)
   was refused: the caller records "unavailable" and moves on; nothing is retried in a loop.
 - Time budget (2026-12-18): MODELROOM_GEMINI_DEADLINE (Unix time, set by the refresh) is a hard stop. No request starts
-  with less than MIN_REQUEST_S left, every request (connect, wait and the whole response, not just each socket read)
-  ends by the deadline, and a refused request says "budget". Each request is logged on one line (model, outcome,
+  with less than MIN_REQUEST_S left, every request (connect, wait and the whole response; each socket read waits only
+  for the time actually left, and a hard guard returns at the limit whatever the network does) ends by the deadline, and a refused request says "budget". Each request is logged on one line (model, outcome,
   seconds, time left): never the key, the prompt or the answer.
 - Google Search grounding: verified 2026-11-30 that our free-tier key is refused (HTTP 429 on gemini-3.5-flash-lite and
   gemini-3.8-flash, generateContent and Interactions). It is wired in but OFF. It can only be switched on by setting
@@ -82,25 +82,43 @@ def models() -> list[str]:
     return list(dict.fromkeys([first, MIDDLE_MODEL, FALLBACK_MODEL]))
 
 
+def _sock(r):
+    """The socket under an http.client response (plain or TLS), or None for anything else (test doubles)."""
+    return getattr(getattr(getattr(r, "fp", None), "raw", None), "_sock", None)
+
+
 def _read_by(r, until: float) -> bytes:
-    """The whole response body, or TimeoutError once `until` passes (a slow, trickling answer cannot run on)."""
+    """The whole response body, or TimeoutError once `until` passes (2026-12-18).
+
+    Every read waits at most for the time actually left: the socket's timeout is set to it before each read, and each
+    read is a single receive (read1), so a response that stalls cannot block past the limit, however it trickles."""
     parts = []
+    sock = _sock(r)
+    read = getattr(r, "read1", None) or r.read
     while True:
-        if time.time() > until:
+        left = until - time.time()
+        if left <= 0:
             raise TimeoutError("response not complete before the request's time limit")
-        chunk = r.read(65536)
+        if getattr(r, "isclosed", lambda: False)():
+            return b"".join(parts)                     # the whole body has been read and the connection closed
+        if sock is not None:
+            try:
+                sock.settimeout(max(0.05, left))
+            except OSError:                            # closed underneath: the next read returns what is left, or b""
+                sock = None
+        chunk = read(65536)
         if not chunk:
             return b"".join(parts)
         parts.append(chunk)
 
 
-def _post(model: str, body: dict, limit: float = TIMEOUT) -> tuple[int, dict]:
+def _post_once(model: str, body: dict, limit: float) -> tuple[int, dict]:
     key = os.environ["GEMINI_API_KEY"].strip()
     req = urllib.request.Request(f"{BASE}/models/{model}:generateContent", data=json.dumps(body).encode(),
                                  headers={"x-goog-api-key": key, "Content-Type": "application/json"}, method="POST")
     until = time.time() + limit
     try:
-        with urllib.request.urlopen(req, timeout=max(1.0, limit)) as r:
+        with urllib.request.urlopen(req, timeout=max(0.05, limit)) as r:
             return r.status, json.loads(_read_by(r, until))
     except urllib.error.HTTPError as e:
         try:
@@ -108,6 +126,30 @@ def _post(model: str, body: dict, limit: float = TIMEOUT) -> tuple[int, dict]:
         except Exception:  # noqa: BLE001
             msg = ""
         return e.code, {"_status": msg}
+
+
+def _post(model: str, body: dict, limit: float = TIMEOUT) -> tuple[int, dict]:
+    """One request that returns (or raises TimeoutError) within `limit` seconds, whatever the network does.
+
+    The per-read limit above bounds the body; this hard guard also bounds the connection and the wait for the response
+    headers. A request still running at the limit is abandoned (its daemon thread ends at its own socket timeout, at
+    most `limit` later, and its answer is never used)."""
+    import threading
+    box: dict = {}
+
+    def work():
+        try:
+            box["ok"] = _post_once(model, body, limit)
+        except BaseException as e:  # noqa: BLE001 - handed to the caller below
+            box["err"] = e
+    t = threading.Thread(target=work, daemon=True, name=f"gemini-{model}")
+    t.start()
+    t.join(max(0.05, limit) + 0.25)
+    if t.is_alive():
+        raise TimeoutError(f"request not complete within {limit:.0f}s")
+    if "err" in box:
+        raise box["err"]
+    return box["ok"]
 
 
 def generate_json(system: str, user: str, schema: dict, max_tokens: int = 8000, grounded: bool = False,

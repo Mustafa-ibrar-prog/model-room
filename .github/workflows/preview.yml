@@ -589,9 +589,11 @@ jobs:
       # fetches (official injury report, ESPN injuries/news/game notes, NWS wind). Free tier only; no web search (the
       # free key is refused for it). The whole run goes to the private bucket; the public ledger gets one line per
       # decision with no line, price or text. Unchanged inputs -> no Gemini call. Never fails the refresh; counts only.
-      # Time budget (2026-12-18): MODELROOM_GEMINI_DEADLINE leaves the steps after this one 8 minutes of the job's
-      # 45; no request starts after it and a game it cannot finish is left for the next refresh (never half-published).
-      # timeout-minutes is only the backstop. The projections were published before this step, whatever happens here.
+      # Time budget (2026-12-18, scripts/gemini-step.sh): grading and decisions run under `timeout` to a hard stop that
+      # leaves the steps after this one 8 minutes of the job's 45; Gemini requests stop a minute before it, and a game
+      # that cannot be finished is left for the next refresh (never half-published). Stopped at the limit = this step
+      # fails, so nothing from it is published. timeout-minutes is only the backstop. The projections were published
+      # before this step, whatever happens here.
       - name: Gemini decisions and grading (TEST, free tier)
         id: gemini
         if: steps.data.outcome == 'success'
@@ -610,16 +612,7 @@ jobs:
           NFL_OK: ${{ steps.data.outputs.nfl_ok }}
         run: |
           pip install -q -e . boto3
-          LG=$( { [ "$NBA_OK" = 1 ] && echo nba; [ "$NFL_OK" = 1 ] && echo nfl; } | paste -sd, -)
-          [ -n "$LG" ] || { echo "no league data ready: Gemini step skipped"; exit 0; }
-          export MODELROOM_GEMINI_DEADLINE=$(( ${DEPLOY_STARTED_AT:-$(date +%s)} + (45 - 8) * 60 ))
-          echo "Gemini deadline: $(date -u -d "@$MODELROOM_GEMINI_DEADLINE" +%H:%M:%SZ) ($(( MODELROOM_GEMINI_DEADLINE - $(date +%s) ))s from now)"
-          python -m modelroom.gemini grade --league "$LG" || echo "::warning::Gemini grading did not finish"
-          if [ $(( MODELROOM_GEMINI_DEADLINE - $(date +%s) )) -lt 180 ]; then
-            echo "::warning::Gemini decisions skipped this refresh: less than 3 minutes left before the deadline"
-          else
-            python -m modelroom.gemini decide --league "$LG" || echo "::warning::Gemini decisions not made this refresh"
-          fi
+          bash ../scripts/gemini-step.sh
 
       # Second commit: only what the Gemini step added (its public decision lines in preview-ledger). Scanned by the
       # same privacy check first, limited to the files that changed since the projections were published.
