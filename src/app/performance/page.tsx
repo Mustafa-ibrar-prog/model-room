@@ -8,7 +8,7 @@ import { PageHeader, TableSkeleton, Unavailable } from "@/components/ui/primitiv
 import { isDate, longDate, nowMs } from "@/lib/dates";
 import { getPicksDay, getPicksSummary } from "@/server/data/history";
 import { GeminiResults } from "@/components/gemini/GeminiResults";
-import { getGeminiHistory } from "@/server/gemini/data";
+import { getGeminiHistory, getRanking } from "@/server/gemini/data";
 import type { League } from "@/types/domain";
 import type { PickRecord } from "@/types/history";
 
@@ -43,7 +43,7 @@ async function Results({ searchParams }: { searchParams: SP }) {
     return (
       <>
         <PerformanceTabs active="ai" />
-        <GeminiResults league={gl} h={await getGeminiHistory(gl)} date={isDate(d) ? d : undefined} />
+        <GeminiResults league={gl} h={await getGeminiHistory(gl)} date={isDate(d) ? d : undefined} cap={(await getRanking())?.daily_cap ?? null} />
       </>
     );
   }

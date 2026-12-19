@@ -597,9 +597,35 @@ def run(leagues=("nba", "nfl"), now: datetime | None = None, store=None, reader=
         if asked:
             _usage(reader, store, now, add=asked)
     out["ranking"] = rank(out, leagues, now, reader, store, write) if not stop else {"status": "skipped: quota"}
+    out["daily_cap"] = apply_daily_cap(out, now, reader, store, write)          # every refresh, even when ranking was skipped
     for lg in leagues:
         out.pop(f"_{lg}_slate", None)
     return out
+
+
+def apply_daily_cap(out: dict, now: datetime, reader, store, write: bool, at: datetime | None = None) -> dict:
+    """Daily cap on official Model Picks (daily_cap.py): after the ranking, on every refresh. Writes "capped" /
+    re-"recommend" public lines only when a pick's status changes, and the kept set into ranking.json ("selected")."""
+    from . import daily_cap as DC
+    # real time, never earlier than this run's decisions: a cap line is never backdated before a game it affects
+    at = (at or max(now + timedelta(seconds=1), datetime.now(timezone.utc))).astimezone(timezone.utc).replace(microsecond=0)
+    slates = {lg: out.get(f"_{lg}_slate") or (_get_json(reader, f"{PREFIX}/{lg}/slate.json") if reader else None) or {} for lg in ("nba", "nfl")}
+    recs = [x for lg in ("nba", "nfl") for x in current_recs(slates[lg], at)]
+    ranking = (_get_json(reader, f"{PREFIX}/ranking.json") if reader else None) or {"updated_at": at.isoformat(timespec="seconds"), "order": []}
+    cap_from = DC.start_date(reader, store, at, write)
+    pub = ledger_path("gemini_decisions")
+    sel = DC.select(ledger.read_series(pub), recs, ranking.get("order") or [], at, cap_from)
+    runs = {gid: r for lg in slates for gid, r in (slates[lg].get("games") or {}).items()}
+    lines = [DC.line(c, e, d, k, at, runs.get(c["game_id"]) or {}, ranking.get("ai_model")) for c, e, d, k in sel["lines"]]
+    res = {"from": cap_from, "per_league_day": DC.DAILY_PICKS, "selected": len(sel["selected"]), "capped": len(sel["capped"]),
+           "lines": len(lines), "days": sel["days"]}
+    if write:
+        res["public_lines"] = ledger.append_daily(pub, at, lines).appended
+        ranking.update(selected=sel["selected"], capped=sel["capped"],
+                       daily_cap={"per_league_day": DC.DAILY_PICKS, "from": cap_from, "applied_at": at.isoformat(timespec="seconds"), "days": sel["days"]})
+        store.put(f"{PREFIX}/ranking.json", json.dumps(ranking).encode())
+    client.log(f"daily cap: {res['selected']} kept, {res['capped']} capped, {len(lines)} new public line(s), from {cap_from}")
+    return res
 
 
 def current_recs(slate: dict, now: datetime) -> list[dict]:

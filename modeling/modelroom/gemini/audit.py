@@ -129,7 +129,9 @@ def run(since: str) -> dict:
     }
 
     # ---- 3. quality of the recommendations recorded in the public ledger (versions 3 and 4)
-    pub = [r for r in ledger.read_series(ledger_path("gemini_decisions")) if str(r.get("model_version", "")) >= "ai-decision-3" and r.get("decision") == "recommend"]
+    # the AI's own lines only: daily-cap lines (2026-12-19) are publication, not AI decisions ("daily-cap-1" also sorts above "ai-...")
+    pub = [r for r in ledger.read_series(ledger_path("gemini_decisions")) if str(r.get("model_version", "")).startswith("ai-decision-")
+           and str(r.get("model_version", "")) >= "ai-decision-3" and r.get("decision") == "recommend"]
     by_key = {r["_key"]: r for r in runs}
     recs = []
     for p in pub:
