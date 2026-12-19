@@ -17,7 +17,7 @@ const rec = (g: GRecord) => (g.graded ? `${g.win}-${g.loss}${g.push ? `-${g.push
 const rate = (g: GRecord) => (g.hit_rate == null ? "–" : `${Math.round(g.hit_rate * 100)}%`);
 const LABEL: Record<string, string> = { ...MARKET_LABEL, high: "Strong evidence", medium: "Some evidence", low: "Thin evidence", "agrees with model": "Agrees with the statistical model", "disagrees with model": "Differs from the statistical model", "sportsbook price": "Sportsbook price", "model only (no price)": "Model-only (no price)" };
 
-export function GeminiResults({ league, h, date: asked }: { league: "nba" | "nfl"; h: GeminiHistory | null; date?: string }) {
+export function GeminiResults({ league, h, date: asked, cap }: { league: "nba" | "nfl"; h: GeminiHistory | null; date?: string; cap?: { from: string; per_league_day: number } | null }) {
   const tab = (l: string) => `/performance?tab=model-picks&league=${l}`;
   const toggle = (
     <div className="flex gap-2">
@@ -55,6 +55,7 @@ export function GeminiResults({ league, h, date: asked }: { league: "nba" | "nfl
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6 px-4 pb-16 sm:px-6">
       {toggle}
+      {cap ? <p className="text-sm text-mute" data-daily-cap>From {longDate(cap.from)}, Model Picks are limited to the top {cap.per_league_day} per league per day; earlier days are not capped.</p> : null}
       <div className="grid gap-2.5 md:grid-cols-3">
         <RecordPanel label="Model Picks" r={asRecord(s.gemini)} empty="No picks yet" expected={{ all: s.gemini.expected, pre_game: null }} />
         <RecordPanel label="Statistical model, same bets" r={asRecord(s.model_same)} empty="No picks yet" expected={{ all: s.model_same.expected, pre_game: null }} />

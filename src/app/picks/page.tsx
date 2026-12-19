@@ -61,7 +61,7 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
         </div>
       </form>
 
-      <Coverage slates={[nba, nfl]} now={now} />
+      <Coverage slates={[nba, nfl]} now={now} kept={ranking?.selected ? new Set(ranking.selected) : null} />
 
       <section aria-labelledby="recs">
         <h2 id="recs" className="font-display text-2xl font-700 text-ink">{filtered ? "Model Picks (filtered)" : "Today's strongest Model Picks"}</h2>
@@ -139,7 +139,7 @@ function gameList(slates: (Slate | null)[], now: number) {
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 }
 
-function Coverage({ slates, now }: { slates: (Slate | null)[]; now: number }) {
+function Coverage({ slates, now, kept }: { slates: (Slate | null)[]; now: number; kept: Set<string> | null }) {
   return (
     <div className="grid gap-2.5 sm:grid-cols-2">
       {slates.map((s, i) => {
@@ -148,7 +148,7 @@ function Coverage({ slates, now }: { slates: (Slate | null)[]; now: number }) {
         const opp = gs.reduce((a, g) => a + g.coverage.opportunities, 0);
         const ev = gs.reduce((a, g) => a + g.coverage.evaluated, 0);
         const priced = gs.reduce((a, g) => a + g.coverage.priced, 0);
-        const rec = gs.reduce((a, g) => a + g.evaluations.filter((e) => e.decision === "recommend").length, 0);
+        const rec = gs.reduce((a, g) => a + g.evaluations.filter((e) => e.decision === "recommend" && (!kept || kept.has(e.candidate_id))).length, 0);
         return (
           <div key={lg} className="rounded-xl bg-navy-900 px-4 py-3">
             <p className="text-sm font-600 text-ink">{lg}</p>
@@ -179,11 +179,11 @@ function Decisions({ rows }: { rows: Decided[] }) {
               <span className="font-600">{d.title}</span> <span className="text-faint">· {d.marketLabel}</span>
             </p>
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-600 ${d.decision === "recommend" ? "bg-good/15 text-good" : "bg-navy-800 text-mute"}`}>
-              {d.decision === "recommend" ? "Model Pick" : d.notEvaluated ? "Not evaluated" : "Pass"}
+              {d.decision === "recommend" ? "Model Pick" : d.notEvaluated ? "Not evaluated" : d.capped ? "Not in today's top 10" : "Pass"}
             </span>
           </div>
           <p className="mt-0.5 text-mute">
-            {d.notEvaluated ? "No decision was recorded for this bet; it counts as a pass." : <>{d.decision === "recommend" ? "Pick" : "Leans"}: <span className="text-ink">{d.selectionText}</span></>}
+            {d.notEvaluated ? "No decision was recorded for this bet; it counts as a pass." : <>{d.decision === "recommend" ? "Pick" : d.capped ? "Ranked outside the top 10" : "Leans"}: <span className="text-ink">{d.selectionText}</span></>}
             <span className="text-faint"> · statistical model {pct(d.modelProb)} for that side{d.agrees ? "" : " (it prefers the other side)"} · {d.priced ? `price ${d.price ?? "not captured"}` : "no sportsbook price"}</span>
           </p>
           {d.reason || d.summary ? <p className="mt-0.5 text-mute">{d.reason || d.summary}</p> : null}
