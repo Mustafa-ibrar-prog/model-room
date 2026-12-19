@@ -172,10 +172,13 @@ export function fromPick(p: GeminiPick & { context?: Record<string, unknown> | n
 }
 
 /** Every opportunity the AI decided, for games not yet started, with its card data and decision. */
-export interface Decided extends CardData { decision: "recommend" | "pass"; notEvaluated: boolean; globalRank: number | null }
+/** capped: the AI recommended it, but it is outside the day's top picks for its league (daily cap), so it is not an
+ *  official Model Pick and is shown as not recommended. */
+export interface Decided extends CardData { decision: "recommend" | "pass"; notEvaluated: boolean; globalRank: number | null; capped?: boolean }
 
 export function slateDecisions(slates: (Slate | null)[], ranking: Ranking | null, now: number): Decided[] {
   const order = new Map((ranking?.order ?? []).map((id, i) => [id, i + 1]));
+  const kept = ranking?.selected ? new Set(ranking.selected) : null;        // daily cap; absent: show every recommendation
   const out: Decided[] = [];
   for (const sl of slates) {
     for (const g of Object.values(sl?.games ?? {})) {
@@ -185,7 +188,9 @@ export function slateDecisions(slates: (Slate | null)[], ranking: Ranking | null
         const c = cands.get(e.candidate_id);
         if (!c) continue;
         const d = fromRun(c, e, g.research, g.run_at, c.player_id ? g.players?.[c.player_id] ?? null : null);
-        out.push({ ...d, decision: e.decision === "recommend" ? "recommend" : "pass", notEvaluated: Boolean(e.not_evaluated), globalRank: e.decision === "recommend" ? order.get(c.id) ?? null : null });
+        const capped = e.decision === "recommend" && kept !== null && !kept.has(c.id);
+        const rec = e.decision === "recommend" && !capped;
+        out.push({ ...d, decision: rec ? "recommend" : "pass", notEvaluated: Boolean(e.not_evaluated), globalRank: rec ? order.get(c.id) ?? null : null, ...(capped ? { capped: true } : {}) });
       }
     }
   }

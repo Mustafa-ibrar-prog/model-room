@@ -90,7 +90,13 @@ export interface Slate {
   games: Record<string, GameRun>;
 }
 
-export interface Ranking { updated_at: string; order: string[]; status: string }
+export interface Ranking {
+  updated_at: string; order: string[]; status: string;
+  /** Daily cap (2026-12-19): the official Model Picks among current recommendations, and the ones over the cap.
+   *  Absent in rankings written before the cap: then every recommendation is shown, as before. */
+  selected?: string[]; capped?: string[];
+  daily_cap?: { per_league_day: number; from: string; applied_at: string; days: Record<string, { locked: number; selected: number; capped: number }> };
+}
 
 export interface GeminiRun {
   league: "nba" | "nfl";
