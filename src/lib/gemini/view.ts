@@ -47,6 +47,11 @@ export interface CardData {
   final?: { home: number; away: number } | null;
   units?: number | null;
   versions?: number;
+  /** The pick's game, player (props) and chosen side, as the decision recorded them; used to find its exact
+   *  Polymarket contract on the homepage (TEST). Display only: nothing here feeds a model, grade or ledger. */
+  gameId?: string;
+  playerId?: string | null;
+  selection?: Side | null;
 }
 
 const STAT: Record<string, string> = {
@@ -147,6 +152,7 @@ export function fromRun(c: Candidate, e: Evaluation, items: ResearchItem[], runA
     summary: e.summary || e.reason || "", reason: e.reason ?? "", findings: e.research_findings ?? [], evidenceFor: e.evidence_for, evidenceAgainst: e.evidence_against, risks: e.risks,
     modelMissing: e.model_missing, adjustment: e.proposed_adjustment, decidedAt: runAt, priced, lineKind: c.line_kind ?? "book",
     sources: sourcesFor(items, [...e.evidence_for, ...e.evidence_against, ...(e.research_findings ?? [])]), modelDetails: details({ ...c, player }),
+    gameId: c.game_id, playerId: c.player_id ?? null, selection: sel,
   };
 }
 

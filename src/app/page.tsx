@@ -8,6 +8,8 @@ import { TableSkeleton } from "@/components/ui/primitives";
 import { getExplorer } from "@/server/data/explorer";
 import { getRanking, getSlate } from "@/server/gemini/data";
 import { american, pct, ptTime, recommendations, slateDecisions } from "@/lib/gemini/view";
+import { pickPmText } from "@/lib/gemini/pickPolymarket";
+import { polymarketForPicks } from "@/server/markets/picksPolymarket";
 import { getViewer } from "@/server/viewer";
 import type { League } from "@/types/domain";
 
@@ -121,6 +123,8 @@ async function TopPicks() {
   const [nba, nfl, ranking] = await Promise.all([getSlate("nba"), getSlate("nfl"), getRanking()]);
   const all = recommendations(slateDecisions([nba, nfl], ranking, nowMs())).slice(0, 3);
   const quality: Record<string, string> = { high: "Strong evidence", medium: "Some evidence", low: "Thin evidence" };
+  // TEST: the Polymarket price for each pick's exact outcome (never a sportsbook price); null in production.
+  const pm = await polymarketForPicks(all);
   return (
     <section aria-labelledby="top-picks" className="rounded-2xl bg-navy-900 p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -137,7 +141,9 @@ async function TopPicks() {
                 <span className="mt-0.5 block font-display text-lg font-700 leading-tight text-ink">{d.selectionText}</span>
                 <span className="mt-2 block text-xs text-mute">
                   Model <span className="text-model">{pct(d.modelProb)}</span>
-                  {d.priced && d.price != null ? <> · price <span className="text-market">{american(d.price)}</span></> : <> · no sportsbook price</>} · {quality[d.quality]}
+                  {pm ? (
+                    <> · <span className={pm.get(d.id)?.ok ? "text-market" : undefined} data-pm-price>{pickPmText(pm.get(d.id) ?? { ok: false, why: "not_loaded" })}</span></>
+                  ) : d.priced && d.price != null ? <> · price <span className="text-market">{american(d.price)}</span></> : <> · no sportsbook price</>} · {quality[d.quality]}
                 </span>
               </Link>
             </li>
