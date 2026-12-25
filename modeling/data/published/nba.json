@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "league": "nba",
-  "generated_at": "2026-12-24T20:44:19+00:00",
+  "generated_at": "2026-12-24T23:51:53+00:00",
   "season": 2027,
   "season_label": "2026-27",
   "model": {
@@ -10,7 +10,7 @@
     "params_hash": "b6f976a4fe33ed0f",
     "status": "provisional",
     "fitted_at": "2026-11-02T07:16:22+00:00",
-    "inputs_hash": "e6f111b03e58b6be",
+    "inputs_hash": "75648a947bd5d298",
     "ratings_through_games": 453,
     "uncertainty": {
       "margin_sigma": 13.3165,
@@ -26,13 +26,13 @@
       "status": "current",
       "reasons": [],
       "results_through": "2026-12-23",
-      "last_ingest": "2026-12-24T20:42:27+00:00",
+      "last_ingest": "2026-12-24T23:50:31+00:00",
       "missing_results": []
     },
     "injuries": {
       "connected": true,
       "source": "nba_official+espn",
-      "updated_at": "2026-12-24T20:42:48.377790+00:00",
+      "updated_at": "2026-12-24T23:50:50.657211+00:00",
       "note": "Official NBA injury report and ESPN injury reports (test site). Out = full value, Doubtful = 75%, fitted points per unit of Game Score; Questionable / Probable players aren't adjusted."
     },
     "market": {
@@ -173,30 +173,15 @@
       "availability": {
         "home": [
           {
-            "player": "Jordan Clarkson",
-            "player_id": "2528426",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T23:48:00+00:00",
-            "detail": "Right Foot Plantar Fasciitis",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Landry Shamet",
             "player_id": "3914044",
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-22T22:18:00+00:00",
-            "detail": "Right Calf",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Calf Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -208,10 +193,10 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-22T22:23:00+00:00",
-            "detail": "Left Groin",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Athletic Pubalgia",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -223,14 +208,29 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-18T22:56:00+00:00",
-            "detail": "Left Calf Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Calf Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Jordan Clarkson",
+            "player_id": "2528426",
+            "position": "G",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Plantar Fasciitis",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Dec 24 21:48 UTC); nba_official: Questionable (Dec 24 23:45 UTC)"
           }
         ],
         "away": [
@@ -240,10 +240,10 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-14T17:28:00+00:00",
-            "detail": "Right Hamstring Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -255,10 +255,10 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-10T16:22:00+00:00",
-            "detail": "Right Hamstring Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -270,17 +270,17 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-14T22:27:00+00:00",
-            "detail": "Right Knee Surgery",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Knee Surgery",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -423,7 +423,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-24T20:30:00+00:00",
+            "report_time": "2026-12-24T23:45:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -432,7 +432,7 @@
           }
         ],
         "away": [],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -630,7 +630,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -664,19 +664,19 @@
       },
       "adjustments": {
         "rest_points": 0.0,
-        "injury_points": 2.59
+        "injury_points": -1.64
       },
       "projection": {
-        "home_score": 112.8,
-        "away_score": 108.0,
-        "margin": 4.8,
+        "home_score": 110.7,
+        "away_score": 110.1,
+        "margin": 0.5,
         "total": 220.8,
-        "spread": -4.8,
-        "home_win_prob": 0.6399,
-        "away_win_prob": 0.3601,
+        "spread": -0.5,
+        "home_win_prob": 0.5163,
+        "away_win_prob": 0.4837,
         "margin_range_80": [
-          -12.3,
-          21.8
+          -16.5,
+          17.6
         ],
         "total_range_80": [
           196.9,
@@ -696,11 +696,11 @@
         ]
       },
       "edges": {
-        "spread": 0.3,
+        "spread": -4.0,
         "total": -5.7,
         "home_prob_market": 0.5991,
         "away_prob_market": 0.4009,
-        "home_prob_diff": 0.0408,
+        "home_prob_diff": -0.0828,
         "implied_scores": {
           "home": 115.5,
           "away": 111.0
@@ -708,17 +708,17 @@
         "at_spread": {
           "line": -4.5,
           "home": {
-            "model_prob": 0.509,
+            "model_prob": 0.3818,
             "push_prob": 0.0,
-            "fair_odds": -104,
+            "fair_odds": 162,
             "market_price": null,
             "market_implied": null,
             "ev_per_dollar": null
           },
           "away": {
-            "model_prob": 0.491,
+            "model_prob": 0.6182,
             "push_prob": 0.0,
-            "fair_odds": 104,
+            "fair_odds": -162,
             "market_price": null,
             "market_implied": null,
             "ev_per_dollar": null
@@ -745,20 +745,20 @@
         },
         "moneyline": {
           "home": {
-            "model_prob": 0.6399,
+            "model_prob": 0.5163,
             "push_prob": 0.0,
-            "fair_odds": -178,
+            "fair_odds": -107,
             "market_price": -165.0,
             "market_implied": 0.6226,
-            "ev_per_dollar": 0.0277
+            "ev_per_dollar": -0.1708
           },
           "away": {
-            "model_prob": 0.3601,
+            "model_prob": 0.4837,
             "push_prob": 0.0,
-            "fair_odds": 178,
+            "fair_odds": 107,
             "market_price": 140.0,
             "market_implied": 0.4167,
-            "ev_per_dollar": -0.1358
+            "ev_per_dollar": 0.1609
           }
         }
       },
@@ -766,16 +766,46 @@
       "availability": {
         "home": [
           {
+            "player": "Terrence Shannon Jr.",
+            "player_id": "4432847",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Wrist Contusion",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Bones Hyland",
+            "player_id": "4592492",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Anthony Edwards",
             "player_id": "4594268",
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-24T19:06:00+00:00",
-            "detail": "Right Knee Surgery",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -786,25 +816,40 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T17:45:00+00:00",
-            "detail": "Left Knee Sprain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Knee Sprain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           },
           {
-            "player": "Terrence Shannon Jr.",
-            "player_id": "4432847",
+            "player": "Donte DiVincenzo",
+            "player_id": "3934673",
             "position": "G",
             "status": "questionable",
-            "raw_status": "Day-To-Day",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-24T18:39:00+00:00",
-            "detail": "Left Wrist Bruise",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Dec 24 23:22 UTC); nba_official: Questionable (Dec 24 23:45 UTC)"
+          },
+          {
+            "player": "Jonathan Kuminga",
+            "player_id": "4433247",
+            "position": "F",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -813,30 +858,15 @@
         ],
         "away": [
           {
-            "player": "Alex Caruso",
-            "player_id": "2991350",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T19:33:00+00:00",
-            "detail": "Left Ankle Sprain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Chet Holmgren",
             "player_id": "4433255",
             "position": "C",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-31T01:02:00+00:00",
-            "detail": "Right Knee",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -848,10 +878,10 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T19:35:00+00:00",
-            "detail": "Illness",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Illness",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -863,11 +893,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-23T18:43:00+00:00",
-            "detail": "Left Leg Fracture",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Ankle Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -878,11 +908,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-31T01:16:00+00:00",
-            "detail": "Left Shoulder Surgery",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Shoulder Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -893,11 +923,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-19T19:23:00+00:00",
-            "detail": "Left Knee",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -908,35 +938,37 @@
             "position": "C",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-18T00:01:00+00:00",
-            "detail": "Knee",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Knee Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
         ]
       },
       "changes": {
-        "previous_at": "2026-12-24T15:09:00+00:00",
+        "previous_at": "2026-12-24T20:44:19+00:00",
         "reasons": [
-          "MIN: Donte DiVincenzo no longer listed out"
+          "MIN: Bones Hyland now out",
+          "MIN: Terrence Shannon Jr. now out",
+          "OKC: Alex Caruso no longer listed out"
         ],
         "moved": {
           "margin": {
-            "from": 3.5,
-            "to": 4.8
+            "from": 4.8,
+            "to": 0.5
           },
           "home_win_prob": {
-            "from": 0.6033,
-            "to": 0.6399
+            "from": 0.6399,
+            "to": 0.5163
           }
         }
       }
@@ -968,19 +1000,19 @@
       },
       "adjustments": {
         "rest_points": 0.0,
-        "injury_points": 0.98
+        "injury_points": 1.98
       },
       "projection": {
-        "home_score": 113.9,
-        "away_score": 114.2,
-        "margin": -0.3,
+        "home_score": 114.4,
+        "away_score": 113.7,
+        "margin": 0.7,
         "total": 228.1,
-        "spread": 0.3,
-        "home_win_prob": 0.4911,
-        "away_win_prob": 0.5089,
+        "spread": -0.7,
+        "home_win_prob": 0.5211,
+        "away_win_prob": 0.4789,
         "margin_range_80": [
-          -17.4,
-          16.8
+          -16.4,
+          17.8
         ],
         "total_range_80": [
           204.2,
@@ -1000,11 +1032,11 @@
         ]
       },
       "edges": {
-        "spread": 1.2,
+        "spread": 2.2,
         "total": -7.4,
         "home_prob_market": 0.4868,
         "away_prob_market": 0.5132,
-        "home_prob_diff": 0.0043,
+        "home_prob_diff": 0.0343,
         "implied_scores": {
           "home": 117.0,
           "away": 118.5
@@ -1012,17 +1044,17 @@
         "at_spread": {
           "line": 1.5,
           "home": {
-            "model_prob": 0.5358,
+            "model_prob": 0.5655,
             "push_prob": 0.0,
-            "fair_odds": -115,
+            "fair_odds": -130,
             "market_price": null,
             "market_implied": null,
             "ev_per_dollar": null
           },
           "away": {
-            "model_prob": 0.4642,
+            "model_prob": 0.4345,
             "push_prob": 0.0,
-            "fair_odds": 115,
+            "fair_odds": 130,
             "market_price": null,
             "market_implied": null,
             "ev_per_dollar": null
@@ -1049,20 +1081,20 @@
         },
         "moneyline": {
           "home": {
-            "model_prob": 0.4911,
+            "model_prob": 0.5211,
             "push_prob": 0.0,
-            "fair_odds": 104,
+            "fair_odds": -109,
             "market_price": -103.0,
             "market_implied": 0.5074,
-            "ev_per_dollar": -0.0321
+            "ev_per_dollar": 0.027
           },
           "away": {
-            "model_prob": 0.5089,
+            "model_prob": 0.4789,
             "push_prob": 0.0,
-            "fair_odds": -104,
+            "fair_odds": 109,
             "market_price": -115.0,
             "market_implied": 0.5349,
-            "ev_per_dollar": -0.0486
+            "ev_per_dollar": -0.1047
           }
         }
       },
@@ -1132,6 +1164,21 @@
         ],
         "away": [
           {
+            "player": "DeMar DeRozan",
+            "player_id": "3978",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-24T23:30:00+00:00",
+            "detail": "Personal",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Trevon Brazile",
             "player_id": "4698719",
             "position": "F",
@@ -1147,11 +1194,27 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
         ]
+      },
+      "changes": {
+        "previous_at": "2026-12-24T20:44:19+00:00",
+        "reasons": [
+          "DEN: DeMar DeRozan now out"
+        ],
+        "moved": {
+          "margin": {
+            "from": -0.3,
+            "to": 0.7
+          },
+          "home_win_prob": {
+            "from": 0.4911,
+            "to": 0.5211
+          }
+        }
       }
     },
     {
@@ -1329,7 +1392,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1419,21 +1482,6 @@
             "conflict": null
           },
           {
-            "player": "Mouhamed Gueye",
-            "player_id": "4712863",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T15:46:00+00:00",
-            "detail": "Left Foot Fracture",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jalen Johnson",
             "player_id": "4701230",
             "position": "F",
@@ -1443,6 +1491,21 @@
             "confirmed": false,
             "report_time": "2026-12-14T23:24:00+00:00",
             "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Mouhamed Gueye",
+            "player_id": "4712863",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-16T15:46:00+00:00",
+            "detail": "Left Foot Fracture",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -1541,7 +1604,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1693,7 +1756,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1815,7 +1878,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -1905,6 +1968,21 @@
             "conflict": null
           },
           {
+            "player": "Franz Wagner",
+            "player_id": "4566434",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T16:18:00+00:00",
+            "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Paolo Banchero",
             "player_id": "4432573",
             "position": "F",
@@ -1920,15 +1998,15 @@
             "conflict": null
           },
           {
-            "player": "Franz Wagner",
-            "player_id": "4566434",
-            "position": "F",
+            "player": "Jase Richardson",
+            "player_id": "5239561",
+            "position": "G",
             "status": "out",
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-23T16:18:00+00:00",
-            "detail": "Left Ankle Sprain",
+            "report_time": "2026-12-23T17:24:00+00:00",
+            "detail": "Concussion",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -1963,21 +2041,6 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
-          },
-          {
-            "player": "Jase Richardson",
-            "player_id": "5239561",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T17:24:00+00:00",
-            "detail": "Concussion",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
           }
         ],
         "away": [
@@ -1991,6 +2054,21 @@
             "confirmed": false,
             "report_time": "2026-12-23T23:39:00+00:00",
             "detail": "Right Oblique Strain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Jamison Battle",
+            "player_id": "4431893",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T23:40:00+00:00",
+            "detail": "Ankle",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -2027,21 +2105,6 @@
             "conflict": null
           },
           {
-            "player": "Jamison Battle",
-            "player_id": "4431893",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T23:40:00+00:00",
-            "detail": "Ankle",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Kawhi Leonard",
             "player_id": "6450",
             "position": "F",
@@ -2057,7 +2120,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2147,21 +2210,6 @@
             "conflict": null
           },
           {
-            "player": "Caleb Wilson",
-            "player_id": "5095151",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T16:27:00+00:00",
-            "detail": "Right Hand",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Noa Essengue",
             "player_id": "5242496",
             "position": "F",
@@ -2171,6 +2219,21 @@
             "confirmed": false,
             "report_time": "2026-12-23T23:19:00+00:00",
             "detail": "Left Hip Bruise",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Caleb Wilson",
+            "player_id": "5095151",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T16:27:00+00:00",
+            "detail": "Right Hand",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -2224,7 +2287,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2329,21 +2392,6 @@
             "conflict": null
           },
           {
-            "player": "Kyrie Irving",
-            "player_id": "6442",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-21T17:13:00+00:00",
-            "detail": "Left Knee Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jett Howard",
             "player_id": "5105806",
             "position": "G",
@@ -2383,6 +2431,21 @@
             "confirmed": false,
             "report_time": "2026-12-24T02:50:00+00:00",
             "detail": "Right Heel Inflammation",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Kyrie Irving",
+            "player_id": "6442",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-21T17:13:00+00:00",
+            "detail": "Left Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -2451,7 +2514,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2618,6 +2681,21 @@
             "conflict": null
           },
           {
+            "player": "Karim Lopez",
+            "player_id": "5231919",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-21T19:11:00+00:00",
+            "detail": "Right Hamstring Strain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Richie Saunders",
             "player_id": "5105462",
             "position": "G",
@@ -2646,24 +2724,9 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
-          },
-          {
-            "player": "Karim Lopez",
-            "player_id": "5231919",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-21T19:11:00+00:00",
-            "detail": "Right Hamstring Strain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2740,30 +2803,15 @@
         ],
         "away": [
           {
-            "player": "Alex Caruso",
-            "player_id": "2991350",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T19:33:00+00:00",
-            "detail": "Left Ankle Sprain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Chet Holmgren",
             "player_id": "4433255",
             "position": "C",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-31T01:02:00+00:00",
-            "detail": "Right Knee",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -2775,10 +2823,10 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T19:35:00+00:00",
-            "detail": "Illness",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Illness",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -2790,11 +2838,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-23T18:43:00+00:00",
-            "detail": "Left Leg Fracture",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Ankle Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -2805,11 +2853,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-31T01:16:00+00:00",
-            "detail": "Left Shoulder Surgery",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Shoulder Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -2820,11 +2868,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-19T19:23:00+00:00",
-            "detail": "Left Knee",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -2835,17 +2883,17 @@
             "position": "C",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-18T00:01:00+00:00",
-            "detail": "Knee",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Knee Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -2997,7 +3045,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3118,7 +3166,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3178,30 +3226,15 @@
       "availability": {
         "home": [
           {
-            "player": "Jordan Clarkson",
-            "player_id": "2528426",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T23:48:00+00:00",
-            "detail": "Right Foot Plantar Fasciitis",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Landry Shamet",
             "player_id": "3914044",
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-22T22:18:00+00:00",
-            "detail": "Right Calf",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Calf Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -3213,10 +3246,10 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-22T22:23:00+00:00",
-            "detail": "Left Groin",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Athletic Pubalgia",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -3228,14 +3261,29 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-18T22:56:00+00:00",
-            "detail": "Left Calf Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Calf Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Jordan Clarkson",
+            "player_id": "2528426",
+            "position": "G",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Plantar Fasciitis",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Dec 24 21:48 UTC); nba_official: Questionable (Dec 24 23:45 UTC)"
           }
         ],
         "away": [
@@ -3255,7 +3303,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3345,6 +3393,21 @@
             "conflict": null
           },
           {
+            "player": "Franz Wagner",
+            "player_id": "4566434",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T16:18:00+00:00",
+            "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Paolo Banchero",
             "player_id": "4432573",
             "position": "F",
@@ -3360,15 +3423,15 @@
             "conflict": null
           },
           {
-            "player": "Franz Wagner",
-            "player_id": "4566434",
-            "position": "F",
+            "player": "Jase Richardson",
+            "player_id": "5239561",
+            "position": "G",
             "status": "out",
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-23T16:18:00+00:00",
-            "detail": "Left Ankle Sprain",
+            "report_time": "2026-12-23T17:24:00+00:00",
+            "detail": "Concussion",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -3399,21 +3462,6 @@
             "confirmed": false,
             "report_time": "2026-12-15T22:37:00+00:00",
             "detail": "Right Hamstring Strain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jase Richardson",
-            "player_id": "5239561",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T17:24:00+00:00",
-            "detail": "Concussion",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -3497,7 +3545,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3634,7 +3682,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3801,7 +3849,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -3866,10 +3914,10 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-14T17:28:00+00:00",
-            "detail": "Right Hamstring Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -3881,10 +3929,10 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-10T16:22:00+00:00",
-            "detail": "Right Hamstring Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -3896,10 +3944,10 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-14T22:27:00+00:00",
-            "detail": "Right Knee Surgery",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Knee Surgery",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -3938,21 +3986,6 @@
             "conflict": null
           },
           {
-            "player": "Mouhamed Gueye",
-            "player_id": "4712863",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T15:46:00+00:00",
-            "detail": "Left Foot Fracture",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jalen Johnson",
             "player_id": "4701230",
             "position": "F",
@@ -3962,6 +3995,21 @@
             "confirmed": false,
             "report_time": "2026-12-14T23:24:00+00:00",
             "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Mouhamed Gueye",
+            "player_id": "4712863",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-16T15:46:00+00:00",
+            "detail": "Left Foot Fracture",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -3998,7 +4046,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -4057,6 +4105,21 @@
       "result": null,
       "availability": {
         "home": [
+          {
+            "player": "DeMar DeRozan",
+            "player_id": "3978",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-24T23:30:00+00:00",
+            "detail": "Personal",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
           {
             "player": "Trevon Brazile",
             "player_id": "4698719",
@@ -4135,7 +4198,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -4257,16 +4320,46 @@
         ],
         "away": [
           {
+            "player": "Terrence Shannon Jr.",
+            "player_id": "4432847",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Wrist Contusion",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Bones Hyland",
+            "player_id": "4592492",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Anthony Edwards",
             "player_id": "4594268",
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-24T19:06:00+00:00",
-            "detail": "Right Knee Surgery",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -4277,32 +4370,47 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T17:45:00+00:00",
-            "detail": "Left Knee Sprain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Knee Sprain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           },
           {
-            "player": "Terrence Shannon Jr.",
-            "player_id": "4432847",
+            "player": "Donte DiVincenzo",
+            "player_id": "3934673",
             "position": "G",
             "status": "questionable",
-            "raw_status": "Day-To-Day",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-24T18:39:00+00:00",
-            "detail": "Left Wrist Bruise",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Dec 24 23:22 UTC); nba_official: Questionable (Dec 24 23:45 UTC)"
+          },
+          {
+            "player": "Jonathan Kuminga",
+            "player_id": "4433247",
+            "position": "F",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -4484,7 +4592,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -4591,6 +4699,21 @@
             "conflict": null
           },
           {
+            "player": "Karim Lopez",
+            "player_id": "5231919",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-21T19:11:00+00:00",
+            "detail": "Right Hamstring Strain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Richie Saunders",
             "player_id": "5105462",
             "position": "G",
@@ -4619,24 +4742,9 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
-          },
-          {
-            "player": "Karim Lopez",
-            "player_id": "5231919",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-21T19:11:00+00:00",
-            "detail": "Right Hamstring Strain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -4711,6 +4819,21 @@
             "conflict": null
           },
           {
+            "player": "Jamison Battle",
+            "player_id": "4431893",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T23:40:00+00:00",
+            "detail": "Ankle",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Trayce Jackson-Davis",
             "player_id": "4431684",
             "position": "F",
@@ -4735,21 +4858,6 @@
             "confirmed": false,
             "report_time": "2026-12-20T19:05:00+00:00",
             "detail": "Right Knee",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jamison Battle",
-            "player_id": "4431893",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T23:40:00+00:00",
-            "detail": "Ankle",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -4818,7 +4926,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -4885,7 +4993,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-24T20:30:00+00:00",
+            "report_time": "2026-12-24T23:45:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -4925,7 +5033,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -5107,7 +5215,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -5167,6 +5275,21 @@
       "availability": {
         "home": [
           {
+            "player": "DeMar DeRozan",
+            "player_id": "3978",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-24T23:30:00+00:00",
+            "detail": "Personal",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Trevon Brazile",
             "player_id": "4698719",
             "position": "F",
@@ -5184,16 +5307,46 @@
         ],
         "away": [
           {
+            "player": "Terrence Shannon Jr.",
+            "player_id": "4432847",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Wrist Contusion",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Bones Hyland",
+            "player_id": "4592492",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Anthony Edwards",
             "player_id": "4594268",
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-24T19:06:00+00:00",
-            "detail": "Right Knee Surgery",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -5204,32 +5357,47 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T17:45:00+00:00",
-            "detail": "Left Knee Sprain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Knee Sprain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           },
           {
-            "player": "Terrence Shannon Jr.",
-            "player_id": "4432847",
+            "player": "Donte DiVincenzo",
+            "player_id": "3934673",
             "position": "G",
             "status": "questionable",
-            "raw_status": "Day-To-Day",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-24T18:39:00+00:00",
-            "detail": "Left Wrist Bruise",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Dec 24 23:22 UTC); nba_official: Questionable (Dec 24 23:45 UTC)"
+          },
+          {
+            "player": "Jonathan Kuminga",
+            "player_id": "4433247",
+            "position": "F",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -5319,21 +5487,6 @@
             "conflict": null
           },
           {
-            "player": "Mouhamed Gueye",
-            "player_id": "4712863",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T15:46:00+00:00",
-            "detail": "Left Foot Fracture",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jalen Johnson",
             "player_id": "4701230",
             "position": "F",
@@ -5343,6 +5496,21 @@
             "confirmed": false,
             "report_time": "2026-12-14T23:24:00+00:00",
             "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Mouhamed Gueye",
+            "player_id": "4712863",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-16T15:46:00+00:00",
+            "detail": "Left Foot Fracture",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -5411,21 +5579,6 @@
             "conflict": null
           },
           {
-            "player": "Caleb Wilson",
-            "player_id": "5095151",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T16:27:00+00:00",
-            "detail": "Right Hand",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Noa Essengue",
             "player_id": "5242496",
             "position": "F",
@@ -5439,9 +5592,24 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Caleb Wilson",
+            "player_id": "5095151",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T16:27:00+00:00",
+            "detail": "Right Hand",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -5593,6 +5761,21 @@
             "conflict": null
           },
           {
+            "player": "Franz Wagner",
+            "player_id": "4566434",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T16:18:00+00:00",
+            "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Paolo Banchero",
             "player_id": "4432573",
             "position": "F",
@@ -5608,15 +5791,15 @@
             "conflict": null
           },
           {
-            "player": "Franz Wagner",
-            "player_id": "4566434",
-            "position": "F",
+            "player": "Jase Richardson",
+            "player_id": "5239561",
+            "position": "G",
             "status": "out",
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-23T16:18:00+00:00",
-            "detail": "Left Ankle Sprain",
+            "report_time": "2026-12-23T17:24:00+00:00",
+            "detail": "Concussion",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -5651,24 +5834,9 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
-          },
-          {
-            "player": "Jase Richardson",
-            "player_id": "5239561",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T17:24:00+00:00",
-            "detail": "Concussion",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -5865,7 +6033,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -5970,21 +6138,6 @@
             "conflict": null
           },
           {
-            "player": "Kyrie Irving",
-            "player_id": "6442",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-21T17:13:00+00:00",
-            "detail": "Left Knee Not Specified",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jett Howard",
             "player_id": "5105806",
             "position": "G",
@@ -6028,10 +6181,25 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Kyrie Irving",
+            "player_id": "6442",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-21T17:13:00+00:00",
+            "detail": "Left Knee Not Specified",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
           }
         ],
         "away": [],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -6121,6 +6289,21 @@
             "conflict": null
           },
           {
+            "player": "Karim Lopez",
+            "player_id": "5231919",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-21T19:11:00+00:00",
+            "detail": "Right Hamstring Strain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Richie Saunders",
             "player_id": "5105462",
             "position": "G",
@@ -6149,21 +6332,6 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
-          },
-          {
-            "player": "Karim Lopez",
-            "player_id": "5231919",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-21T19:11:00+00:00",
-            "detail": "Right Hamstring Strain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
           }
         ],
         "away": [
@@ -6173,10 +6341,10 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-14T17:28:00+00:00",
-            "detail": "Right Hamstring Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -6188,10 +6356,10 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-10T16:22:00+00:00",
-            "detail": "Right Hamstring Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -6203,17 +6371,17 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-14T22:27:00+00:00",
-            "detail": "Right Knee Surgery",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Knee Surgery",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -6273,30 +6441,15 @@
       "availability": {
         "home": [
           {
-            "player": "Alex Caruso",
-            "player_id": "2991350",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T19:33:00+00:00",
-            "detail": "Left Ankle Sprain",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Chet Holmgren",
             "player_id": "4433255",
             "position": "C",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-31T01:02:00+00:00",
-            "detail": "Right Knee",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -6308,10 +6461,10 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T19:35:00+00:00",
-            "detail": "Illness",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Illness",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -6323,11 +6476,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-23T18:43:00+00:00",
-            "detail": "Left Leg Fracture",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Ankle Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -6338,11 +6491,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-10-31T01:16:00+00:00",
-            "detail": "Left Shoulder Surgery",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Shoulder Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -6353,11 +6506,11 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-19T19:23:00+00:00",
-            "detail": "Left Knee",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -6368,11 +6521,11 @@
             "position": "C",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-11-18T00:01:00+00:00",
-            "detail": "Knee",
-            "long_term": true,
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Knee Surgery",
+            "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
@@ -6455,7 +6608,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -6592,7 +6745,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -6744,7 +6897,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -6836,7 +6989,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -6988,7 +7141,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -7063,6 +7216,21 @@
             "conflict": null
           },
           {
+            "player": "Jamison Battle",
+            "player_id": "4431893",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T23:40:00+00:00",
+            "detail": "Ankle",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Trayce Jackson-Davis",
             "player_id": "4431684",
             "position": "F",
@@ -7087,21 +7255,6 @@
             "confirmed": false,
             "report_time": "2026-12-20T19:05:00+00:00",
             "detail": "Right Knee",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
-            "player": "Jamison Battle",
-            "player_id": "4431893",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T23:40:00+00:00",
-            "detail": "Ankle",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -7185,7 +7338,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -7275,21 +7428,6 @@
             "conflict": null
           },
           {
-            "player": "Caleb Wilson",
-            "player_id": "5095151",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T16:27:00+00:00",
-            "detail": "Right Hand",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Noa Essengue",
             "player_id": "5242496",
             "position": "F",
@@ -7299,6 +7437,21 @@
             "confirmed": false,
             "report_time": "2026-12-23T23:19:00+00:00",
             "detail": "Left Hip Bruise",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Caleb Wilson",
+            "player_id": "5095151",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T16:27:00+00:00",
+            "detail": "Right Hand",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -7314,7 +7467,7 @@
             "raw_status": "Out",
             "source": "nba_official",
             "confirmed": true,
-            "report_time": "2026-12-24T20:30:00+00:00",
+            "report_time": "2026-12-24T23:45:00+00:00",
             "detail": null,
             "long_term": false,
             "late_scratch": false,
@@ -7322,7 +7475,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -7489,7 +7642,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -7581,30 +7734,15 @@
         ],
         "away": [
           {
-            "player": "Jordan Clarkson",
-            "player_id": "2528426",
-            "position": "G",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T23:48:00+00:00",
-            "detail": "Right Foot Plantar Fasciitis",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Landry Shamet",
             "player_id": "3914044",
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-22T22:18:00+00:00",
-            "detail": "Right Calf",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Calf Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -7616,10 +7754,10 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-22T22:23:00+00:00",
-            "detail": "Left Groin",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Athletic Pubalgia",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -7631,17 +7769,32 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-18T22:56:00+00:00",
-            "detail": "Left Calf Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Calf Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
+          },
+          {
+            "player": "Jordan Clarkson",
+            "player_id": "2528426",
+            "position": "G",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Plantar Fasciitis",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Dec 24 21:48 UTC); nba_official: Questionable (Dec 24 23:45 UTC)"
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -7778,7 +7931,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -7905,10 +8058,10 @@
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-14T17:28:00+00:00",
-            "detail": "Right Hamstring Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -7920,10 +8073,10 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-10T16:22:00+00:00",
-            "detail": "Right Hamstring Strain",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Hamstring Strain",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -7935,17 +8088,17 @@
             "position": "F",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-14T22:27:00+00:00",
-            "detail": "Right Knee Surgery",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Knee Surgery",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -8035,21 +8188,6 @@
             "conflict": null
           },
           {
-            "player": "Mouhamed Gueye",
-            "player_id": "4712863",
-            "position": "F",
-            "status": "out",
-            "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-16T15:46:00+00:00",
-            "detail": "Left Foot Fracture",
-            "long_term": false,
-            "late_scratch": false,
-            "restriction": false,
-            "conflict": null
-          },
-          {
             "player": "Jalen Johnson",
             "player_id": "4701230",
             "position": "F",
@@ -8059,6 +8197,21 @@
             "confirmed": false,
             "report_time": "2026-12-14T23:24:00+00:00",
             "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Mouhamed Gueye",
+            "player_id": "4712863",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-16T15:46:00+00:00",
+            "detail": "Left Foot Fracture",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -8172,7 +8325,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -8339,7 +8492,7 @@
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -8491,6 +8644,21 @@
             "conflict": null
           },
           {
+            "player": "Franz Wagner",
+            "player_id": "4566434",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T16:18:00+00:00",
+            "detail": "Left Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
             "player": "Paolo Banchero",
             "player_id": "4432573",
             "position": "F",
@@ -8506,15 +8674,15 @@
             "conflict": null
           },
           {
-            "player": "Franz Wagner",
-            "player_id": "4566434",
-            "position": "F",
+            "player": "Jase Richardson",
+            "player_id": "5239561",
+            "position": "G",
             "status": "out",
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-23T16:18:00+00:00",
-            "detail": "Left Ankle Sprain",
+            "report_time": "2026-12-23T17:24:00+00:00",
+            "detail": "Concussion",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -8549,24 +8717,313 @@
             "late_scratch": false,
             "restriction": false,
             "conflict": null
-          },
+          }
+        ],
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
+        "sources": [
+          "espn",
+          "nba_official"
+        ]
+      }
+    },
+    {
+      "game_id": "401910230",
+      "start_time": "2026-12-31T21:00:00+00:00",
+      "game_date": "2026-12-31",
+      "status": "scheduled",
+      "season_type": "regular",
+      "neutral": false,
+      "home": {
+        "id": 16,
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "net_rating": 4.1
+      },
+      "away": {
+        "id": 7,
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "net_rating": 1.92
+      },
+      "rest": {
+        "home_days": 3,
+        "away_days": 3,
+        "home_b2b": false,
+        "away_b2b": false
+      },
+      "adjustments": {
+        "rest_points": 0.0,
+        "injury_points": 0.0
+      },
+      "projection": {
+        "home_score": 115.1,
+        "away_score": 111.6,
+        "margin": 3.5,
+        "total": 226.7,
+        "spread": -3.5,
+        "home_win_prob": 0.6044,
+        "away_win_prob": 0.3956,
+        "margin_range_80": [
+          -13.5,
+          20.6
+        ],
+        "total_range_80": [
+          202.8,
+          250.6
+        ],
+        "pace": 102.2
+      },
+      "market": null,
+      "edges": null,
+      "result": null,
+      "availability": {
+        "home": [
           {
-            "player": "Jase Richardson",
-            "player_id": "5239561",
+            "player": "Terrence Shannon Jr.",
+            "player_id": "4432847",
             "position": "G",
             "status": "out",
             "raw_status": "Out",
-            "source": "espn",
-            "confirmed": false,
-            "report_time": "2026-12-23T17:24:00+00:00",
-            "detail": "Concussion",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Wrist Contusion",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Bones Hyland",
+            "player_id": "4592492",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Right Ankle Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Anthony Edwards",
+            "player_id": "4594268",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Joan Beringer",
+            "player_id": "5279133",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": "Injury/Illness - Left Knee Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Donte DiVincenzo",
+            "player_id": "3934673",
+            "position": "G",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": "espn: Out (Dec 24 23:22 UTC); nba_official: Questionable (Dec 24 23:45 UTC)"
+          },
+          {
+            "player": "Jonathan Kuminga",
+            "player_id": "4433247",
+            "position": "F",
+            "status": "questionable",
+            "raw_status": "Questionable",
+            "source": "nba_official",
+            "confirmed": true,
+            "report_time": "2026-12-24T23:45:00+00:00",
+            "detail": null,
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
             "conflict": null
           }
         ],
-        "updated_at": "2026-12-24T20:42:48.377790+00:00",
+        "away": [
+          {
+            "player": "DeMar DeRozan",
+            "player_id": "3978",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-24T23:30:00+00:00",
+            "detail": "Personal",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Trevon Brazile",
+            "player_id": "4698719",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T01:03:00+00:00",
+            "detail": "Right Thumb Sprain",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          }
+        ],
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
+        "sources": [
+          "espn",
+          "nba_official"
+        ]
+      }
+    },
+    {
+      "game_id": "401910231",
+      "start_time": "2026-12-31T23:00:00+00:00",
+      "game_date": "2026-12-31",
+      "status": "scheduled",
+      "season_type": "regular",
+      "neutral": false,
+      "home": {
+        "id": 23,
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "net_rating": -8.53
+      },
+      "away": {
+        "id": 17,
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "net_rating": -4.43
+      },
+      "rest": {
+        "home_days": 2,
+        "away_days": 2,
+        "home_b2b": false,
+        "away_b2b": false
+      },
+      "adjustments": {
+        "rest_points": 0.0,
+        "injury_points": 0.0
+      },
+      "projection": {
+        "home_score": 109.8,
+        "away_score": 112.7,
+        "margin": -2.9,
+        "total": 222.5,
+        "spread": 2.9,
+        "home_win_prob": 0.4149,
+        "away_win_prob": 0.5851,
+        "margin_range_80": [
+          -19.9,
+          14.2
+        ],
+        "total_range_80": [
+          198.6,
+          246.4
+        ],
+        "pace": 100.8
+      },
+      "market": null,
+      "edges": null,
+      "result": null,
+      "availability": {
+        "home": [
+          {
+            "player": "Ben Simmons",
+            "player_id": "3907387",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-10-21T04:22:00+00:00",
+            "detail": "Right Achilles Surgery",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Leaky Black",
+            "player_id": "4395650",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-23T21:22:00+00:00",
+            "detail": "Left Ankle Soreness",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          },
+          {
+            "player": "Keegan Murray",
+            "player_id": "4594327",
+            "position": "F",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-12-24T01:01:00+00:00",
+            "detail": "Left Ankle",
+            "long_term": false,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          }
+        ],
+        "away": [
+          {
+            "player": "Nolan Traore",
+            "player_id": "5279130",
+            "position": "G",
+            "status": "out",
+            "raw_status": "Out",
+            "source": "espn",
+            "confirmed": false,
+            "report_time": "2026-11-23T15:22:00+00:00",
+            "detail": "Right Hamstring Strain",
+            "long_term": true,
+            "late_scratch": false,
+            "restriction": false,
+            "conflict": null
+          }
+        ],
+        "updated_at": "2026-12-24T23:50:50.657211+00:00",
         "sources": [
           "espn",
           "nba_official"
@@ -21006,7 +21463,7 @@
       "note": "Walk-forward: each game projected with ratings from earlier games only, computed after the fact."
     },
     "ledger": {
-      "tracked": 409,
+      "tracked": 411,
       "graded": 361,
       "by_version": {
         "1.1.0": {
