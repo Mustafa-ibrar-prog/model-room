@@ -2,7 +2,7 @@
   "schema_version": 1,
   "league": "nfl",
   "kind": "player_props",
-  "generated_at": "2026-12-25T15:08:17+00:00",
+  "generated_at": "2026-12-25T16:08:06+00:00",
   "season": 2026,
   "week": 16,
   "model": {
@@ -10,7 +10,7 @@
     "version": "0.1.1",
     "default_version": "0.1.0",
     "params_hash": "5e6e087475f07bab",
-    "inputs_hash": "94fd032e5061305d",
+    "inputs_hash": "9d6f39190e52c5d5",
     "status": "test site only: 0.1.0 + the live injury feed (ESPN, nflverse) for availability and starters, and the inexperienced-QB passing factor. 0.1.0 keeps running in the ledger as a shadow; rollback = MODELROOM_NFL_PROPS_VERSION=0.1.0",
     "fitted_at": "2026-11-04T19:00:00+00:00",
     "sims": 10000,
@@ -20,11 +20,11 @@
     },
     "independence": "Uses only player, team and game-engine data. Exchange prices are never an input; they are compared afterwards.",
     "injury_feed": {
-      "generated_at": "2026-12-25T15:07:26.730790+00:00",
+      "generated_at": "2026-12-25T16:06:57.904198+00:00",
       "sources": {
         "espn": {
           "ok": true,
-          "rows": 1112,
+          "rows": 1113,
           "errors": []
         },
         "nflverse": {
@@ -45,7 +45,7 @@
     ]
   },
   "data": {
-    "last_ingest": "2026-12-25T15:07:07+00:00",
+    "last_ingest": "2026-12-25T16:06:38+00:00",
     "results_through": "2026-12-24",
     "markets": [
       {
@@ -199318,7 +199318,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-25T13:16:00+00:00",
+            "report_time": "2026-12-25T15:09:00+00:00",
             "detail": "Not Specified Knee - Meniscus Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -374076,7 +374076,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-25T13:16:00+00:00",
+            "report_time": "2026-12-25T15:09:00+00:00",
             "detail": "Not Specified Knee - Meniscus Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -376907,7 +376907,7 @@
               "source": "espn",
               "confirmed": false,
               "report_time": "2026-12-25T05:39:00+00:00",
-              "comment": "Bigsby rushed 12 times for 69 yards and a touchdown and brought in both targets for minus-12 yards in the Eagles' 17-13 loss to the Texans on Thursday. With Saquon Barkley (IR, neck) out of the equation, Bigsby and A.J. Dillon handled the Eagles' ground attack Thursday. Bigsby logged two fewer carries than Dillon, but he outgained his backfield mate by 25 rushing yards and was the only one of the two to get into the end zone. Bigsby's rushing touchdown, his second of the season, came on a 19-yard run just before the midway point of the second quarter, and it served as the longest rush of the night for either squad. Bigsby should remain in an expanded role in a Week 17 road matchup against the 49ers on Sunday, Jan. 3.",
+              "comment": "Bigsby rushed 12 times for 69 yards and a touchdown and brought in both targets for minus-12 yards in the Eagles' 17-13 loss to the Texans on Thursday. With Saquon Barkley (IR, neck) out of the equation and Will Shipley (oblique) also unavailable, Bigsby and A.J. Dillon handled the Eagles' ground attack Thursday. Bigsby logged two fewer carries than Dillon, but he outgained his backfield mate by 25 rushing yards and was the only one of the two to get into the end zone. Bigsby's rushing touchdown, his second of the season, came on a 19-yard run just before the midway point of the second quarter, and it served as the longest rush of the night for either squad. Bigsby should remain in an expanded role in a Week 17 road matchup against the 49ers on Sunday, Jan. 3.",
               "conflict": null,
               "notes": []
             },
@@ -378247,7 +378247,7 @@
           "opp": "SF",
           "position": "WR",
           "game_id": "2026_17_PHI_SF",
-          "injury_status": null,
+          "injury_status": "Available",
           "markets": {
             "rushing_yards": {
               "label": "Rushing yards",
@@ -378898,9 +378898,18 @@
             "qb_note": null,
             "team_pass_attempts": 30.2,
             "team_carries": 23.5,
-            "injury_status": null,
+            "injury_status": "Available",
             "snap_share_recent": 0.898,
-            "availability": null,
+            "availability": {
+              "status": "available",
+              "raw_status": "Active",
+              "source": "espn",
+              "confirmed": false,
+              "report_time": "2026-12-25T15:17:00+00:00",
+              "comment": "Lemon recorded four receptions for 34 yards on seven targets Thursday in a loss to the Texans. Cold, rainy conditions impacted both teams' passing games, as Philadelphia and Houston each finished with less than 115 new passing yards. In that context, Lemon's line wasn't awful, and he led his squad with four catches while co-leading with seven targets, though he averaged only 8.5 yards per reception. Lemon has finished with exactly four catches in three straight games, settling between 34 and 64 receiving yads with no touchdowns during that span. While those numbers are consistent, they aren't going to win any fantasy championships, and with Tanner McKee set to play out the season as Philadelphia's quarterback, Lemon isn't going to be a recommended option for managers in the closing weeks of the campaign.",
+              "conflict": null,
+              "notes": []
+            },
             "teammates_out_detail": [
               {
                 "name": "Saquon Barkley",
@@ -380613,8 +380622,8 @@
               "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-12-23T21:51:00+00:00",
-              "comment": "Stowers (ankle) doesn't have an injury designation for Thursday's game against the Texans. Philadelphia listed Stowers as a limited practice participant throughout the week, but he showed enough during his time on the field to get the green light for Thursday. With top tight end Dallas Goedert (shoulder) also cleared to play following a three-game absence, Stowers could shift back into a more muted role in the Philadelphia passing game. While Goedert was out the past three weeks, Stowers posted a collective 7-55-0 receiving line on 11 targets.",
+              "report_time": "2026-12-25T15:23:00+00:00",
+              "comment": "Stowers did not catch his only target Thursday in a Week 16 loss to Houston. Stowers was able to suit up despite managing an ankle injury during the week, but he moved back into a complementary role due to Dallas Goedert's return from a three-game absence. Goedert posted a 3-39-0 line on three targets while leading the team's tight ends with 50 offensive snaps, well ahead of Stowers' 27, Zach Ertz's four and Johnny Mundt's three. As long as Goedert remains healthy, Stowers seems likely to be quiet again next Sunday in San Francisco against the 49ers.",
               "conflict": null,
               "notes": []
             },
@@ -388274,7 +388283,7 @@
             "source": "espn",
             "confirmed": false,
             "report_time": "2026-12-23T21:08:00+00:00",
-            "detail": "Not Specified Neck Stinger",
+            "detail": null,
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
