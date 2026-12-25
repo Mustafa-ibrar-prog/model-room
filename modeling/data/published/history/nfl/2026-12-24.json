@@ -9,8 +9,11 @@
       "start_time": "2026-12-25T01:15:00+00:00",
       "home": "PHI",
       "away": "HOU",
-      "status": "scheduled",
-      "final": null,
+      "status": "final",
+      "final": {
+        "home": 13,
+        "away": 17
+      },
       "pregame": {
         "generated_at": "2026-12-25T00:46:42+00:00",
         "model_version": "1.0.1",
@@ -20,7 +23,11 @@
         "pred_total": 39.16,
         "home_win_prob": 0.4723
       },
-      "result": null,
+      "result": {
+        "margin_error": 3.1,
+        "total_error": 9.2,
+        "winner_correct": true
+      },
       "market": {
         "source": "the_odds_api",
         "captured_at": "2026-12-22T20:06:26+00:00",
@@ -29,14 +36,14 @@
           "pick": "home",
           "model_prob": 0.6675,
           "push_prob": 0.0276,
-          "result": null
+          "result": "win"
         },
         "total": {
           "line": 36.5,
           "pick": "over",
           "model_prob": 0.579,
           "push_prob": 0.0,
-          "result": null
+          "result": "loss"
         },
         "implied_scores": {
           "home": 14.8,
@@ -53,24 +60,24 @@
       "team": "PHI",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.24,
           "sd": 0.51,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.2158,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0253,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -79,52 +86,52 @@
           "mean": 9.57,
           "sd": 8.01,
           "support": "ok",
-          "actual": null,
+          "actual": 7.4,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.7104,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.5199,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.4073,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.308,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.2011,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.1248,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0869,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.035,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0138,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -133,37 +140,37 @@
           "mean": 18.7,
           "sd": 15.27,
           "support": "ok",
-          "actual": null,
+          "actual": 19.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.7921,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.5988,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.4156,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.2776,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1831,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0765,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -172,67 +179,67 @@
           "mean": 42.86,
           "sd": 41.08,
           "support": "ok",
-          "actual": null,
+          "actual": 34.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.8952,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.7695,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.6154,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.4672,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.3484,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.2563,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.1831,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.1311,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0928,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0647,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0265,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0108,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -241,57 +248,57 @@
           "mean": 3.77,
           "sd": 2.84,
           "support": "ok",
-          "actual": null,
+          "actual": 4.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9678,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.8659,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.6987,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.5139,
-              "hit": null
+              "hit": true
             },
             {
               "k": 5.0,
               "p": 0.3453,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.2177,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.1327,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0766,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0408,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0218,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -300,37 +307,37 @@
           "mean": 43.26,
           "sd": 41.34,
           "support": "ok",
-          "actual": null,
+          "actual": 34.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.7141,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.3581,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.1542,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0624,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0247,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0099,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -339,62 +346,62 @@
           "mean": 0.4,
           "sd": 4.75,
           "support": "insufficient",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0037,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0018,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0012,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0007,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0003,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0003,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -407,24 +414,24 @@
       "team": "PHI",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.49,
           "sd": 0.73,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.3927,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0883,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -433,52 +440,52 @@
           "mean": 15.4,
           "sd": 10.67,
           "support": "ok",
-          "actual": null,
+          "actual": 7.4,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.8967,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.782,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.6929,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.6033,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.4673,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.3469,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.2764,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1519,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0789,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -487,37 +494,37 @@
           "mean": 26.95,
           "sd": 18.65,
           "support": "ok",
-          "actual": null,
+          "actual": 31.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9295,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.8191,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.6701,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.5181,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.3869,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.1964,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -526,67 +533,67 @@
           "mean": 72.17,
           "sd": 57.57,
           "support": "ok",
-          "actual": null,
+          "actual": 44.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9745,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.9276,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.8587,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.7724,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.6791,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.5753,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.4807,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.394,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.3134,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.248,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.132,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0704,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -595,57 +602,57 @@
           "mean": 5.26,
           "sd": 3.22,
           "support": "ok",
-          "actual": null,
+          "actual": 3.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9934,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.9606,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.8856,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.7646,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.6075,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.4473,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.3123,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.2031,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.1236,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0775,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -654,37 +661,37 @@
           "mean": 72.2,
           "sd": 57.58,
           "support": "ok",
-          "actual": null,
+          "actual": 44.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.9095,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.6961,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.444,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.2478,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.1279,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0661,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -693,62 +700,62 @@
           "mean": 0.02,
           "sd": 0.95,
           "support": "insufficient",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -761,24 +768,24 @@
       "team": "PHI",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.24,
           "sd": 0.51,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.2047,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0277,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -787,52 +794,52 @@
           "mean": 7.32,
           "sd": 7.11,
           "support": "ok",
-          "actual": null,
+          "actual": 6.9,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.5632,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.3696,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.2711,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.1973,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.1172,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.0681,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0458,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0181,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0065,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -841,37 +848,37 @@
           "mean": 13.85,
           "sd": 12.46,
           "support": "ok",
-          "actual": null,
+          "actual": 18.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.6521,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.4331,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.259,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1499,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0825,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0275,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -880,67 +887,67 @@
           "mean": 29.69,
           "sd": 32.41,
           "support": "ok",
-          "actual": null,
+          "actual": 39.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.7906,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.5948,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.4124,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.2735,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.1814,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.1186,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0769,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0499,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0331,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.022,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0082,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0029,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -949,57 +956,57 @@
           "mean": 2.9,
           "sd": 2.56,
           "support": "ok",
-          "actual": null,
+          "actual": 3.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9203,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.7442,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.5295,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.3394,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.1986,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.1155,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.0634,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0351,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0192,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0094,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1008,37 +1015,37 @@
           "mean": 30.01,
           "sd": 32.54,
           "support": "ok",
-          "actual": null,
+          "actual": 39.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.5195,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.1817,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.0596,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.02,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0072,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0024,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -1051,7 +1058,7 @@
       "team": "PHI",
       "generated_at": "2026-12-20T22:05:58+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": false,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
@@ -1413,7 +1420,7 @@
       "team": "PHI",
       "generated_at": "2026-12-23T15:06:37+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": false,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
@@ -1767,7 +1774,7 @@
       "team": "PHI",
       "generated_at": "2026-12-23T15:06:37+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": false,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
@@ -2155,24 +2162,24 @@
       "team": "PHI",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.31,
           "sd": 0.59,
           "support": "ok",
-          "actual": null,
+          "actual": 1.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.2559,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.0436,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2181,52 +2188,52 @@
           "mean": 6.59,
           "sd": 6.31,
           "support": "ok",
-          "actual": null,
+          "actual": 13.7,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.5101,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.3337,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.2317,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.162,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.0879,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.0424,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0283,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0091,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0027,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2235,37 +2242,37 @@
           "mean": 3.07,
           "sd": 7.18,
           "support": "limited",
-          "actual": null,
+          "actual": -6.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.1022,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.0444,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0225,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0107,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0067,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0031,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2274,67 +2281,67 @@
           "mean": 4.32,
           "sd": 10.85,
           "support": "limited",
-          "actual": null,
+          "actual": -12.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.1211,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0443,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0178,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0081,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0037,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0017,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0008,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0004,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0003,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0003,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2343,57 +2350,57 @@
           "mean": 0.62,
           "sd": 1.2,
           "support": "limited",
-          "actual": null,
+          "actual": 2.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.3297,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.1119,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.0466,
-              "hit": null
+              "hit": false
             },
             {
               "k": 4.0,
               "p": 0.0191,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.0076,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.0032,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.0015,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0005,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2402,37 +2409,37 @@
           "mean": 41.38,
           "sd": 38.85,
           "support": "ok",
-          "actual": null,
+          "actual": 57.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.6942,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.3435,
-              "hit": null
+              "hit": true
             },
             {
               "k": 75.0,
               "p": 0.1421,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0533,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0204,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0079,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2441,32 +2448,32 @@
           "mean": 9.07,
           "sd": 7.23,
           "support": "ok",
-          "actual": null,
+          "actual": 12.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.8528,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.5071,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.178,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0476,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0096,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2475,62 +2482,62 @@
           "mean": 37.06,
           "sd": 37.23,
           "support": "ok",
-          "actual": null,
+          "actual": 69.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.8854,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.7512,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.6043,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.4579,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.3313,
-              "hit": null
+              "hit": true
             },
             {
               "k": 60.0,
               "p": 0.2396,
-              "hit": null
+              "hit": true
             },
             {
               "k": 70.0,
               "p": 0.1633,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.109,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0736,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0507,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0194,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -2543,7 +2550,7 @@
       "team": "HOU",
       "generated_at": "2026-12-22T15:06:49+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": false,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
@@ -2931,7 +2938,7 @@
       "team": "HOU",
       "generated_at": "2026-12-24T23:52:12+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": false,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
@@ -3285,24 +3292,24 @@
       "team": "HOU",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.42,
           "sd": 0.68,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.3539,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0684,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3311,52 +3318,52 @@
           "mean": 12.56,
           "sd": 8.11,
           "support": "ok",
-          "actual": null,
+          "actual": 9.9,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.8834,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.7258,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.6065,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.4839,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.324,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.2057,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1466,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0606,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0242,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3365,37 +3372,37 @@
           "mean": 9.04,
           "sd": 11.26,
           "support": "ok",
-          "actual": null,
+          "actual": 9.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.3935,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.2074,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1142,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.066,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0387,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0139,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3404,67 +3411,67 @@
           "mean": 16.14,
           "sd": 22.76,
           "support": "ok",
-          "actual": null,
+          "actual": 11.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.5386,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.2952,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1618,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0898,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0513,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0291,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0187,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0111,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0069,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0036,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0015,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0005,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3473,57 +3480,57 @@
           "mean": 2.2,
           "sd": 2.36,
           "support": "ok",
-          "actual": null,
+          "actual": 2.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.8259,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.5769,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.3589,
-              "hit": null
+              "hit": false
             },
             {
               "k": 4.0,
               "p": 0.2053,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.1134,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.0594,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.0328,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0173,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0108,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0052,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3532,37 +3539,37 @@
           "mean": 78.23,
           "sd": 49.76,
           "support": "ok",
-          "actual": null,
+          "actual": 79.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.9651,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.8116,
-              "hit": null
+              "hit": true
             },
             {
               "k": 75.0,
               "p": 0.5423,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.28,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.1243,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0525,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3571,32 +3578,32 @@
           "mean": 17.16,
           "sd": 8.73,
           "support": "ok",
-          "actual": null,
+          "actual": 17.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.9927,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.9393,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.7703,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.4726,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1842,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3605,62 +3612,62 @@
           "mean": 62.09,
           "sd": 44.11,
           "support": "ok",
-          "actual": null,
+          "actual": 68.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9867,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.9558,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.8977,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.8101,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.6989,
-              "hit": null
+              "hit": true
             },
             {
               "k": 60.0,
               "p": 0.573,
-              "hit": null
+              "hit": true
             },
             {
               "k": 70.0,
               "p": 0.451,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.3439,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.2466,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.171,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0667,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -3673,24 +3680,24 @@
       "team": "HOU",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.32,
           "sd": 0.59,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.2715,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0446,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3699,52 +3706,52 @@
           "mean": 10.37,
           "sd": 8.55,
           "support": "ok",
-          "actual": null,
+          "actual": 3.5,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.7389,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.5615,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.4545,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.3584,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.2364,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.1498,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1086,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0494,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0209,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3753,37 +3760,37 @@
           "mean": 19.77,
           "sd": 16.2,
           "support": "ok",
-          "actual": null,
+          "actual": 4.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.8131,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.6343,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.4504,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.3073,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.2057,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0899,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3792,67 +3799,67 @@
           "mean": 45.26,
           "sd": 43.17,
           "support": "ok",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9031,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.7779,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.6402,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.5045,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.3909,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.2886,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.2074,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.1488,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.1053,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0752,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0329,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0148,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3861,57 +3868,57 @@
           "mean": 3.74,
           "sd": 2.81,
           "support": "ok",
-          "actual": null,
+          "actual": 3.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9677,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.866,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.6972,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.5179,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.3416,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.2082,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.1228,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0692,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.037,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0211,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3920,37 +3927,37 @@
           "mean": 47.17,
           "sd": 44.35,
           "support": "ok",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.7509,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.4237,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.1896,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0794,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0344,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0147,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3959,62 +3966,62 @@
           "mean": 1.91,
           "sd": 10.92,
           "support": "insufficient",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0301,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0152,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0093,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0055,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0035,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0026,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.002,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0014,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0007,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0004,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0002,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -4027,24 +4034,24 @@
       "team": "HOU",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.22,
           "sd": 0.49,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.1939,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.024,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4053,52 +4060,52 @@
           "mean": 8.28,
           "sd": 7.38,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.6403,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.4398,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.3303,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.2373,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.1412,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.0823,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0586,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0237,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0088,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4107,37 +4114,37 @@
           "mean": 14.56,
           "sd": 11.85,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.6924,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.4614,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.2726,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1517,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0826,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0262,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4146,67 +4153,67 @@
           "mean": 34.1,
           "sd": 34.03,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.8488,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.6731,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.4936,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.3529,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.2391,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.1588,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.1044,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0676,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0446,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0291,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0114,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0037,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4215,57 +4222,57 @@
           "mean": 3.54,
           "sd": 2.88,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9528,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.8279,
-              "hit": null
+              "hit": false
             },
             {
               "k": 3.0,
               "p": 0.6491,
-              "hit": null
+              "hit": false
             },
             {
               "k": 4.0,
               "p": 0.465,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.3011,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.1865,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.1121,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0661,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0393,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.021,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4274,37 +4281,37 @@
           "mean": 34.1,
           "sd": 34.02,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.5919,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.2383,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.0786,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0262,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0098,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.003,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -4317,24 +4324,24 @@
       "team": "HOU",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.18,
           "sd": 0.46,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.148,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0223,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4343,52 +4350,52 @@
           "mean": 17.43,
           "sd": 8.78,
           "support": "ok",
-          "actual": null,
+          "actual": 14.06,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.9765,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.9197,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.8557,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.7698,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.6066,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.4385,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.3412,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1605,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0705,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4397,17 +4404,17 @@
           "mean": 0.71,
           "sd": 0.84,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.4799,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.1816,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4416,32 +4423,32 @@
           "mean": 34.0,
           "sd": 7.86,
           "support": "ok",
-          "actual": null,
+          "actual": 28.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.8653,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.6761,
-              "hit": null
+              "hit": false
             },
             {
               "k": 35.0,
               "p": 0.4405,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.2239,
-              "hit": null
+              "hit": false
             },
             {
               "k": 45.0,
               "p": 0.0823,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4450,47 +4457,47 @@
           "mean": 21.24,
           "sd": 5.69,
           "support": "ok",
-          "actual": null,
+          "actual": 16.0,
           "thresholds": [
             {
               "k": 14.0,
               "p": 0.9156,
-              "hit": null
+              "hit": true
             },
             {
               "k": 16.0,
               "p": 0.8297,
-              "hit": null
+              "hit": true
             },
             {
               "k": 18.0,
               "p": 0.7106,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.5714,
-              "hit": null
+              "hit": false
             },
             {
               "k": 22.0,
               "p": 0.4308,
-              "hit": null
+              "hit": false
             },
             {
               "k": 24.0,
               "p": 0.2966,
-              "hit": null
+              "hit": false
             },
             {
               "k": 26.0,
               "p": 0.1925,
-              "hit": null
+              "hit": false
             },
             {
               "k": 28.0,
               "p": 0.1107,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4499,22 +4506,22 @@
           "mean": 1.59,
           "sd": 1.29,
           "support": "ok",
-          "actual": null,
+          "actual": 2.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.8027,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.4359,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.1695,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4523,52 +4530,52 @@
           "mean": 234.27,
           "sd": 108.14,
           "support": "ok",
-          "actual": null,
+          "actual": 114.0,
           "thresholds": [
             {
               "k": 150.0,
               "p": 0.8899,
-              "hit": null
+              "hit": false
             },
             {
               "k": 175.0,
               "p": 0.777,
-              "hit": null
+              "hit": false
             },
             {
               "k": 200.0,
               "p": 0.6285,
-              "hit": null
+              "hit": false
             },
             {
               "k": 225.0,
               "p": 0.4717,
-              "hit": null
+              "hit": false
             },
             {
               "k": 250.0,
               "p": 0.3331,
-              "hit": null
+              "hit": false
             },
             {
               "k": 275.0,
               "p": 0.2228,
-              "hit": null
+              "hit": false
             },
             {
               "k": 300.0,
               "p": 0.1425,
-              "hit": null
+              "hit": false
             },
             {
               "k": 325.0,
               "p": 0.0895,
-              "hit": null
+              "hit": false
             },
             {
               "k": 350.0,
               "p": 0.057,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4577,32 +4584,32 @@
           "mean": 4.67,
           "sd": 5.85,
           "support": "ok",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.4192,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.1335,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.0322,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0066,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0012,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4611,62 +4618,62 @@
           "mean": 20.63,
           "sd": 31.25,
           "support": "ok",
-          "actual": null,
+          "actual": 15.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.6075,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.427,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.2889,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.1952,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.1302,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0854,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0564,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0371,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0249,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0163,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0063,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -4679,24 +4686,24 @@
       "team": "HOU",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.44,
           "sd": 0.7,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.3614,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.077,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4705,52 +4712,52 @@
           "mean": 15.33,
           "sd": 10.81,
           "support": "ok",
-          "actual": null,
+          "actual": 4.3,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.892,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.7792,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.69,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.5941,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.457,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.3402,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.2774,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1525,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0801,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4759,37 +4766,37 @@
           "mean": 25.86,
           "sd": 18.21,
           "support": "ok",
-          "actual": null,
+          "actual": 3.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9209,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.8019,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.6439,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.484,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.3453,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.1734,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4798,67 +4805,67 @@
           "mean": 71.2,
           "sd": 59.16,
           "support": "ok",
-          "actual": null,
+          "actual": 8.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9704,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.9198,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.8531,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.7657,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.6646,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.5607,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.4622,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.3715,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.2979,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.2344,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.13,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0679,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4867,57 +4874,57 @@
           "mean": 5.43,
           "sd": 3.43,
           "support": "ok",
-          "actual": null,
+          "actual": 3.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9925,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.9574,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.8847,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.767,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.6284,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.4724,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.3381,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.2281,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.1462,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0921,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4926,37 +4933,37 @@
           "mean": 72.4,
           "sd": 59.73,
           "support": "ok",
-          "actual": null,
+          "actual": 13.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.9053,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.691,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.4382,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.2434,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.1328,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0674,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4965,62 +4972,62 @@
           "mean": 1.2,
           "sd": 8.47,
           "support": "insufficient",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0149,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0088,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0053,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0031,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.002,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0013,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0009,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0007,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0005,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0005,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -5033,24 +5040,24 @@
       "team": "HOU",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.25,
           "sd": 0.53,
           "support": "ok",
-          "actual": null,
+          "actual": 1.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.2188,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.031,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5059,52 +5066,52 @@
           "mean": 7.88,
           "sd": 7.83,
           "support": "ok",
-          "actual": null,
+          "actual": 18.6,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.5866,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.3974,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.3021,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.2236,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.1407,
-              "hit": null
+              "hit": true
             },
             {
               "k": 18.0,
               "p": 0.0876,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.0631,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0271,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0116,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5113,37 +5120,37 @@
           "mean": 17.58,
           "sd": 16.69,
           "support": "ok",
-          "actual": null,
+          "actual": 29.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.7227,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.5464,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.3894,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.2601,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.1789,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0847,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5152,67 +5159,67 @@
           "mean": 35.77,
           "sd": 40.18,
           "support": "ok",
-          "actual": null,
+          "actual": 66.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.8099,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.6503,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.4903,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.3599,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.2587,
-              "hit": null
+              "hit": true
             },
             {
               "k": 60.0,
               "p": 0.1861,
-              "hit": null
+              "hit": true
             },
             {
               "k": 70.0,
               "p": 0.1328,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0942,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.067,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.048,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0209,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0094,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5221,57 +5228,57 @@
           "mean": 2.77,
           "sd": 2.49,
           "support": "ok",
-          "actual": null,
+          "actual": 6.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9139,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.7262,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.4963,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.312,
-              "hit": null
+              "hit": true
             },
             {
               "k": 5.0,
               "p": 0.1777,
-              "hit": null
+              "hit": true
             },
             {
               "k": 6.0,
               "p": 0.1005,
-              "hit": null
+              "hit": true
             },
             {
               "k": 7.0,
               "p": 0.054,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0295,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0155,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0078,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5280,37 +5287,37 @@
           "mean": 35.77,
           "sd": 40.18,
           "support": "ok",
-          "actual": null,
+          "actual": 66.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.5836,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.259,
-              "hit": null
+              "hit": true
             },
             {
               "k": 75.0,
               "p": 0.1074,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0444,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0185,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.008,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5319,62 +5326,62 @@
           "mean": 0.01,
           "sd": 0.38,
           "support": "insufficient",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -5387,24 +5394,24 @@
       "team": "HOU",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.21,
           "sd": 0.48,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.1821,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0222,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5413,52 +5420,52 @@
           "mean": 6.71,
           "sd": 7.55,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.496,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.3249,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.2376,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.1717,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.1047,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.065,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0481,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0202,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0088,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5467,37 +5474,37 @@
           "mean": 17.54,
           "sd": 19.16,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.6782,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.5295,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.3883,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.2762,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1955,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0993,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5506,67 +5513,67 @@
           "mean": 32.54,
           "sd": 40.91,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.7415,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.5777,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.428,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.3176,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.2247,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.1559,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.1148,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.083,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0626,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0441,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0195,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0094,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5575,57 +5582,57 @@
           "mean": 2.2,
           "sd": 2.25,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.8512,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.5947,
-              "hit": null
+              "hit": false
             },
             {
               "k": 3.0,
               "p": 0.3615,
-              "hit": null
+              "hit": false
             },
             {
               "k": 4.0,
               "p": 0.2007,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.1046,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.0545,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.0288,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0155,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0082,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0046,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5634,37 +5641,37 @@
           "mean": 32.55,
           "sd": 40.92,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.5096,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.2235,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.0925,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0407,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0172,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.008,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5673,62 +5680,62 @@
           "mean": 0.01,
           "sd": 0.62,
           "support": "insufficient",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -5741,24 +5748,24 @@
       "team": "PHI",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.14,
           "sd": 0.39,
           "support": "limited",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.1264,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0116,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5767,52 +5774,52 @@
           "mean": 5.1,
           "sd": 5.85,
           "support": "limited",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.3824,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.2219,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.1482,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.0982,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.0534,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.0282,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0186,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0062,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0021,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5821,37 +5828,37 @@
           "mean": 11.12,
           "sd": 11.48,
           "support": "limited",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.5279,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.3174,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1792,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1015,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.056,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0156,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5860,67 +5867,67 @@
           "mean": 21.25,
           "sd": 26.8,
           "support": "limited",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.6503,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.4198,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.2587,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.155,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0939,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0561,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0341,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0222,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0139,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0091,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0032,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0009,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5929,57 +5936,57 @@
           "mean": 2.12,
           "sd": 2.2,
           "support": "limited",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.8398,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.5695,
-              "hit": null
+              "hit": false
             },
             {
               "k": 3.0,
               "p": 0.3421,
-              "hit": null
+              "hit": false
             },
             {
               "k": 4.0,
               "p": 0.1872,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.0971,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.0503,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.0276,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0149,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0066,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0031,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -5988,37 +5995,37 @@
           "mean": 21.25,
           "sd": 26.81,
           "support": "limited",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.333,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0895,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.0243,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0078,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0026,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0007,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -6031,24 +6038,24 @@
       "team": "PHI",
       "generated_at": "2026-12-25T00:19:23+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.11,
           "sd": 0.37,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.0917,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0121,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -6057,52 +6064,52 @@
           "mean": 11.64,
           "sd": 6.99,
           "support": "ok",
-          "actual": null,
+          "actual": 5.26,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.8888,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.7198,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.5784,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.4385,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.266,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.1497,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1007,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0316,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0098,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -6111,17 +6118,17 @@
           "mean": 0.66,
           "sd": 0.82,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.4618,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.1647,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -6130,32 +6137,32 @@
           "mean": 27.88,
           "sd": 7.79,
           "support": "ok",
-          "actual": null,
+          "actual": 26.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.6298,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.3869,
-              "hit": null
+              "hit": false
             },
             {
               "k": 35.0,
               "p": 0.18,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.061,
-              "hit": null
+              "hit": false
             },
             {
               "k": 45.0,
               "p": 0.0168,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -6164,47 +6171,47 @@
           "mean": 17.49,
           "sd": 5.51,
           "support": "ok",
-          "actual": null,
+          "actual": 14.0,
           "thresholds": [
             {
               "k": 14.0,
               "p": 0.7406,
-              "hit": null
+              "hit": true
             },
             {
               "k": 16.0,
               "p": 0.6,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.4463,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.308,
-              "hit": null
+              "hit": false
             },
             {
               "k": 22.0,
               "p": 0.1914,
-              "hit": null
+              "hit": false
             },
             {
               "k": 24.0,
               "p": 0.1155,
-              "hit": null
+              "hit": false
             },
             {
               "k": 26.0,
               "p": 0.0589,
-              "hit": null
+              "hit": false
             },
             {
               "k": 28.0,
               "p": 0.0276,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -6213,22 +6220,22 @@
           "mean": 1.05,
           "sd": 1.06,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.6393,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.2353,
-              "hit": null
+              "hit": false
             },
             {
               "k": 3.0,
               "p": 0.0639,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -6237,52 +6244,52 @@
           "mean": 173.47,
           "sd": 87.27,
           "support": "ok",
-          "actual": null,
+          "actual": 119.0,
           "thresholds": [
             {
               "k": 150.0,
               "p": 0.6017,
-              "hit": null
+              "hit": false
             },
             {
               "k": 175.0,
               "p": 0.4134,
-              "hit": null
+              "hit": false
             },
             {
               "k": 200.0,
               "p": 0.257,
-              "hit": null
+              "hit": false
             },
             {
               "k": 225.0,
               "p": 0.1543,
-              "hit": null
+              "hit": false
             },
             {
               "k": 250.0,
               "p": 0.0871,
-              "hit": null
+              "hit": false
             },
             {
               "k": 275.0,
               "p": 0.0525,
-              "hit": null
+              "hit": false
             },
             {
               "k": 300.0,
               "p": 0.0293,
-              "hit": null
+              "hit": false
             },
             {
               "k": 325.0,
               "p": 0.0159,
-              "hit": null
+              "hit": false
             },
             {
               "k": 350.0,
               "p": 0.0086,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -6291,32 +6298,32 @@
           "mean": 2.65,
           "sd": 4.36,
           "support": "ok",
-          "actual": null,
+          "actual": 1.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.1685,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0344,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.0077,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0002,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -6325,62 +6332,62 @@
           "mean": 11.36,
           "sd": 22.23,
           "support": "ok",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.3602,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.2052,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1245,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0761,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0466,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.027,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0161,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0103,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0068,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0048,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0015,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -6401,7 +6408,7 @@
       "recorded_at": "2026-12-25T00:19:17+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "line_source": null,
       "line_books": null
     },
@@ -6418,7 +6425,7 @@
       "recorded_at": "2026-12-25T00:19:17+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "line_source": "the_odds_api",
       "line_books": 9
     },
@@ -6435,7 +6442,7 @@
       "recorded_at": "2026-12-25T00:19:17+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "line_source": "the_odds_api",
       "line_books": 9
     },
@@ -6452,15 +6459,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039163:fantasy_points",
@@ -6475,15 +6482,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 14.06,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039163:interceptions",
@@ -6498,15 +6505,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "interceptions",
       "stat_label": "Interceptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039163:passing_attempts",
@@ -6521,15 +6528,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "passing_attempts",
       "stat_label": "Pass attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 28.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039163:passing_completions",
@@ -6544,15 +6551,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "passing_completions",
       "stat_label": "Completions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 16.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039163:passing_tds",
@@ -6567,15 +6574,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "passing_tds",
       "stat_label": "Passing TDs",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 2.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039163:passing_yards",
@@ -6590,15 +6597,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "passing_yards",
       "stat_label": "Passing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 114.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039163:rushing_attempts",
@@ -6613,15 +6620,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "rushing_attempts",
       "stat_label": "Rush attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039163:rushing_yards",
@@ -6636,15 +6643,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "C.J. Stroud",
       "player_id": "00-0039163",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 15.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034351:anytime_td",
@@ -6659,15 +6666,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dallas Goedert",
       "player_id": "00-0034351",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034351:fantasy_points",
@@ -6682,15 +6689,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dallas Goedert",
       "player_id": "00-0034351",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 6.9,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034351:longest_reception",
@@ -6705,15 +6712,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Dallas Goedert",
       "player_id": "00-0034351",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 18.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034351:receiving_yards",
@@ -6728,15 +6735,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Dallas Goedert",
       "player_id": "00-0034351",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 39.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034351:receptions",
@@ -6751,15 +6758,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dallas Goedert",
       "player_id": "00-0034351",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 3.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034351:rush_rec_yards",
@@ -6774,15 +6781,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dallas Goedert",
       "player_id": "00-0034351",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 39.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034383:anytime_td",
@@ -6797,15 +6804,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dalton Schultz",
       "player_id": "00-0034383",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034383:fantasy_points",
@@ -6820,15 +6827,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dalton Schultz",
       "player_id": "00-0034383",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034383:longest_reception",
@@ -6843,15 +6850,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dalton Schultz",
       "player_id": "00-0034383",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034383:receiving_yards",
@@ -6866,15 +6873,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dalton Schultz",
       "player_id": "00-0034383",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034383:receptions",
@@ -6889,15 +6896,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Dalton Schultz",
       "player_id": "00-0034383",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034383:rush_rec_yards",
@@ -6912,15 +6919,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Dalton Schultz",
       "player_id": "00-0034383",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040024:anytime_td",
@@ -6935,7 +6942,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darius Cooper",
       "player_id": "00-0040024",
       "stat": "anytime_td",
@@ -6943,7 +6950,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040024:fantasy_points",
@@ -6958,7 +6965,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darius Cooper",
       "player_id": "00-0040024",
       "stat": "fantasy_points",
@@ -6966,7 +6973,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040024:longest_reception",
@@ -6981,7 +6988,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darius Cooper",
       "player_id": "00-0040024",
       "stat": "longest_reception",
@@ -6989,7 +6996,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040024:receiving_yards",
@@ -7004,7 +7011,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darius Cooper",
       "player_id": "00-0040024",
       "stat": "receiving_yards",
@@ -7012,7 +7019,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040024:receptions",
@@ -7027,7 +7034,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darius Cooper",
       "player_id": "00-0040024",
       "stat": "receptions",
@@ -7035,7 +7042,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040024:rush_rec_yards",
@@ -7050,7 +7057,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darius Cooper",
       "player_id": "00-0040024",
       "stat": "rush_rec_yards",
@@ -7058,7 +7065,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040024:rushing_yards",
@@ -7073,7 +7080,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darius Cooper",
       "player_id": "00-0040024",
       "stat": "rushing_yards",
@@ -7081,7 +7088,7 @@
       "line_kind": "model_threshold",
       "support": "insufficient",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036912:anytime_td",
@@ -7096,15 +7103,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "DeVonta Smith",
       "player_id": "00-0036912",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036912:fantasy_points",
@@ -7119,15 +7126,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "DeVonta Smith",
       "player_id": "00-0036912",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 7.4,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036912:longest_reception",
@@ -7142,15 +7149,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "DeVonta Smith",
       "player_id": "00-0036912",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 31.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036912:receiving_yards",
@@ -7165,15 +7172,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "DeVonta Smith",
       "player_id": "00-0036912",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 44.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036912:receptions",
@@ -7188,15 +7195,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "DeVonta Smith",
       "player_id": "00-0036912",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 3.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036912:rush_rec_yards",
@@ -7211,15 +7218,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "DeVonta Smith",
       "player_id": "00-0036912",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 44.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036912:rushing_yards",
@@ -7234,15 +7241,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "DeVonta Smith",
       "player_id": "00-0036912",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0041483:anytime_td",
@@ -7257,15 +7264,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Eli Stowers",
       "player_id": "00-0041483",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0041483:fantasy_points",
@@ -7280,15 +7287,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Eli Stowers",
       "player_id": "00-0041483",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0041483:longest_reception",
@@ -7303,15 +7310,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Eli Stowers",
       "player_id": "00-0041483",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0041483:receiving_yards",
@@ -7326,15 +7333,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Eli Stowers",
       "player_id": "00-0041483",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0041483:receptions",
@@ -7349,15 +7356,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Eli Stowers",
       "player_id": "00-0041483",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0041483:rush_rec_yards",
@@ -7372,15 +7379,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Eli Stowers",
       "player_id": "00-0041483",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039405:anytime_td",
@@ -7395,7 +7402,7 @@
       "recorded_at": "2026-12-22T15:06:49+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Jawhar Jordan",
       "player_id": "00-0039405",
       "stat": "anytime_td",
@@ -7403,7 +7410,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039405:fantasy_points",
@@ -7418,7 +7425,7 @@
       "recorded_at": "2026-12-22T15:06:49+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Jawhar Jordan",
       "player_id": "00-0039405",
       "stat": "fantasy_points",
@@ -7426,7 +7433,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039405:longest_reception",
@@ -7441,7 +7448,7 @@
       "recorded_at": "2026-12-22T15:06:49+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Jawhar Jordan",
       "player_id": "00-0039405",
       "stat": "longest_reception",
@@ -7449,7 +7456,7 @@
       "line_kind": "model_threshold",
       "support": "insufficient",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039405:receiving_yards",
@@ -7464,7 +7471,7 @@
       "recorded_at": "2026-12-22T15:06:49+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Jawhar Jordan",
       "player_id": "00-0039405",
       "stat": "receiving_yards",
@@ -7472,7 +7479,7 @@
       "line_kind": "model_threshold",
       "support": "insufficient",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039405:receptions",
@@ -7487,7 +7494,7 @@
       "recorded_at": "2026-12-22T15:06:49+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Jawhar Jordan",
       "player_id": "00-0039405",
       "stat": "receptions",
@@ -7495,7 +7502,7 @@
       "line_kind": "model_threshold",
       "support": "insufficient",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039405:rush_rec_yards",
@@ -7510,7 +7517,7 @@
       "recorded_at": "2026-12-22T15:06:49+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Jawhar Jordan",
       "player_id": "00-0039405",
       "stat": "rush_rec_yards",
@@ -7518,7 +7525,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039405:rushing_attempts",
@@ -7533,7 +7540,7 @@
       "recorded_at": "2026-12-22T15:06:49+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Jawhar Jordan",
       "player_id": "00-0039405",
       "stat": "rushing_attempts",
@@ -7541,7 +7548,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039405:rushing_yards",
@@ -7556,7 +7563,7 @@
       "recorded_at": "2026-12-22T15:06:49+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Jawhar Jordan",
       "player_id": "00-0039405",
       "stat": "rushing_yards",
@@ -7564,7 +7571,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:anytime_td",
@@ -7579,7 +7586,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "anytime_td",
@@ -7587,7 +7594,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:fantasy_points",
@@ -7602,7 +7609,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "fantasy_points",
@@ -7610,7 +7617,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:interceptions",
@@ -7625,7 +7632,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "interceptions",
@@ -7633,7 +7640,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:passing_attempts",
@@ -7648,7 +7655,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "passing_attempts",
@@ -7656,7 +7663,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:passing_completions",
@@ -7671,7 +7678,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "passing_completions",
@@ -7679,7 +7686,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:passing_tds",
@@ -7694,7 +7701,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "passing_tds",
@@ -7702,7 +7709,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:passing_yards",
@@ -7717,7 +7724,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "passing_yards",
@@ -7725,7 +7732,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:rushing_attempts",
@@ -7740,7 +7747,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "rushing_attempts",
@@ -7748,7 +7755,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039398:rushing_yards",
@@ -7763,7 +7770,7 @@
       "recorded_at": "2026-12-20T22:05:58+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Joe Milton III",
       "player_id": "00-0039398",
       "stat": "rushing_yards",
@@ -7771,7 +7778,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038608:anytime_td",
@@ -7786,15 +7793,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Kayshon Boutte",
       "player_id": "00-0038608",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038608:fantasy_points",
@@ -7809,15 +7816,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Kayshon Boutte",
       "player_id": "00-0038608",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038608:longest_reception",
@@ -7832,15 +7839,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Kayshon Boutte",
       "player_id": "00-0038608",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038608:receiving_yards",
@@ -7855,15 +7862,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Kayshon Boutte",
       "player_id": "00-0038608",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038608:receptions",
@@ -7878,15 +7885,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Kayshon Boutte",
       "player_id": "00-0038608",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038608:rush_rec_yards",
@@ -7901,15 +7908,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Kayshon Boutte",
       "player_id": "00-0038608",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038608:rushing_yards",
@@ -7924,15 +7931,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Kayshon Boutte",
       "player_id": "00-0038608",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040867:anytime_td",
@@ -7947,15 +7954,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Makai Lemon",
       "player_id": "00-0040867",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040867:fantasy_points",
@@ -7970,15 +7977,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Makai Lemon",
       "player_id": "00-0040867",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 7.4,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040867:longest_reception",
@@ -7993,15 +8000,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Makai Lemon",
       "player_id": "00-0040867",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 19.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040867:receiving_yards",
@@ -8016,15 +8023,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Makai Lemon",
       "player_id": "00-0040867",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 34.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040867:receptions",
@@ -8039,15 +8046,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Makai Lemon",
       "player_id": "00-0040867",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 4.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040867:rush_rec_yards",
@@ -8062,15 +8069,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Makai Lemon",
       "player_id": "00-0040867",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 34.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040867:rushing_yards",
@@ -8085,15 +8092,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Makai Lemon",
       "player_id": "00-0040867",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039849:anytime_td",
@@ -8108,15 +8115,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Marvin Harrison Jr.",
       "player_id": "00-0039849",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 1.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039849:fantasy_points",
@@ -8131,15 +8138,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Marvin Harrison Jr.",
       "player_id": "00-0039849",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 18.6,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039849:longest_reception",
@@ -8154,15 +8161,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Marvin Harrison Jr.",
       "player_id": "00-0039849",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 29.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039849:receiving_yards",
@@ -8177,15 +8184,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Marvin Harrison Jr.",
       "player_id": "00-0039849",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 66.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039849:receptions",
@@ -8200,15 +8207,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Marvin Harrison Jr.",
       "player_id": "00-0039849",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 6.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039849:rush_rec_yards",
@@ -8223,15 +8230,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Marvin Harrison Jr.",
       "player_id": "00-0039849",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 66.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0039849:rushing_yards",
@@ -8246,15 +8253,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Marvin Harrison Jr.",
       "player_id": "00-0039849",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036554:anytime_td",
@@ -8269,15 +8276,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Nico Collins",
       "player_id": "00-0036554",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036554:fantasy_points",
@@ -8292,15 +8299,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Nico Collins",
       "player_id": "00-0036554",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 4.3,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036554:longest_reception",
@@ -8315,15 +8322,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Nico Collins",
       "player_id": "00-0036554",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 3.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036554:receiving_yards",
@@ -8338,15 +8345,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Nico Collins",
       "player_id": "00-0036554",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 8.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036554:receptions",
@@ -8361,15 +8368,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Nico Collins",
       "player_id": "00-0036554",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 3.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036554:rush_rec_yards",
@@ -8384,15 +8391,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Nico Collins",
       "player_id": "00-0036554",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 13.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0036554:rushing_yards",
@@ -8407,15 +8414,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Nico Collins",
       "player_id": "00-0036554",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034844:anytime_td",
@@ -8430,7 +8437,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Saquon Barkley",
       "player_id": "00-0034844",
       "stat": "anytime_td",
@@ -8438,7 +8445,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034844:fantasy_points",
@@ -8453,7 +8460,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Saquon Barkley",
       "player_id": "00-0034844",
       "stat": "fantasy_points",
@@ -8461,7 +8468,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034844:longest_reception",
@@ -8476,7 +8483,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Saquon Barkley",
       "player_id": "00-0034844",
       "stat": "longest_reception",
@@ -8484,7 +8491,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034844:receiving_yards",
@@ -8499,7 +8506,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Saquon Barkley",
       "player_id": "00-0034844",
       "stat": "receiving_yards",
@@ -8507,7 +8514,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034844:receptions",
@@ -8522,7 +8529,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Saquon Barkley",
       "player_id": "00-0034844",
       "stat": "receptions",
@@ -8530,7 +8537,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034844:rush_rec_yards",
@@ -8545,7 +8552,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Saquon Barkley",
       "player_id": "00-0034844",
       "stat": "rush_rec_yards",
@@ -8553,7 +8560,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034844:rushing_attempts",
@@ -8568,7 +8575,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Saquon Barkley",
       "player_id": "00-0034844",
       "stat": "rushing_attempts",
@@ -8576,7 +8583,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0034844:rushing_yards",
@@ -8591,7 +8598,7 @@
       "recorded_at": "2026-12-23T15:06:37+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Saquon Barkley",
       "player_id": "00-0034844",
       "stat": "rushing_yards",
@@ -8599,7 +8606,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038555:anytime_td",
@@ -8614,15 +8621,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Tank Bigsby",
       "player_id": "00-0038555",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 1.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038555:fantasy_points",
@@ -8637,15 +8644,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Tank Bigsby",
       "player_id": "00-0038555",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 13.7,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038555:longest_reception",
@@ -8660,15 +8667,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tank Bigsby",
       "player_id": "00-0038555",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": -6.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038555:receiving_yards",
@@ -8683,15 +8690,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tank Bigsby",
       "player_id": "00-0038555",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": -12.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038555:receptions",
@@ -8706,15 +8713,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Tank Bigsby",
       "player_id": "00-0038555",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": 2.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038555:rush_rec_yards",
@@ -8729,15 +8736,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Tank Bigsby",
       "player_id": "00-0038555",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 57.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038555:rushing_attempts",
@@ -8752,15 +8759,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tank Bigsby",
       "player_id": "00-0038555",
       "stat": "rushing_attempts",
       "stat_label": "Rush attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 12.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038555:rushing_yards",
@@ -8775,15 +8782,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Tank Bigsby",
       "player_id": "00-0038555",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 69.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038977:anytime_td",
@@ -8798,7 +8805,7 @@
       "recorded_at": "2026-12-24T23:52:12+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Tank Dell",
       "player_id": "00-0038977",
       "stat": "anytime_td",
@@ -8806,7 +8813,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038977:fantasy_points",
@@ -8821,7 +8828,7 @@
       "recorded_at": "2026-12-24T23:52:12+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Tank Dell",
       "player_id": "00-0038977",
       "stat": "fantasy_points",
@@ -8829,7 +8836,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038977:longest_reception",
@@ -8844,7 +8851,7 @@
       "recorded_at": "2026-12-24T23:52:12+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Tank Dell",
       "player_id": "00-0038977",
       "stat": "longest_reception",
@@ -8852,7 +8859,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038977:receiving_yards",
@@ -8867,7 +8874,7 @@
       "recorded_at": "2026-12-24T23:52:12+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Tank Dell",
       "player_id": "00-0038977",
       "stat": "receiving_yards",
@@ -8875,7 +8882,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038977:receptions",
@@ -8890,7 +8897,7 @@
       "recorded_at": "2026-12-24T23:52:12+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Tank Dell",
       "player_id": "00-0038977",
       "stat": "receptions",
@@ -8898,7 +8905,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038977:rush_rec_yards",
@@ -8913,7 +8920,7 @@
       "recorded_at": "2026-12-24T23:52:12+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Tank Dell",
       "player_id": "00-0038977",
       "stat": "rush_rec_yards",
@@ -8921,7 +8928,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038977:rushing_yards",
@@ -8936,7 +8943,7 @@
       "recorded_at": "2026-12-24T23:52:12+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Tank Dell",
       "player_id": "00-0038977",
       "stat": "rushing_yards",
@@ -8944,7 +8951,7 @@
       "line_kind": "model_threshold",
       "support": "limited",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:anytime_td",
@@ -8959,15 +8966,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:fantasy_points",
@@ -8982,15 +8989,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.26,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:interceptions",
@@ -9005,15 +9012,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "interceptions",
       "stat_label": "Interceptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:passing_attempts",
@@ -9028,15 +9035,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "passing_attempts",
       "stat_label": "Pass attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 26.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:passing_completions",
@@ -9051,15 +9058,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "passing_completions",
       "stat_label": "Completions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 14.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:passing_tds",
@@ -9074,15 +9081,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "passing_tds",
       "stat_label": "Passing TDs",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:passing_yards",
@@ -9097,15 +9104,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "passing_yards",
       "stat_label": "Passing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 119.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:rushing_attempts",
@@ -9120,15 +9127,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "rushing_attempts",
       "stat_label": "Rush attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 1.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038400:rushing_yards",
@@ -9143,15 +9150,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Tanner McKee",
       "player_id": "00-0038400",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040583:anytime_td",
@@ -9166,15 +9173,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Woody Marks",
       "player_id": "00-0040583",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040583:fantasy_points",
@@ -9189,15 +9196,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Woody Marks",
       "player_id": "00-0040583",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 9.9,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040583:longest_reception",
@@ -9212,15 +9219,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Woody Marks",
       "player_id": "00-0040583",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 9.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040583:receiving_yards",
@@ -9235,15 +9242,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Woody Marks",
       "player_id": "00-0040583",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 11.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040583:receptions",
@@ -9258,15 +9265,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Woody Marks",
       "player_id": "00-0040583",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 2.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040583:rush_rec_yards",
@@ -9281,15 +9288,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Woody Marks",
       "player_id": "00-0040583",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 79.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040583:rushing_attempts",
@@ -9304,15 +9311,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Woody Marks",
       "player_id": "00-0040583",
       "stat": "rushing_attempts",
       "stat_label": "Rush attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 17.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0040583:rushing_yards",
@@ -9327,15 +9334,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Woody Marks",
       "player_id": "00-0040583",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 68.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038618:anytime_td",
@@ -9350,15 +9357,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Xavier Hutchinson",
       "player_id": "00-0038618",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038618:fantasy_points",
@@ -9373,15 +9380,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Xavier Hutchinson",
       "player_id": "00-0038618",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 3.5,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038618:longest_reception",
@@ -9396,15 +9403,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Xavier Hutchinson",
       "player_id": "00-0038618",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 4.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038618:receiving_yards",
@@ -9419,15 +9426,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Xavier Hutchinson",
       "player_id": "00-0038618",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038618:receptions",
@@ -9442,15 +9449,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Xavier Hutchinson",
       "player_id": "00-0038618",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 3.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038618:rush_rec_yards",
@@ -9465,15 +9472,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Xavier Hutchinson",
       "player_id": "00-0038618",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_HOU_PHI:prop:00-0038618:rushing_yards",
@@ -9488,15 +9495,15 @@
       "recorded_at": "2026-12-25T00:19:23+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Xavier Hutchinson",
       "player_id": "00-0038618",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     }
   ]
 }
