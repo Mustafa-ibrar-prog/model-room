@@ -63,18 +63,6 @@
  },
  "recent_failures": [
   {
-   "slot": "pregame:nfl:2026-12-13T21:25:00+00:00",
-   "status": "failed",
-   "at": "2026-12-13T21:22:46+00:00",
-   "note": "supabase run 49163692474; nfl data delayed: every final game in those seasons has play-by-play  3 missing, e.g. ['2026_14_ATL_CLE', '2026_14_IND_PHI', '2026_14_TEN_DET']"
-  },
-  {
-   "slot": "midday:2026-12-13",
-   "status": "failed",
-   "at": "2026-12-13T21:22:46+00:00",
-   "note": "supabase run 49163692474; nfl data delayed: every final game in those seasons has play-by-play  3 missing, e.g. ['2026_14_ATL_CLE', '2026_14_IND_PHI', '2026_14_TEN_DET']"
-  },
-  {
    "slot": "afternoon:2026-12-13",
    "status": "failed",
    "at": "2026-12-14T00:40:34+00:00",
@@ -121,11 +109,23 @@
    "status": "failed",
    "at": "2026-12-26T00:20:18+00:00",
    "note": "supabase run 51868323722; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_16_GB_CHI']"
+  },
+  {
+   "slot": "inactives:nfl:2026-12-26T01:15:00+00:00",
+   "status": "failed",
+   "at": "2026-12-26T00:41:53+00:00",
+   "note": "supabase run 51868878164; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_16_GB_CHI']"
+  },
+  {
+   "slot": "afternoon:2026-12-25",
+   "status": "failed",
+   "at": "2026-12-26T00:41:53+00:00",
+   "note": "supabase run 51868878164; nfl data delayed: every final game in those seasons has play-by-play  1 missing, e.g. ['2026_16_GB_CHI']"
   }
  ],
  "missed": [],
  "schedule": "7:00 AM full refresh, 12:00 PM game lines, 12:30 PM full refresh, 4:00 PM full refresh PT; NFL kickoff \u2212 90 min; every game \u2212 60 min",
  "expected_success_since": "2026-12-25T20:30:00+00:00",
- "next_check": "2026-12-26T00:20:18+00:00",
+ "next_check": "2026-12-26T00:41:53+00:00",
  "triggers": "Supabase wakes a run only when a slot is due (pg_cron checks every 5 min inside Postgres); GitHub's own schedule every 6 hours is the backup"
 }
