@@ -1,6 +1,6 @@
 {
  "league": "nba",
- "generated_at": "2026-12-24T15:15:59+00:00",
+ "generated_at": "2026-12-26T15:14:29+00:00",
  "notice": "Historical sportsbook record and unvalidated model-vs-book comparisons. Lines are the earliest and latest observed by Model Room's 7 AM / noon PT fetches; they are not opening or closing lines. No profitability, return or betting edge is claimed. Summary statistics appear only once a league and market has 250 settled games.",
  "accumulation": {
   "snapshot_rows": 25722,
@@ -29,25 +29,25 @@
    "rule": "each line is paired only with the latest game prediction recorded before that line was collected"
   },
   "games_with_comparisons": {
-   "settled": 299,
-   "upcoming_or_unsettled": 5
+   "settled": 304,
+   "upcoming_or_unsettled": 0
   },
   "settled_events_by_market": {
-   "spread": 295,
-   "total": 299,
-   "moneyline": 299
+   "spread": 300,
+   "total": 304,
+   "moneyline": 304
   },
   "gate": {
    "spread": {
-    "settled": 295,
+    "settled": 300,
     "required": 250
    },
    "total": {
-    "settled": 299,
+    "settled": 304,
     "required": 250
    },
    "moneyline": {
-    "settled": 299,
+    "settled": 304,
     "required": 250
    }
   },
@@ -1690,31 +1690,28 @@
  },
  "upcoming": {
   "status": "unvalidated comparisons (games not settled)",
-  "games": 5,
-  "comparisons": 245,
-  "abs_model_minus_book_novig_pp": {
-   "median": 3.1,
-   "p90": 13.1
-  },
+  "games": 0,
+  "comparisons": 0,
+  "abs_model_minus_book_novig_pp": null,
   "note": "A difference is a disagreement between the model and the book, not a verified edge."
  },
  "settled": {
   "spread": {
-   "settled_games": 295,
+   "settled_games": 300,
    "required_for_summary": 250,
    "progress_pct": 100.0,
    "status": "summary published (historical evidence; latest observed lines, not closing lines)",
-   "model_log_loss": 0.7104,
+   "model_log_loss": 0.7095,
    "book_novig_log_loss": 0.6923,
-   "model_minus_book_log_loss": 0.0181,
+   "model_minus_book_log_loss": 0.0172,
    "model_minus_book_log_loss_95ci": [
-    -0.0,
-    0.0366
+    -0.0002,
+    0.0355
    ],
-   "model_brier": 0.2584,
+   "model_brier": 0.258,
    "book_novig_brier": 0.2496,
-   "side_a_rate": 0.4508,
-   "median_hours_before_start_of_lines": 4.9,
+   "side_a_rate": 0.45,
+   "median_hours_before_start_of_lines": 5.0,
    "calibration_by_model_prob": [
     {
      "model_prob_bin": "0.3-0.4",
@@ -1725,17 +1722,17 @@
     },
     {
      "model_prob_bin": "0.4-0.5",
-     "n": 121,
+     "n": 123,
      "mean_model_prob": 0.4523,
-     "observed_rate": 0.4628,
+     "observed_rate": 0.4553,
      "mean_book_novig": 0.4991
     },
     {
      "model_prob_bin": "0.5-0.6",
-     "n": 128,
-     "mean_model_prob": 0.5426,
-     "observed_rate": 0.4219,
-     "mean_book_novig": 0.4991
+     "n": 131,
+     "mean_model_prob": 0.5423,
+     "observed_rate": 0.4275,
+     "mean_book_novig": 0.4992
     },
     {
      "model_prob_bin": "0.6-0.7",
@@ -1748,34 +1745,34 @@
    "interpretation": "Lower log loss / Brier = more accurate probabilities. A difference whose interval includes 0 is not evidence either way. This is an accuracy comparison, not a profitability measure."
   },
   "total": {
-   "settled_games": 299,
+   "settled_games": 304,
    "required_for_summary": 250,
    "progress_pct": 100.0,
    "status": "summary published (historical evidence; latest observed lines, not closing lines)",
-   "model_log_loss": 0.7188,
+   "model_log_loss": 0.7163,
    "book_novig_log_loss": 0.6934,
-   "model_minus_book_log_loss": 0.0254,
+   "model_minus_book_log_loss": 0.0229,
    "model_minus_book_log_loss_95ci": [
-    0.0096,
-    0.0412
+    0.0071,
+    0.0393
    ],
-   "model_brier": 0.2625,
+   "model_brier": 0.2613,
    "book_novig_brier": 0.2501,
-   "side_a_rate": 0.5151,
-   "median_hours_before_start_of_lines": 4.8,
+   "side_a_rate": 0.5099,
+   "median_hours_before_start_of_lines": 4.9,
    "calibration_by_model_prob": [
     {
      "model_prob_bin": "0.3-0.4",
-     "n": 16,
-     "mean_model_prob": 0.3691,
-     "observed_rate": 0.5,
-     "mean_book_novig": 0.5021
+     "n": 18,
+     "mean_model_prob": 0.3679,
+     "observed_rate": 0.4444,
+     "mean_book_novig": 0.502
     },
     {
      "model_prob_bin": "0.4-0.5",
-     "n": 102,
-     "mean_model_prob": 0.4658,
-     "observed_rate": 0.5882,
+     "n": 105,
+     "mean_model_prob": 0.4645,
+     "observed_rate": 0.581,
      "mean_book_novig": 0.5001
     },
     {
@@ -1796,21 +1793,21 @@
    "interpretation": "Lower log loss / Brier = more accurate probabilities. A difference whose interval includes 0 is not evidence either way. This is an accuracy comparison, not a profitability measure."
   },
   "moneyline": {
-   "settled_games": 299,
+   "settled_games": 304,
    "required_for_summary": 250,
    "progress_pct": 100.0,
    "status": "summary published (historical evidence; latest observed lines, not closing lines)",
-   "model_log_loss": 0.6596,
-   "book_novig_log_loss": 0.6394,
-   "model_minus_book_log_loss": 0.0202,
+   "model_log_loss": 0.6606,
+   "book_novig_log_loss": 0.6413,
+   "model_minus_book_log_loss": 0.0193,
    "model_minus_book_log_loss_95ci": [
-    0.0029,
-    0.0378
+    0.0036,
+    0.036
    ],
-   "model_brier": 0.2322,
-   "book_novig_brier": 0.2245,
-   "side_a_rate": 0.495,
-   "median_hours_before_start_of_lines": 4.8,
+   "model_brier": 0.2327,
+   "book_novig_brier": 0.2254,
+   "side_a_rate": 0.4901,
+   "median_hours_before_start_of_lines": 4.9,
    "calibration_by_model_prob": [
     {
      "model_prob_bin": "0.1-0.2",
@@ -1835,31 +1832,31 @@
     },
     {
      "model_prob_bin": "0.4-0.5",
-     "n": 55,
-     "mean_model_prob": 0.4524,
-     "observed_rate": 0.4182,
-     "mean_book_novig": 0.4664
+     "n": 56,
+     "mean_model_prob": 0.4519,
+     "observed_rate": 0.4107,
+     "mean_book_novig": 0.4653
     },
     {
      "model_prob_bin": "0.5-0.6",
-     "n": 44,
-     "mean_model_prob": 0.5529,
-     "observed_rate": 0.5,
-     "mean_book_novig": 0.5382
+     "n": 46,
+     "mean_model_prob": 0.5521,
+     "observed_rate": 0.4783,
+     "mean_book_novig": 0.5384
     },
     {
      "model_prob_bin": "0.6-0.7",
-     "n": 48,
-     "mean_model_prob": 0.6458,
-     "observed_rate": 0.6042,
-     "mean_book_novig": 0.6335
+     "n": 49,
+     "mean_model_prob": 0.6467,
+     "observed_rate": 0.5918,
+     "mean_book_novig": 0.6352
     },
     {
      "model_prob_bin": "0.7-0.8",
-     "n": 48,
-     "mean_model_prob": 0.7422,
-     "observed_rate": 0.625,
-     "mean_book_novig": 0.7393
+     "n": 49,
+     "mean_model_prob": 0.7414,
+     "observed_rate": 0.6327,
+     "mean_book_novig": 0.7379
     },
     {
      "model_prob_bin": "0.8-0.9",
@@ -1893,7 +1890,7 @@
     "ok": true
    },
    "reports": {
-    "rows": 240,
+    "rows": 241,
     "ok": true
    }
   },
