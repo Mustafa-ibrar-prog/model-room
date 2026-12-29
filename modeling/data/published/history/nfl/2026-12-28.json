@@ -9,8 +9,11 @@
       "start_time": "2026-12-29T01:15:00+00:00",
       "home": "DET",
       "away": "NYG",
-      "status": "scheduled",
-      "final": null,
+      "status": "final",
+      "final": {
+        "home": 17,
+        "away": 10
+      },
       "pregame": {
         "generated_at": "2026-12-29T01:14:44+00:00",
         "model_version": "1.0.1",
@@ -20,7 +23,11 @@
         "pred_total": 52.71,
         "home_win_prob": 0.6485
       },
-      "result": null,
+      "result": {
+        "margin_error": -2.1,
+        "total_error": 25.7,
+        "winner_correct": true
+      },
       "market": {
         "source": "the_odds_api",
         "captured_at": "2026-12-22T20:06:26+00:00",
@@ -29,14 +36,14 @@
           "pick": "away",
           "model_prob": 0.5176,
           "push_prob": 0.0,
-          "result": null
+          "result": "loss"
         },
         "total": {
           "line": 50.0,
           "pick": "over",
           "model_prob": 0.5657,
           "push_prob": 0.0293,
-          "result": null
+          "result": "loss"
         },
         "implied_scores": {
           "home": 27.8,
@@ -53,24 +60,24 @@
       "team": "DET",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.12,
           "sd": 0.39,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.0934,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0143,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -79,52 +86,52 @@
           "mean": 16.91,
           "sd": 8.38,
           "support": "ok",
-          "actual": null,
+          "actual": 13.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.9772,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.9155,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.8457,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.7516,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.5806,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.4158,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.3164,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1384,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0536,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -133,17 +140,17 @@
           "mean": 0.54,
           "sd": 0.73,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.4064,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.124,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -152,32 +159,32 @@
           "mean": 31.8,
           "sd": 7.92,
           "support": "ok",
-          "actual": null,
+          "actual": 32.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.7925,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.5754,
-              "hit": null
+              "hit": true
             },
             {
               "k": 35.0,
               "p": 0.3331,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.1537,
-              "hit": null
+              "hit": false
             },
             {
               "k": 45.0,
               "p": 0.0507,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -186,47 +193,47 @@
           "mean": 21.64,
           "sd": 5.98,
           "support": "ok",
-          "actual": null,
+          "actual": 24.0,
           "thresholds": [
             {
               "k": 14.0,
               "p": 0.915,
-              "hit": null
+              "hit": true
             },
             {
               "k": 16.0,
               "p": 0.8378,
-              "hit": null
+              "hit": true
             },
             {
               "k": 18.0,
               "p": 0.7301,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.5969,
-              "hit": null
+              "hit": true
             },
             {
               "k": 22.0,
               "p": 0.4593,
-              "hit": null
+              "hit": true
             },
             {
               "k": 24.0,
               "p": 0.3329,
-              "hit": null
+              "hit": true
             },
             {
               "k": 26.0,
               "p": 0.2186,
-              "hit": null
+              "hit": false
             },
             {
               "k": 28.0,
               "p": 0.1344,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -235,22 +242,22 @@
           "mean": 1.55,
           "sd": 1.28,
           "support": "ok",
-          "actual": null,
+          "actual": 1.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.7935,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.4272,
-              "hit": null
+              "hit": false
             },
             {
               "k": 3.0,
               "p": 0.1623,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -259,52 +266,52 @@
           "mean": 256.81,
           "sd": 120.67,
           "support": "ok",
-          "actual": null,
+          "actual": 275.0,
           "thresholds": [
             {
               "k": 150.0,
               "p": 0.922,
-              "hit": null
+              "hit": true
             },
             {
               "k": 175.0,
               "p": 0.8405,
-              "hit": null
+              "hit": true
             },
             {
               "k": 200.0,
               "p": 0.7276,
-              "hit": null
+              "hit": true
             },
             {
               "k": 225.0,
               "p": 0.5943,
-              "hit": null
+              "hit": true
             },
             {
               "k": 250.0,
               "p": 0.4585,
-              "hit": null
+              "hit": true
             },
             {
               "k": 275.0,
               "p": 0.3382,
-              "hit": null
+              "hit": true
             },
             {
               "k": 300.0,
               "p": 0.2374,
-              "hit": null
+              "hit": false
             },
             {
               "k": 325.0,
               "p": 0.1629,
-              "hit": null
+              "hit": false
             },
             {
               "k": 350.0,
               "p": 0.1083,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -313,32 +320,32 @@
           "mean": 2.51,
           "sd": 4.41,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.1535,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0311,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.0072,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0014,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0003,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -347,62 +354,62 @@
           "mean": 7.87,
           "sd": 16.35,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.267,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1265,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0649,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0353,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0185,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0103,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0059,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0035,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0019,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0009,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0002,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -415,24 +422,24 @@
       "team": "DET",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.32,
           "sd": 0.6,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.2745,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0421,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -441,52 +448,52 @@
           "mean": 10.9,
           "sd": 8.81,
           "support": "ok",
-          "actual": null,
+          "actual": 5.5,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.7643,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.5888,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.4823,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.3868,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.2583,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.1683,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1266,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0548,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0244,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -495,37 +502,37 @@
           "mean": 17.69,
           "sd": 13.34,
           "support": "ok",
-          "actual": null,
+          "actual": 10.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.7982,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.5872,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.3879,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.2399,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1364,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0496,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -534,67 +541,67 @@
           "mean": 45.89,
           "sd": 42.09,
           "support": "ok",
-          "actual": null,
+          "actual": 25.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9154,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.7982,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.6574,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.5189,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.3961,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.2876,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.2084,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.1504,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.1085,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0762,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0325,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0136,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -603,57 +610,57 @@
           "mean": 4.37,
           "sd": 3.19,
           "support": "ok",
-          "actual": null,
+          "actual": 3.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9757,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.9004,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.7758,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.6134,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.4491,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.3089,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.2004,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.1275,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0797,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0474,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -662,37 +669,37 @@
           "mean": 46.03,
           "sd": 42.14,
           "support": "ok",
-          "actual": null,
+          "actual": 25.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.7483,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.405,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.1757,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0725,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0298,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0119,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -705,24 +712,24 @@
       "team": "DET",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.52,
           "sd": 0.76,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.4098,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.1,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -731,52 +738,52 @@
           "mean": 17.29,
           "sd": 11.75,
           "support": "ok",
-          "actual": null,
+          "actual": 15.4,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.92,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.8261,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.7448,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.6667,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.5447,
-              "hit": null
+              "hit": true
             },
             {
               "k": 18.0,
               "p": 0.4254,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.354,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.2112,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1192,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -785,37 +792,37 @@
           "mean": 26.18,
           "sd": 18.01,
           "support": "ok",
-          "actual": null,
+          "actual": 30.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9294,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.8148,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.6511,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.4905,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.3542,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.1745,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -824,67 +831,67 @@
           "mean": 78.2,
           "sd": 62.54,
           "support": "ok",
-          "actual": null,
+          "actual": 104.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9805,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.9431,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.8832,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.805,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.7204,
-              "hit": null
+              "hit": true
             },
             {
               "k": 60.0,
               "p": 0.6245,
-              "hit": null
+              "hit": true
             },
             {
               "k": 70.0,
               "p": 0.5266,
-              "hit": null
+              "hit": true
             },
             {
               "k": 80.0,
               "p": 0.4371,
-              "hit": null
+              "hit": true
             },
             {
               "k": 90.0,
               "p": 0.3588,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.2916,
-              "hit": null
+              "hit": true
             },
             {
               "k": 125.0,
               "p": 0.1645,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0923,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -893,57 +900,57 @@
           "mean": 6.31,
           "sd": 3.8,
           "support": "ok",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9955,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.9754,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.9256,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.8456,
-              "hit": null
+              "hit": true
             },
             {
               "k": 5.0,
               "p": 0.7278,
-              "hit": null
+              "hit": true
             },
             {
               "k": 6.0,
               "p": 0.597,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.4648,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.3378,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.2437,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.1661,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -952,37 +959,37 @@
           "mean": 78.78,
           "sd": 62.7,
           "support": "ok",
-          "actual": null,
+          "actual": 104.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.9271,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.7424,
-              "hit": null
+              "hit": true
             },
             {
               "k": 75.0,
               "p": 0.4957,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.2985,
-              "hit": null
+              "hit": true
             },
             {
               "k": 125.0,
               "p": 0.1641,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0899,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -991,62 +998,62 @@
           "mean": 0.58,
           "sd": 5.38,
           "support": "insufficient",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0064,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0036,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0019,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0011,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0007,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0005,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0003,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -1059,24 +1066,24 @@
       "team": "DET",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 1.18,
           "sd": 1.16,
           "support": "ok",
-          "actual": null,
+          "actual": 2.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.7041,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.3428,
-              "hit": null
+              "hit": true
             }
           ]
         },
@@ -1085,52 +1092,52 @@
           "mean": 25.77,
           "sd": 13.43,
           "support": "ok",
-          "actual": null,
+          "actual": 24.4,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.9884,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.9636,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.9383,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.9017,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.8327,
-              "hit": null
+              "hit": true
             },
             {
               "k": 18.0,
               "p": 0.7459,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.6788,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.4996,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.3389,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1139,37 +1146,37 @@
           "mean": 17.34,
           "sd": 15.27,
           "support": "ok",
-          "actual": null,
+          "actual": 8.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.7521,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.5269,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.3392,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.2144,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1395,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0635,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1178,67 +1185,67 @@
           "mean": 40.99,
           "sd": 40.2,
           "support": "ok",
-          "actual": null,
+          "actual": 10.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.889,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.7443,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.5874,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.4412,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.3234,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.232,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.1618,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.1135,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0782,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0572,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0232,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0108,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1247,57 +1254,57 @@
           "mean": 4.79,
           "sd": 3.5,
           "support": "ok",
-          "actual": null,
+          "actual": 4.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9789,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.9147,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.8064,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.664,
-              "hit": null
+              "hit": true
             },
             {
               "k": 5.0,
               "p": 0.5137,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.3733,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.2544,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.1721,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.1084,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0654,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1306,37 +1313,37 @@
           "mean": 139.15,
           "sd": 77.32,
           "support": "ok",
-          "actual": null,
+          "actual": 104.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.9962,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.9724,
-              "hit": null
+              "hit": true
             },
             {
               "k": 75.0,
               "p": 0.9066,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.781,
-              "hit": null
+              "hit": true
             },
             {
               "k": 125.0,
               "p": 0.616,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.4308,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1345,32 +1352,32 @@
           "mean": 18.66,
           "sd": 8.83,
           "support": "ok",
-          "actual": null,
+          "actual": 25.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.9957,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.963,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.8454,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.5777,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.2525,
-              "hit": null
+              "hit": true
             }
           ]
         },
@@ -1379,62 +1386,62 @@
           "mean": 98.17,
           "sd": 65.33,
           "support": "ok",
-          "actual": null,
+          "actual": 94.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9957,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.9846,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.9666,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.9396,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.901,
-              "hit": null
+              "hit": true
             },
             {
               "k": 60.0,
               "p": 0.8442,
-              "hit": null
+              "hit": true
             },
             {
               "k": 70.0,
               "p": 0.7768,
-              "hit": null
+              "hit": true
             },
             {
               "k": 80.0,
               "p": 0.7018,
-              "hit": null
+              "hit": true
             },
             {
               "k": 90.0,
               "p": 0.6207,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.5371,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.3473,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -1447,24 +1454,24 @@
       "team": "DET",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.4,
           "sd": 0.66,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.3331,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0624,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1473,52 +1480,52 @@
           "mean": 12.92,
           "sd": 10.39,
           "support": "ok",
-          "actual": null,
+          "actual": 16.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.8104,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.6735,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.5682,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.477,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.351,
-              "hit": null
+              "hit": true
             },
             {
               "k": 18.0,
               "p": 0.2508,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1948,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0998,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0536,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1527,37 +1534,37 @@
           "mean": 26.01,
           "sd": 20.79,
           "support": "ok",
-          "actual": null,
+          "actual": 42.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.8874,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.7762,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.6283,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.4788,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.3581,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.1897,
-              "hit": null
+              "hit": true
             }
           ]
         },
@@ -1566,67 +1573,67 @@
           "mean": 62.01,
           "sd": 57.6,
           "support": "ok",
-          "actual": null,
+          "actual": 94.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9375,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.8624,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.7687,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.6661,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.5591,
-              "hit": null
+              "hit": true
             },
             {
               "k": 60.0,
               "p": 0.4595,
-              "hit": null
+              "hit": true
             },
             {
               "k": 70.0,
               "p": 0.3728,
-              "hit": null
+              "hit": true
             },
             {
               "k": 80.0,
               "p": 0.2955,
-              "hit": null
+              "hit": true
             },
             {
               "k": 90.0,
               "p": 0.2323,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.1843,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0978,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.05,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1635,57 +1642,57 @@
           "mean": 4.14,
           "sd": 3.02,
           "support": "ok",
-          "actual": null,
+          "actual": 6.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9743,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.8954,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.7543,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.579,
-              "hit": null
+              "hit": true
             },
             {
               "k": 5.0,
               "p": 0.4099,
-              "hit": null
+              "hit": true
             },
             {
               "k": 6.0,
               "p": 0.272,
-              "hit": null
+              "hit": true
             },
             {
               "k": 7.0,
               "p": 0.172,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.1005,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0585,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0331,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1694,37 +1701,37 @@
           "mean": 63.84,
           "sd": 58.45,
           "support": "ok",
-          "actual": null,
+          "actual": 100.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.8453,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.5907,
-              "hit": null
+              "hit": true
             },
             {
               "k": 75.0,
               "p": 0.3552,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.1933,
-              "hit": null
+              "hit": true
             },
             {
               "k": 125.0,
               "p": 0.1017,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0501,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -1733,62 +1740,62 @@
           "mean": 1.83,
           "sd": 11.08,
           "support": "limited",
-          "actual": null,
+          "actual": 6.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0268,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0143,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.009,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.006,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0042,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0026,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0019,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0012,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0007,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0005,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0002,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -1801,7 +1808,7 @@
       "team": "DET",
       "generated_at": "2026-12-28T23:38:01+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": false,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
@@ -2189,24 +2196,24 @@
       "team": "NYG",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.14,
           "sd": 0.43,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.1141,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0184,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2215,52 +2222,52 @@
           "mean": 15.32,
           "sd": 8.24,
           "support": "ok",
-          "actual": null,
+          "actual": 11.780000000000001,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.9574,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.8732,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.7805,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.6679,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.4882,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.3259,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.2378,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0984,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0399,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2269,17 +2276,17 @@
           "mean": 0.82,
           "sd": 0.93,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.5256,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.2159,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2288,32 +2295,32 @@
           "mean": 32.35,
           "sd": 7.87,
           "support": "ok",
-          "actual": null,
+          "actual": 29.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.8163,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.6048,
-              "hit": null
+              "hit": false
             },
             {
               "k": 35.0,
               "p": 0.3546,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.1626,
-              "hit": null
+              "hit": false
             },
             {
               "k": 45.0,
               "p": 0.0591,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2322,47 +2329,47 @@
           "mean": 19.23,
           "sd": 5.45,
           "support": "ok",
-          "actual": null,
+          "actual": 16.0,
           "thresholds": [
             {
               "k": 14.0,
               "p": 0.8413,
-              "hit": null
+              "hit": true
             },
             {
               "k": 16.0,
               "p": 0.7223,
-              "hit": null
+              "hit": true
             },
             {
               "k": 18.0,
               "p": 0.5823,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.4314,
-              "hit": null
+              "hit": false
             },
             {
               "k": 22.0,
               "p": 0.292,
-              "hit": null
+              "hit": false
             },
             {
               "k": 24.0,
               "p": 0.1836,
-              "hit": null
+              "hit": false
             },
             {
               "k": 26.0,
               "p": 0.103,
-              "hit": null
+              "hit": false
             },
             {
               "k": 28.0,
               "p": 0.0523,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2371,22 +2378,22 @@
           "mean": 1.34,
           "sd": 1.18,
           "support": "ok",
-          "actual": null,
+          "actual": 1.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.7425,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.3461,
-              "hit": null
+              "hit": false
             },
             {
               "k": 3.0,
               "p": 0.1125,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2395,52 +2402,52 @@
           "mean": 235.33,
           "sd": 113.33,
           "support": "ok",
-          "actual": null,
+          "actual": 182.0,
           "thresholds": [
             {
               "k": 150.0,
               "p": 0.8753,
-              "hit": null
+              "hit": true
             },
             {
               "k": 175.0,
               "p": 0.7561,
-              "hit": null
+              "hit": true
             },
             {
               "k": 200.0,
               "p": 0.6144,
-              "hit": null
+              "hit": false
             },
             {
               "k": 225.0,
               "p": 0.4733,
-              "hit": null
+              "hit": false
             },
             {
               "k": 250.0,
               "p": 0.3479,
-              "hit": null
+              "hit": false
             },
             {
               "k": 275.0,
               "p": 0.2437,
-              "hit": null
+              "hit": false
             },
             {
               "k": 300.0,
               "p": 0.1626,
-              "hit": null
+              "hit": false
             },
             {
               "k": 325.0,
               "p": 0.1071,
-              "hit": null
+              "hit": false
             },
             {
               "k": 350.0,
               "p": 0.069,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2449,32 +2456,32 @@
           "mean": 3.23,
           "sd": 4.82,
           "support": "ok",
-          "actual": null,
+          "actual": 2.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.2379,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0522,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.0134,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0021,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0003,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2483,62 +2490,62 @@
           "mean": 13.35,
           "sd": 24.25,
           "support": "ok",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.4318,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.2617,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1568,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0914,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0551,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0336,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0216,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.014,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.009,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0057,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0022,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -2551,24 +2558,24 @@
       "team": "NYG",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.23,
           "sd": 0.5,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.2072,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0235,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2577,52 +2584,52 @@
           "mean": 8.29,
           "sd": 7.85,
           "support": "ok",
-          "actual": null,
+          "actual": 1.9,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.6243,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.4388,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.3346,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.249,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.1513,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.0917,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.066,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0266,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0112,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2631,37 +2638,37 @@
           "mean": 20.48,
           "sd": 19.33,
           "support": "ok",
-          "actual": null,
+          "actual": 9.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.7721,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.6272,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.4724,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.3459,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.2465,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.1207,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2670,67 +2677,67 @@
           "mean": 41.06,
           "sd": 44.69,
           "support": "ok",
-          "actual": null,
+          "actual": 9.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.8384,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.7035,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.5622,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.4403,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.3327,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.2446,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.1793,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.1271,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0901,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0671,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0309,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0153,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2739,57 +2746,57 @@
           "mean": 2.79,
           "sd": 2.37,
           "support": "ok",
-          "actual": null,
+          "actual": 1.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9259,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.7446,
-              "hit": null
+              "hit": false
             },
             {
               "k": 3.0,
               "p": 0.5171,
-              "hit": null
+              "hit": false
             },
             {
               "k": 4.0,
               "p": 0.3171,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.1811,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.0966,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.0492,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0228,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0107,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0053,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2798,37 +2805,37 @@
           "mean": 41.07,
           "sd": 44.69,
           "support": "ok",
-          "actual": null,
+          "actual": 9.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.647,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.3363,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.1454,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.063,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.028,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0134,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2837,62 +2844,62 @@
           "mean": 0.01,
           "sd": 0.84,
           "support": "insufficient",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -2905,7 +2912,7 @@
       "team": "NYG",
       "generated_at": "2026-12-26T15:08:35+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": false,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
@@ -3259,24 +3266,24 @@
       "team": "NYG",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.44,
           "sd": 0.7,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.3588,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0769,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3285,52 +3292,52 @@
           "mean": 11.02,
           "sd": 8.29,
           "support": "ok",
-          "actual": null,
+          "actual": 4.3,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.7903,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.6166,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.5006,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.3927,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.255,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.1626,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1179,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0484,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.021,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3339,37 +3346,37 @@
           "mean": 8.93,
           "sd": 11.41,
           "support": "ok",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.3889,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.2109,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1158,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0649,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0392,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0155,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3378,67 +3385,67 @@
           "mean": 15.55,
           "sd": 22.27,
           "support": "ok",
-          "actual": null,
+          "actual": 7.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.5109,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.2842,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.1557,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0888,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0501,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.029,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0168,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0104,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0062,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0032,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0011,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0004,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3447,57 +3454,57 @@
           "mean": 2.04,
           "sd": 2.27,
           "support": "ok",
-          "actual": null,
+          "actual": 2.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.8013,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.528,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.319,
-              "hit": null
+              "hit": false
             },
             {
               "k": 4.0,
               "p": 0.1828,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.0991,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.0532,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.0271,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.0137,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.0083,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.0039,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3506,37 +3513,37 @@
           "mean": 63.33,
           "sd": 48.6,
           "support": "ok",
-          "actual": null,
+          "actual": 23.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.8939,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.6356,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.3515,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.1728,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0785,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.033,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3545,32 +3552,32 @@
           "mean": 11.23,
           "sd": 7.77,
           "support": "ok",
-          "actual": null,
+          "actual": 5.0,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.9334,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.6907,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.326,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.1046,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.0252,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3579,62 +3586,62 @@
           "mean": 47.77,
           "sd": 43.16,
           "support": "ok",
-          "actual": null,
+          "actual": 16.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9448,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.8595,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.7459,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.615,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.4871,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.3677,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.2732,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.1971,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.1401,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0981,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0409,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -3647,24 +3654,24 @@
       "team": "NYG",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.42,
           "sd": 0.66,
           "support": "ok",
-          "actual": null,
+          "actual": 0.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.3514,
-              "hit": null
+              "hit": false
             },
             {
               "k": 2.0,
               "p": 0.0645,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3673,52 +3680,52 @@
           "mean": 16.33,
           "sd": 10.79,
           "support": "ok",
-          "actual": null,
+          "actual": 6.6000000000000005,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.9207,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.824,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.7421,
-              "hit": null
+              "hit": false
             },
             {
               "k": 12.0,
               "p": 0.6483,
-              "hit": null
+              "hit": false
             },
             {
               "k": 15.0,
               "p": 0.5143,
-              "hit": null
+              "hit": false
             },
             {
               "k": 18.0,
               "p": 0.386,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.3136,
-              "hit": null
+              "hit": false
             },
             {
               "k": 25.0,
               "p": 0.1748,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0889,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3727,37 +3734,37 @@
           "mean": 26.24,
           "sd": 17.42,
           "support": "ok",
-          "actual": null,
+          "actual": 23.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9372,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.8223,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.6607,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.5027,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.3627,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.1734,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3766,67 +3773,67 @@
           "mean": 76.96,
           "sd": 59.4,
           "support": "ok",
-          "actual": null,
+          "actual": 34.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9805,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.9449,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.8909,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.8122,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.7202,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.6256,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.5309,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.4366,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.3454,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.2786,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.1524,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0818,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3835,57 +3842,57 @@
           "mean": 6.12,
           "sd": 3.6,
           "support": "ok",
-          "actual": null,
+          "actual": 3.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.9944,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.9731,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.9262,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.8441,
-              "hit": null
+              "hit": false
             },
             {
               "k": 5.0,
               "p": 0.7223,
-              "hit": null
+              "hit": false
             },
             {
               "k": 6.0,
               "p": 0.5844,
-              "hit": null
+              "hit": false
             },
             {
               "k": 7.0,
               "p": 0.4429,
-              "hit": null
+              "hit": false
             },
             {
               "k": 8.0,
               "p": 0.3172,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.2164,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.1347,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3894,37 +3901,37 @@
           "mean": 77.05,
           "sd": 59.44,
           "support": "ok",
-          "actual": null,
+          "actual": 36.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.9314,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.7382,
-              "hit": null
+              "hit": false
             },
             {
               "k": 75.0,
               "p": 0.4933,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.2797,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.149,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0781,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -3933,62 +3940,62 @@
           "mean": 0.09,
           "sd": 1.96,
           "support": "insufficient",
-          "actual": null,
+          "actual": 2.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.0005,
-              "hit": null
+              "hit": false
             },
             {
               "k": 20.0,
               "p": 0.0003,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 40.0,
               "p": 0.0001,
-              "hit": null
+              "hit": false
             },
             {
               "k": 50.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 60.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 70.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 80.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 90.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 100.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -4001,24 +4008,24 @@
       "team": "NYG",
       "generated_at": "2026-12-29T00:14:05+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": true,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
           "mean": 0.53,
           "sd": 0.77,
           "support": "ok",
-          "actual": null,
+          "actual": 1.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.4138,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.1043,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4027,52 +4034,52 @@
           "mean": 15.02,
           "sd": 10.56,
           "support": "ok",
-          "actual": null,
+          "actual": 22.6,
           "thresholds": [
             {
               "k": 5.0,
               "p": 0.892,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.7728,
-              "hit": null
+              "hit": true
             },
             {
               "k": 10.0,
               "p": 0.678,
-              "hit": null
+              "hit": true
             },
             {
               "k": 12.0,
               "p": 0.5842,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.4472,
-              "hit": null
+              "hit": true
             },
             {
               "k": 18.0,
               "p": 0.3324,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.2637,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.1419,
-              "hit": null
+              "hit": false
             },
             {
               "k": 30.0,
               "p": 0.0709,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4081,37 +4088,37 @@
           "mean": 20.79,
           "sd": 13.71,
           "support": "ok",
-          "actual": null,
+          "actual": 40.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.8893,
-              "hit": null
+              "hit": true
             },
             {
               "k": 15.0,
               "p": 0.7053,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.5044,
-              "hit": null
+              "hit": true
             },
             {
               "k": 25.0,
               "p": 0.3296,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.1991,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.0758,
-              "hit": null
+              "hit": true
             }
           ]
         },
@@ -4120,67 +4127,67 @@
           "mean": 61.45,
           "sd": 49.63,
           "support": "ok",
-          "actual": null,
+          "actual": 96.0,
           "thresholds": [
             {
               "k": 10.0,
               "p": 0.9694,
-              "hit": null
+              "hit": true
             },
             {
               "k": 20.0,
               "p": 0.9115,
-              "hit": null
+              "hit": true
             },
             {
               "k": 30.0,
               "p": 0.8202,
-              "hit": null
+              "hit": true
             },
             {
               "k": 40.0,
               "p": 0.7105,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.5889,
-              "hit": null
+              "hit": true
             },
             {
               "k": 60.0,
               "p": 0.4679,
-              "hit": null
+              "hit": true
             },
             {
               "k": 70.0,
               "p": 0.3595,
-              "hit": null
+              "hit": true
             },
             {
               "k": 80.0,
               "p": 0.2713,
-              "hit": null
+              "hit": true
             },
             {
               "k": 90.0,
               "p": 0.2082,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.1582,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0749,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.035,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4189,57 +4196,57 @@
           "mean": 5.71,
           "sd": 3.56,
           "support": "ok",
-          "actual": null,
+          "actual": 7.0,
           "thresholds": [
             {
               "k": 1.0,
               "p": 0.993,
-              "hit": null
+              "hit": true
             },
             {
               "k": 2.0,
               "p": 0.9645,
-              "hit": null
+              "hit": true
             },
             {
               "k": 3.0,
               "p": 0.9016,
-              "hit": null
+              "hit": true
             },
             {
               "k": 4.0,
               "p": 0.7946,
-              "hit": null
+              "hit": true
             },
             {
               "k": 5.0,
               "p": 0.6586,
-              "hit": null
+              "hit": true
             },
             {
               "k": 6.0,
               "p": 0.5208,
-              "hit": null
+              "hit": true
             },
             {
               "k": 7.0,
               "p": 0.3801,
-              "hit": null
+              "hit": true
             },
             {
               "k": 8.0,
               "p": 0.2622,
-              "hit": null
+              "hit": false
             },
             {
               "k": 9.0,
               "p": 0.1718,
-              "hit": null
+              "hit": false
             },
             {
               "k": 10.0,
               "p": 0.1133,
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -4248,37 +4255,37 @@
           "mean": 61.45,
           "sd": 49.63,
           "support": "ok",
-          "actual": null,
+          "actual": 96.0,
           "thresholds": [
             {
               "k": 25.0,
               "p": 0.8814,
-              "hit": null
+              "hit": true
             },
             {
               "k": 50.0,
               "p": 0.6037,
-              "hit": null
+              "hit": true
             },
             {
               "k": 75.0,
               "p": 0.3139,
-              "hit": null
+              "hit": true
             },
             {
               "k": 100.0,
               "p": 0.1547,
-              "hit": null
+              "hit": false
             },
             {
               "k": 125.0,
               "p": 0.0706,
-              "hit": null
+              "hit": false
             },
             {
               "k": 150.0,
               "p": 0.0319,
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -4291,7 +4298,7 @@
       "team": "DET",
       "generated_at": "2026-12-28T23:38:01+00:00",
       "model_version": "0.1.1",
-      "played": null,
+      "played": false,
       "markets": {
         "anytime_td": {
           "label": "Anytime TD",
@@ -4653,7 +4660,7 @@
       "recorded_at": "2026-12-29T00:14:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "line_source": null,
       "line_books": null
     },
@@ -4670,7 +4677,7 @@
       "recorded_at": "2026-12-29T00:14:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "line_source": "the_odds_api",
       "line_books": 9
     },
@@ -4687,7 +4694,7 @@
       "recorded_at": "2026-12-29T00:14:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "line_source": "the_odds_api",
       "line_books": 9
     },
@@ -4704,15 +4711,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Amon-Ra St. Brown",
       "player_id": "00-0036963",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036963:fantasy_points",
@@ -4727,15 +4734,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Amon-Ra St. Brown",
       "player_id": "00-0036963",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 15.4,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036963:longest_reception",
@@ -4750,15 +4757,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Amon-Ra St. Brown",
       "player_id": "00-0036963",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 30.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036963:receiving_yards",
@@ -4773,15 +4780,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Amon-Ra St. Brown",
       "player_id": "00-0036963",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 104.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036963:receptions",
@@ -4796,15 +4803,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Amon-Ra St. Brown",
       "player_id": "00-0036963",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036963:rush_rec_yards",
@@ -4819,15 +4826,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Amon-Ra St. Brown",
       "player_id": "00-0036963",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 104.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036963:rushing_yards",
@@ -4842,15 +4849,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Amon-Ra St. Brown",
       "player_id": "00-0036963",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040715:anytime_td",
@@ -4865,15 +4872,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Cam Skattebo",
       "player_id": "00-0040715",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040715:fantasy_points",
@@ -4888,15 +4895,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Cam Skattebo",
       "player_id": "00-0040715",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 4.3,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040715:longest_reception",
@@ -4911,15 +4918,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Cam Skattebo",
       "player_id": "00-0040715",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040715:receiving_yards",
@@ -4934,15 +4941,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Cam Skattebo",
       "player_id": "00-0040715",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 7.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040715:receptions",
@@ -4957,15 +4964,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Cam Skattebo",
       "player_id": "00-0040715",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 2.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040715:rush_rec_yards",
@@ -4980,15 +4987,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Cam Skattebo",
       "player_id": "00-0040715",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 23.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040715:rushing_attempts",
@@ -5003,15 +5010,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Cam Skattebo",
       "player_id": "00-0040715",
       "stat": "rushing_attempts",
       "stat_label": "Rush attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040715:rushing_yards",
@@ -5026,15 +5033,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Cam Skattebo",
       "player_id": "00-0040715",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 16.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036309:anytime_td",
@@ -5049,7 +5056,7 @@
       "recorded_at": "2026-12-26T15:08:35+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darnell Mooney",
       "player_id": "00-0036309",
       "stat": "anytime_td",
@@ -5057,7 +5064,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036309:fantasy_points",
@@ -5072,7 +5079,7 @@
       "recorded_at": "2026-12-26T15:08:35+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darnell Mooney",
       "player_id": "00-0036309",
       "stat": "fantasy_points",
@@ -5080,7 +5087,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036309:longest_reception",
@@ -5095,7 +5102,7 @@
       "recorded_at": "2026-12-26T15:08:35+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darnell Mooney",
       "player_id": "00-0036309",
       "stat": "longest_reception",
@@ -5103,7 +5110,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036309:receiving_yards",
@@ -5118,7 +5125,7 @@
       "recorded_at": "2026-12-26T15:08:35+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darnell Mooney",
       "player_id": "00-0036309",
       "stat": "receiving_yards",
@@ -5126,7 +5133,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036309:receptions",
@@ -5141,7 +5148,7 @@
       "recorded_at": "2026-12-26T15:08:35+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darnell Mooney",
       "player_id": "00-0036309",
       "stat": "receptions",
@@ -5149,7 +5156,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036309:rush_rec_yards",
@@ -5164,7 +5171,7 @@
       "recorded_at": "2026-12-26T15:08:35+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darnell Mooney",
       "player_id": "00-0036309",
       "stat": "rush_rec_yards",
@@ -5172,7 +5179,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0036309:rushing_yards",
@@ -5187,7 +5194,7 @@
       "recorded_at": "2026-12-26T15:08:35+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Darnell Mooney",
       "player_id": "00-0036309",
       "stat": "rushing_yards",
@@ -5195,7 +5202,7 @@
       "line_kind": "model_threshold",
       "support": "insufficient",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040669:anytime_td",
@@ -5210,7 +5217,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isaac TeSlaa",
       "player_id": "00-0040669",
       "stat": "anytime_td",
@@ -5218,7 +5225,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040669:fantasy_points",
@@ -5233,7 +5240,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isaac TeSlaa",
       "player_id": "00-0040669",
       "stat": "fantasy_points",
@@ -5241,7 +5248,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040669:longest_reception",
@@ -5256,7 +5263,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isaac TeSlaa",
       "player_id": "00-0040669",
       "stat": "longest_reception",
@@ -5264,7 +5271,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040669:receiving_yards",
@@ -5279,7 +5286,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isaac TeSlaa",
       "player_id": "00-0040669",
       "stat": "receiving_yards",
@@ -5287,7 +5294,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040669:receptions",
@@ -5302,7 +5309,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isaac TeSlaa",
       "player_id": "00-0040669",
       "stat": "receptions",
@@ -5310,7 +5317,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040669:rush_rec_yards",
@@ -5325,7 +5332,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isaac TeSlaa",
       "player_id": "00-0040669",
       "stat": "rush_rec_yards",
@@ -5333,7 +5340,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0040669:rushing_yards",
@@ -5348,7 +5355,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isaac TeSlaa",
       "player_id": "00-0040669",
       "stat": "rushing_yards",
@@ -5356,7 +5363,7 @@
       "line_kind": "model_threshold",
       "support": "insufficient",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037838:anytime_td",
@@ -5371,15 +5378,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Isaiah Likely",
       "player_id": "00-0037838",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 1.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037838:fantasy_points",
@@ -5394,15 +5401,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Isaiah Likely",
       "player_id": "00-0037838",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 22.6,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037838:longest_reception",
@@ -5417,15 +5424,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Isaiah Likely",
       "player_id": "00-0037838",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 40.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037838:receiving_yards",
@@ -5440,15 +5447,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Isaiah Likely",
       "player_id": "00-0037838",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 96.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037838:receptions",
@@ -5463,15 +5470,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Isaiah Likely",
       "player_id": "00-0037838",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 7.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037838:rush_rec_yards",
@@ -5486,15 +5493,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Isaiah Likely",
       "player_id": "00-0037838",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 96.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037197:anytime_td",
@@ -5509,7 +5516,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isiah Pacheco",
       "player_id": "00-0037197",
       "stat": "anytime_td",
@@ -5517,7 +5524,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037197:fantasy_points",
@@ -5532,7 +5539,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isiah Pacheco",
       "player_id": "00-0037197",
       "stat": "fantasy_points",
@@ -5540,7 +5547,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037197:longest_reception",
@@ -5555,7 +5562,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isiah Pacheco",
       "player_id": "00-0037197",
       "stat": "longest_reception",
@@ -5563,7 +5570,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037197:receiving_yards",
@@ -5578,7 +5585,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isiah Pacheco",
       "player_id": "00-0037197",
       "stat": "receiving_yards",
@@ -5586,7 +5593,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037197:receptions",
@@ -5601,7 +5608,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isiah Pacheco",
       "player_id": "00-0037197",
       "stat": "receptions",
@@ -5609,7 +5616,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037197:rush_rec_yards",
@@ -5624,7 +5631,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isiah Pacheco",
       "player_id": "00-0037197",
       "stat": "rush_rec_yards",
@@ -5632,7 +5639,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037197:rushing_attempts",
@@ -5647,7 +5654,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isiah Pacheco",
       "player_id": "00-0037197",
       "stat": "rushing_attempts",
@@ -5655,7 +5662,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037197:rushing_yards",
@@ -5670,7 +5677,7 @@
       "recorded_at": "2026-12-28T23:38:01+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "void",
       "player": "Isiah Pacheco",
       "player_id": "00-0037197",
       "stat": "rushing_yards",
@@ -5678,7 +5685,7 @@
       "line_kind": "model_threshold",
       "support": "ok",
       "actual": null,
-      "played": null
+      "played": false
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:anytime_td",
@@ -5693,15 +5700,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:fantasy_points",
@@ -5716,15 +5723,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 11.780000000000001,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:interceptions",
@@ -5739,15 +5746,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "interceptions",
       "stat_label": "Interceptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:passing_attempts",
@@ -5762,15 +5769,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "passing_attempts",
       "stat_label": "Pass attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 29.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:passing_completions",
@@ -5785,15 +5792,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "passing_completions",
       "stat_label": "Completions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 16.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:passing_tds",
@@ -5808,15 +5815,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "passing_tds",
       "stat_label": "Passing TDs",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 1.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:passing_yards",
@@ -5831,15 +5838,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "passing_yards",
       "stat_label": "Passing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 182.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:rushing_attempts",
@@ -5854,15 +5861,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "rushing_attempts",
       "stat_label": "Rush attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 2.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039923:rushing_yards",
@@ -5877,15 +5884,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "J.J. McCarthy",
       "player_id": "00-0039923",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039139:anytime_td",
@@ -5900,15 +5907,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jahmyr Gibbs",
       "player_id": "00-0039139",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 2.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039139:fantasy_points",
@@ -5923,15 +5930,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jahmyr Gibbs",
       "player_id": "00-0039139",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 24.4,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039139:longest_reception",
@@ -5946,15 +5953,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jahmyr Gibbs",
       "player_id": "00-0039139",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 8.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039139:receiving_yards",
@@ -5969,15 +5976,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jahmyr Gibbs",
       "player_id": "00-0039139",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 10.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039139:receptions",
@@ -5992,15 +5999,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jahmyr Gibbs",
       "player_id": "00-0039139",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 4.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039139:rush_rec_yards",
@@ -6015,15 +6022,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jahmyr Gibbs",
       "player_id": "00-0039139",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 104.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039139:rushing_attempts",
@@ -6038,15 +6045,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jahmyr Gibbs",
       "player_id": "00-0039139",
       "stat": "rushing_attempts",
       "stat_label": "Rush attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 25.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039139:rushing_yards",
@@ -6061,15 +6068,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jahmyr Gibbs",
       "player_id": "00-0039139",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 94.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037240:anytime_td",
@@ -6084,15 +6091,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jameson Williams",
       "player_id": "00-0037240",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037240:fantasy_points",
@@ -6107,15 +6114,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jameson Williams",
       "player_id": "00-0037240",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 16.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037240:longest_reception",
@@ -6130,15 +6137,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jameson Williams",
       "player_id": "00-0037240",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 42.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037240:receiving_yards",
@@ -6153,15 +6160,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jameson Williams",
       "player_id": "00-0037240",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 94.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037240:receptions",
@@ -6176,15 +6183,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jameson Williams",
       "player_id": "00-0037240",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 6.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037240:rush_rec_yards",
@@ -6199,15 +6206,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jameson Williams",
       "player_id": "00-0037240",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 100.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0037240:rushing_yards",
@@ -6222,15 +6229,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jameson Williams",
       "player_id": "00-0037240",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "limited",
-      "actual": null,
-      "played": null
+      "actual": 6.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:anytime_td",
@@ -6245,15 +6252,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:fantasy_points",
@@ -6268,15 +6275,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 13.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:interceptions",
@@ -6291,15 +6298,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "interceptions",
       "stat_label": "Interceptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:passing_attempts",
@@ -6314,15 +6321,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "passing_attempts",
       "stat_label": "Pass attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 32.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:passing_completions",
@@ -6337,15 +6344,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "passing_completions",
       "stat_label": "Completions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 24.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:passing_tds",
@@ -6360,15 +6367,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "passing_tds",
       "stat_label": "Passing TDs",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 1.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:passing_yards",
@@ -6383,15 +6390,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "passing_yards",
       "stat_label": "Passing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 275.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:rushing_attempts",
@@ -6406,15 +6413,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "rushing_attempts",
       "stat_label": "Rush attempts",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0033106:rushing_yards",
@@ -6429,15 +6436,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Jared Goff",
       "player_id": "00-0033106",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0041042:anytime_td",
@@ -6452,15 +6459,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malachi Fields",
       "player_id": "00-0041042",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0041042:fantasy_points",
@@ -6475,15 +6482,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malachi Fields",
       "player_id": "00-0041042",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 1.9,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0041042:longest_reception",
@@ -6498,15 +6505,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malachi Fields",
       "player_id": "00-0041042",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 9.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0041042:receiving_yards",
@@ -6521,15 +6528,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malachi Fields",
       "player_id": "00-0041042",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 9.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0041042:receptions",
@@ -6544,15 +6551,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Malachi Fields",
       "player_id": "00-0041042",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 1.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0041042:rush_rec_yards",
@@ -6567,15 +6574,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malachi Fields",
       "player_id": "00-0041042",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 9.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0041042:rushing_yards",
@@ -6590,15 +6597,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malachi Fields",
       "player_id": "00-0041042",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039337:anytime_td",
@@ -6613,15 +6620,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malik Nabers",
       "player_id": "00-0039337",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039337:fantasy_points",
@@ -6636,15 +6643,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Malik Nabers",
       "player_id": "00-0039337",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 6.6000000000000005,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039337:longest_reception",
@@ -6659,15 +6666,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Malik Nabers",
       "player_id": "00-0039337",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 23.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039337:receiving_yards",
@@ -6682,15 +6689,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malik Nabers",
       "player_id": "00-0039337",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 34.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039337:receptions",
@@ -6705,15 +6712,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Malik Nabers",
       "player_id": "00-0039337",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 3.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039337:rush_rec_yards",
@@ -6728,15 +6735,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malik Nabers",
       "player_id": "00-0039337",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 36.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039337:rushing_yards",
@@ -6751,15 +6758,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Malik Nabers",
       "player_id": "00-0039337",
       "stat": "rushing_yards",
       "stat_label": "Rushing yards",
       "line_kind": "model_threshold",
       "support": "insufficient",
-      "actual": null,
-      "played": null
+      "actual": 2.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039065:anytime_td",
@@ -6774,15 +6781,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Sam LaPorta",
       "player_id": "00-0039065",
       "stat": "anytime_td",
       "stat_label": "Anytime TD",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 0.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039065:fantasy_points",
@@ -6797,15 +6804,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Sam LaPorta",
       "player_id": "00-0039065",
       "stat": "fantasy_points",
       "stat_label": "Fantasy points (PPR)",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 5.5,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039065:longest_reception",
@@ -6820,15 +6827,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Sam LaPorta",
       "player_id": "00-0039065",
       "stat": "longest_reception",
       "stat_label": "Longest reception",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 10.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039065:receiving_yards",
@@ -6843,15 +6850,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Sam LaPorta",
       "player_id": "00-0039065",
       "stat": "receiving_yards",
       "stat_label": "Receiving yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 25.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039065:receptions",
@@ -6866,15 +6873,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "miss",
       "player": "Sam LaPorta",
       "player_id": "00-0039065",
       "stat": "receptions",
       "stat_label": "Receptions",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 3.0,
+      "played": true
     },
     {
       "id": "nfl:2026_16_NYG_DET:prop:00-0039065:rush_rec_yards",
@@ -6889,15 +6896,15 @@
       "recorded_at": "2026-12-29T00:14:05+00:00",
       "backfilled": false,
       "frozen_before_start": true,
-      "result": "pending",
+      "result": "hit",
       "player": "Sam LaPorta",
       "player_id": "00-0039065",
       "stat": "rush_rec_yards",
       "stat_label": "Rush + rec yards",
       "line_kind": "model_threshold",
       "support": "ok",
-      "actual": null,
-      "played": null
+      "actual": 25.0,
+      "played": true
     }
   ]
 }
