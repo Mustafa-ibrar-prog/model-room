@@ -1,25 +1,25 @@
 {
  "league": "nba",
- "generated_at": "2027-01-01T00:22:06+00:00",
+ "generated_at": "2027-01-01T15:15:33+00:00",
  "notice": "Historical sportsbook record and unvalidated model-vs-book comparisons. Lines are the earliest and latest observed by Model Room's 7 AM / noon PT fetches; they are not opening or closing lines. No profitability, return or betting edge is claimed. Summary statistics appear only once a league and market has 250 settled games.",
  "accumulation": {
-  "snapshot_rows": 25722,
-  "fetches": 121,
+  "snapshot_rows": 25884,
+  "fetches": 122,
   "first_collected_at": "2026-11-10T22:53:37+00:00",
-  "last_collected_at": "2026-12-23T15:05:56+00:00",
-  "days_of_history": 42.68,
-  "calendar_days_with_fetches": 44,
+  "last_collected_at": "2027-01-01T15:08:24+00:00",
+  "days_of_history": 51.68,
+  "calendar_days_with_fetches": 45,
   "books": 9,
-  "games": 304,
-  "games_matched_to_schedule": 304,
-  "series_game_book_market": 8144,
+  "games": 310,
+  "games_matched_to_schedule": 310,
+  "series_game_book_market": 8306,
   "rows_by_market": {
-   "moneyline": 8446,
-   "spread": 8606,
-   "total": 8670
+   "moneyline": 8500,
+   "spread": 8660,
+   "total": 8724
   },
   "comparisons": {
-   "matched": 24867,
+   "matched": 25029,
    "not_matched": {
     "post_start": 492,
     "not_matched_to_schedule": 0,
@@ -30,7 +30,7 @@
   },
   "games_with_comparisons": {
    "settled": 304,
-   "upcoming_or_unsettled": 0
+   "upcoming_or_unsettled": 6
   },
   "settled_events_by_market": {
    "spread": 300,
@@ -52,13 +52,13 @@
    }
   },
   "odds_api": {
-   "calls_logged": 87,
-   "calls_this_month": 0,
-   "credits_used_this_month_logged": 0,
-   "credits_remaining_last_reported": "12",
-   "as_of": "2026-12-23T15:05:56+00:00"
+   "calls_logged": 88,
+   "calls_this_month": 1,
+   "credits_used_this_month_logged": 3,
+   "credits_remaining_last_reported": "493",
+   "as_of": "2027-01-01T15:08:24+00:00"
   },
-  "stored_comparisons": 24867
+  "stored_comparisons": 25029
  },
  "coverage": {
   "fetches": [
@@ -1513,9 +1513,21 @@
     "stale_rows": 0,
     "unmatched_to_schedule_rows": 0,
     "unchanged_since_previous_fetch_rows": 37
+   },
+   {
+    "collected_at": "2027-01-01T15:08:24+00:00",
+    "rows": 162,
+    "games": 6,
+    "books": 9,
+    "game_book_pairs_missing_a_book": 0,
+    "missing_market_slots": 0,
+    "scheduled_games_next_72h_without_lines": 0,
+    "stale_rows": 0,
+    "unmatched_to_schedule_rows": 0,
+    "unchanged_since_previous_fetch_rows": 0
    }
   ],
-  "rows_total": 25722,
+  "rows_total": 25884,
   "stale_rows_total": 0,
   "stale_rule": "book's own update time older than 6 h when collected",
   "unchanged_rows_total": 8353,
@@ -1527,14 +1539,14 @@
    "total"
   ],
   "rows_by_market": {
-   "moneyline": 8446,
-   "spread": 8606,
-   "total": 8670
+   "moneyline": 8500,
+   "spread": 8660,
+   "total": 8724
   }
  },
  "movement": {
   "overall": {
-   "series": 8144,
+   "series": 8306,
    "series_with_2plus_observations": 7377,
    "moved": 5459,
    "mean_abs_line_change": 0.822,
@@ -1542,21 +1554,21 @@
   },
   "by_market": {
    "moneyline": {
-    "series": 2710,
+    "series": 2764,
     "series_with_2plus_observations": 2458,
     "moved": 1694,
     "mean_abs_line_change": null,
     "mean_abs_novig_change_pp": 1.73
    },
    "spread": {
-    "series": 2710,
+    "series": 2764,
     "series_with_2plus_observations": 2450,
     "moved": 1812,
     "mean_abs_line_change": 0.682,
     "mean_abs_novig_change_pp": 0.68
    },
    "total": {
-    "series": 2724,
+    "series": 2778,
     "series_with_2plus_observations": 2469,
     "moved": 1953,
     "mean_abs_line_change": 0.962,
@@ -1690,9 +1702,12 @@
  },
  "upcoming": {
   "status": "unvalidated comparisons (games not settled)",
-  "games": 0,
-  "comparisons": 0,
-  "abs_model_minus_book_novig_pp": null,
+  "games": 6,
+  "comparisons": 162,
+  "abs_model_minus_book_novig_pp": {
+   "median": 6.04,
+   "p90": 14.86
+  },
   "note": "A difference is a disagreement between the model and the book, not a verified edge."
  },
  "settled": {
@@ -1882,15 +1897,15 @@
   "snapshots_chain_ok": true,
   "after_reconnect": {
    "snapshots": {
-    "rows": 25722,
+    "rows": 25884,
     "ok": true
    },
    "comparisons": {
-    "rows": 24867,
+    "rows": 25029,
     "ok": true
    },
    "reports": {
-    "rows": 247,
+    "rows": 248,
     "ok": true
    }
   },
