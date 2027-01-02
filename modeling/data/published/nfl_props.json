@@ -2,7 +2,7 @@
   "schema_version": 1,
   "league": "nfl",
   "kind": "player_props",
-  "generated_at": "2027-01-02T01:54:27+00:00",
+  "generated_at": "2027-01-02T15:09:17+00:00",
   "season": 2026,
   "week": 18,
   "model": {
@@ -10,7 +10,7 @@
     "version": "0.1.1",
     "default_version": "0.1.0",
     "params_hash": "5e6e087475f07bab",
-    "inputs_hash": "6815e3e265ee56bd",
+    "inputs_hash": "102615399098499a",
     "status": "test site only: 0.1.0 + the live injury feed (ESPN, nflverse) for availability and starters, and the inexperienced-QB passing factor. 0.1.0 keeps running in the ledger as a shadow; rollback = MODELROOM_NFL_PROPS_VERSION=0.1.0",
     "fitted_at": "2026-11-04T19:00:00+00:00",
     "sims": 10000,
@@ -20,20 +20,20 @@
     },
     "independence": "Uses only player, team and game-engine data. Exchange prices are never an input; they are compared afterwards.",
     "injury_feed": {
-      "generated_at": "2027-01-02T01:53:21.278509+00:00",
+      "generated_at": "2027-01-02T15:07:01.267682+00:00",
       "sources": {
         "espn": {
           "ok": true,
-          "rows": 1143,
+          "rows": 1139,
           "errors": []
         },
         "nflverse": {
           "ok": true,
-          "rows": 371
+          "rows": 384
         }
       },
       "filings": [],
-      "conflicts": 1
+      "conflicts": 17
     },
     "shadow_versions": [
       "0.1.0",
@@ -45,7 +45,7 @@
     ]
   },
   "data": {
-    "last_ingest": "2027-01-02T01:52:54+00:00",
+    "last_ingest": "2027-01-02T15:06:38+00:00",
     "results_through": "2026-12-31",
     "markets": [
       {
@@ -25228,7 +25228,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T18:19:00+00:00",
+            "report_time": "2027-01-02T02:21:00+00:00",
             "detail": "Personal",
             "long_term": false,
             "late_scratch": false,
@@ -25303,7 +25303,7 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T04:42:00+00:00",
+            "report_time": "2027-01-02T02:34:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": true,
             "late_scratch": false,
@@ -37195,7 +37195,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T15:39:00+00:00",
+            "report_time": "2027-01-02T02:37:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -37487,7 +37487,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 24 23:08 UTC)"
           },
           {
             "player": "Keleki Latu",
@@ -62561,7 +62561,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T20:12:00+00:00",
+            "report_time": "2027-01-02T02:43:00+00:00",
             "detail": "Not Specified Concussion Concussion",
             "long_term": false,
             "late_scratch": false,
@@ -76286,7 +76286,7 @@
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Out (Dec 26 04:25 UTC)"
           },
           {
             "player": "Kiko Mauigoa",
@@ -76393,7 +76393,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 30 21:29 UTC)"
           },
           {
             "player": "Nick Samac",
@@ -76528,7 +76528,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 01 23:28 UTC)"
           },
           {
             "player": "Kyle Van Noy",
@@ -102899,7 +102899,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:53:00+00:00",
+            "report_time": "2027-01-02T02:03:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -102929,7 +102929,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-30T21:53:00+00:00",
+            "report_time": "2027-01-02T03:24:00+00:00",
             "detail": "Not Specified Shoulder Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -103051,7 +103051,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:31:00+00:00",
+            "report_time": "2027-01-02T03:18:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -103066,7 +103066,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:30:00+00:00",
+            "report_time": "2027-01-02T03:14:00+00:00",
             "detail": "Not Specified Calf Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -103206,7 +103206,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 01:39 UTC)"
           },
           {
             "player": "Roy Robertson-Harris",
@@ -115741,7 +115741,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 27 01:33 UTC)"
           },
           {
             "player": "Tyjae Spears",
@@ -115846,7 +115846,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 27 01:31 UTC)"
           },
           {
             "player": "Cor'Dale Flott",
@@ -115998,7 +115998,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 26 04:33 UTC)"
           },
           {
             "player": "Keeanu Benton",
@@ -128234,7 +128234,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:39:00+00:00",
+            "report_time": "2027-01-02T03:20:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -128299,7 +128299,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 01:42 UTC)"
           },
           {
             "player": "Taylor Moton",
@@ -128339,7 +128339,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:39:00+00:00",
+            "report_time": "2027-01-02T03:16:00+00:00",
             "detail": "Right Knee - MCL Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -128551,8 +128551,8 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-24T22:54:00+00:00",
-            "detail": null,
+            "report_time": "2027-01-02T03:30:00+00:00",
+            "detail": "Not Specified Hamstring Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -128611,7 +128611,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:01:00+00:00",
+            "report_time": "2027-01-02T02:15:00+00:00",
             "detail": "Not Specified Shoulder Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -128626,7 +128626,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:01:00+00:00",
+            "report_time": "2027-01-02T02:10:00+00:00",
             "detail": "Not Specified Knee - MCL Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -141500,7 +141500,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:46:00+00:00",
+            "report_time": "2027-01-02T02:00:00+00:00",
             "detail": "Not Specified Concussion Concussion",
             "long_term": false,
             "late_scratch": false,
@@ -141545,7 +141545,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:46:00+00:00",
+            "report_time": "2027-01-02T03:26:00+00:00",
             "detail": "Not Specified Foot Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -141807,7 +141807,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 30 00:07 UTC)"
           },
           {
             "player": "Taron Johnson",
@@ -148145,7 +148145,7 @@
           "opp": "CHI",
           "position": "QB",
           "game_id": "2026_17_DET_CHI",
-          "injury_status": "Available",
+          "injury_status": null,
           "markets": {
             "passing_yards": {
               "label": "Passing yards",
@@ -148919,18 +148919,9 @@
             "qb_note": null,
             "team_pass_attempts": 32.4,
             "team_carries": 27.1,
-            "injury_status": "Available",
+            "injury_status": null,
             "snap_share_recent": 0.994,
-            "availability": {
-              "status": "available",
-              "raw_status": "Active",
-              "source": "espn",
-              "confirmed": false,
-              "report_time": "2026-12-29T05:13:00+00:00",
-              "comment": "Goff was 24-for-32 passing for 275 yards, one touchdown and no interceptions and fumbled twice (one lost) during Monday's 17-10 win against the Giants. Goff's three-game streak without a turnover came to an end in Week 16 when he was strip-sacked early in the fourth quarter, which ultimately led to a Giants field goal to close the deficit to 14-10 not long afterward. He also was operating with a less than 100 percent Amon-Ra St. Brown, who played through a broken rib. Despite the situation, Goff surpassed 250 passing yards for the sixth time in the last seven games, and he also got back in the TD column when he connected with Jahmyr Gibbs from four yards out early in the first quarter. After surpassing 4,000 yards through the air on the season with Monday's effort, Goff has reached that threshold in each of the last five campaigns, and he also has a 25:5 TD:INT through 15 games heading into a Week 17 showdown at Chicago with the NFC North title on the line.",
-              "conflict": null,
-              "notes": []
-            },
+            "availability": null,
             "teammates_out_detail": [
               {
                 "name": "Tom Kennedy",
@@ -152302,7 +152293,7 @@
           "opp": "CHI",
           "position": "WR",
           "game_id": "2026_17_DET_CHI",
-          "injury_status": "Available",
+          "injury_status": null,
           "markets": {
             "rushing_yards": {
               "label": "Rushing yards",
@@ -153024,18 +153015,9 @@
             "qb_note": null,
             "team_pass_attempts": 32.4,
             "team_carries": 27.1,
-            "injury_status": "Available",
+            "injury_status": null,
             "snap_share_recent": 0.839,
-            "availability": {
-              "status": "available",
-              "raw_status": "Active",
-              "source": "espn",
-              "confirmed": false,
-              "report_time": "2026-12-29T05:08:00+00:00",
-              "comment": "Williams brought in all six targets for 94 yards and rushed once for six yards in the Lions' 17-10 win over the Giants on Monday night. Williams set the pace for the Lions in receptions while finishing second in receiving yards behind Amon-Ra St. Brown. Williams is in the midst of a solid run of play where he's recorded 68 or more receiving yards in five of the last six games, and Monday night's production vaulted him over the 1,000-yard mark (1,011) for the third consecutive season. Williams should remain very busy in a Week 17 road matchup against the Bears on Sunday.",
-              "conflict": null,
-              "notes": []
-            },
+            "availability": null,
             "teammates_out_detail": [
               {
                 "name": "Tom Kennedy",
@@ -154224,7 +154206,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T20:21:00+00:00",
+            "report_time": "2027-01-02T02:45:00+00:00",
             "detail": "Not Specified Hamstring Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -154334,7 +154316,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 00:08 UTC)"
           },
           {
             "player": "Coby Bryant",
@@ -154349,7 +154331,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 00:03 UTC)"
           },
           {
             "player": "Kyler Gordon",
@@ -154496,8 +154478,8 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-27T01:38:00+00:00",
-            "detail": null,
+            "report_time": "2027-01-02T02:54:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -154511,8 +154493,8 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-01T00:33:00+00:00",
-            "detail": null,
+            "report_time": "2027-01-02T02:48:00+00:00",
+            "detail": "Not Specified Neck Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -154526,8 +154508,8 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-27T01:47:00+00:00",
-            "detail": null,
+            "report_time": "2027-01-02T03:02:00+00:00",
+            "detail": "Not Specified Knee Surgery",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -154571,7 +154553,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T21:45:00+00:00",
+            "report_time": "2027-01-02T02:56:00+00:00",
             "detail": "Not Specified Triceps Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -154771,7 +154753,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 00:53 UTC)"
           },
           {
             "player": "Damone Clark",
@@ -154841,7 +154823,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-30T22:36:00+00:00",
+            "report_time": "2027-01-02T03:00:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -158563,7 +158545,7 @@
               "source": "espn",
               "confirmed": false,
               "report_time": "2027-01-01T22:38:00+00:00",
-              "comment": "Cooper (knee) is listed as questionable for Sunday's game at San Francisco. With DeVonta Smith (calf) already ruled out, Makai Lemon and Elijah Moore are left as Philadelphia's top healthy wide receivers. Cooper was a limited practice participant Thursday and Friday, after sitting out the past two games. He should have a top-three role if he ends up playing.",
+              "comment": "Cooper (knee) is listed as questionable for Sunday's game at San Francisco. With DeVonta Smith (calf) already ruled out, Makai Lemon and Elijah Moore are left as Philadelphia's top healthy wide receivers. Cooper was a limited practice participant Thursday and Friday after sitting out the past two games. He should have a top-three role if he ends up playing.",
               "conflict": null,
               "notes": []
             },
@@ -163326,8 +163308,8 @@
               "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-12-31T23:41:00+00:00",
-              "comment": "Black is poised to be the 49ers' No. 1 running back Sunday against the Eagles due to  Christian McCaffrey (kidney) being expected to miss that contest, Ian Rapoport of NFL Network reports. McCaffrey didn't practice Thursday due to a kidney issue, after which Rapoport reported the RB's likely upcoming absence, and that tests are ongoing, with more information coming. Black stands to benefit in the likely scenario that McCaffrey is out this weekend, and the former's efficiency (4.4 YPC on his 112 carries) may mean a fruitful Week 17 with an expanded workload. Jordan James and potentially Isaac Guerendo (pectoral, reserve/PUP) also would be in the mix if the latter is activated.",
+              "report_time": "2027-01-02T02:42:00+00:00",
+              "comment": "Black will be the 49ers' starting running back against the Eagles on Sunday after Christian McCaffrey (kidney) was ruled out, Adam Schefter of ESPN reports. Per Cam Inman of The San Jose Mercury News, McCaffrey is considered \"week-to-week\" due to his kidney injury, so Black could be the 49ers' top running back beyond Week 17. The rookie third-rounder is averaging 4.4 yards per carry and has found the end zone four times across 15 games, and he'll face an Eagles defense that will likely be without star defensive tackle Jalen Carter (neck/hand), who is listed as doubtful for Sunday's game.",
               "conflict": null,
               "notes": []
             },
@@ -167471,7 +167453,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:11:00+00:00",
+            "report_time": "2027-01-02T03:29:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -167486,12 +167468,12 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T04:19:00+00:00",
+            "report_time": "2027-01-02T02:08:00+00:00",
             "detail": "Not Specified Pectoral Surgery",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Out (Jan 02 02:08 UTC)"
           },
           {
             "player": "Malik Mustapha",
@@ -167536,7 +167518,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 01 22:15 UTC)"
           },
           {
             "player": "Romello Height",
@@ -167591,7 +167573,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:11:00+00:00",
+            "report_time": "2027-01-02T02:33:00+00:00",
             "detail": "Not Specified Concussion Concussion",
             "long_term": false,
             "late_scratch": false,
@@ -167756,7 +167738,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-31T00:32:00+00:00",
+            "report_time": "2027-01-02T02:19:00+00:00",
             "detail": "Not Specified Groin Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -167771,7 +167753,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:12:00+00:00",
+            "report_time": "2027-01-02T02:13:00+00:00",
             "detail": "Not Specified Neck Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -167968,7 +167950,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T21:19:00+00:00",
+            "report_time": "2027-01-01T17:23:00+00:00",
             "detail": "Not Specified Calf Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -167983,7 +167965,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:24:00+00:00",
+            "report_time": "2027-01-02T03:12:00+00:00",
             "detail": "Not Specified Foot Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -182516,7 +182498,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T18:28:00+00:00",
+            "report_time": "2027-01-02T02:32:00+00:00",
             "detail": "Not Specified Shoulder Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -182621,7 +182603,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T18:28:00+00:00",
+            "report_time": "2027-01-02T02:28:00+00:00",
             "detail": "Ankle",
             "long_term": false,
             "late_scratch": false,
@@ -182833,7 +182815,7 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-31T01:00:00+00:00",
+            "report_time": "2027-01-02T03:06:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": true,
             "late_scratch": false,
@@ -182863,7 +182845,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-31T01:07:00+00:00",
+            "report_time": "2027-01-02T03:08:00+00:00",
             "detail": "Right Knee - ACL Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -182898,7 +182880,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 31 01:24 UTC)"
           },
           {
             "player": "Michael Deiter",
@@ -209331,7 +209313,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:39:00+00:00",
+            "report_time": "2027-01-02T03:20:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -209396,7 +209378,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 01:42 UTC)"
           },
           {
             "player": "Taylor Moton",
@@ -209436,7 +209418,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:39:00+00:00",
+            "report_time": "2027-01-02T03:16:00+00:00",
             "detail": "Right Knee - MCL Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -222651,7 +222633,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 30 21:29 UTC)"
           },
           {
             "player": "Nick Samac",
@@ -222786,7 +222768,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 01 23:28 UTC)"
           },
           {
             "player": "Kyle Van Noy",
@@ -222948,7 +222930,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T20:21:00+00:00",
+            "report_time": "2027-01-02T02:45:00+00:00",
             "detail": "Not Specified Hamstring Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -223058,7 +223040,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 00:08 UTC)"
           },
           {
             "player": "Coby Bryant",
@@ -223073,7 +223055,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 00:03 UTC)"
           },
           {
             "player": "Kyler Gordon",
@@ -249946,7 +249928,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:53:00+00:00",
+            "report_time": "2027-01-02T02:03:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -249976,7 +249958,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-30T21:53:00+00:00",
+            "report_time": "2027-01-02T03:24:00+00:00",
             "detail": "Not Specified Shoulder Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -250795,16 +250777,7 @@
             "team_carries": 30.4,
             "injury_status": null,
             "snap_share_recent": 0.994,
-            "availability": {
-              "status": "available",
-              "raw_status": "Active",
-              "source": "espn",
-              "confirmed": false,
-              "report_time": "2026-12-29T05:13:00+00:00",
-              "comment": "Goff was 24-for-32 passing for 275 yards, one touchdown and no interceptions and fumbled twice (one lost) during Monday's 17-10 win against the Giants. Goff's three-game streak without a turnover came to an end in Week 16 when he was strip-sacked early in the fourth quarter, which ultimately led to a Giants field goal to close the deficit to 14-10 not long afterward. He also was operating with a less than 100 percent Amon-Ra St. Brown, who played through a broken rib. Despite the situation, Goff surpassed 250 passing yards for the sixth time in the last seven games, and he also got back in the TD column when he connected with Jahmyr Gibbs from four yards out early in the first quarter. After surpassing 4,000 yards through the air on the season with Monday's effort, Goff has reached that threshold in each of the last five campaigns, and he also has a 25:5 TD:INT through 15 games heading into a Week 17 showdown at Chicago with the NFC North title on the line.",
-              "conflict": null,
-              "notes": []
-            },
+            "availability": null,
             "teammates_out_detail": [
               {
                 "name": "Tom Kennedy",
@@ -254909,16 +254882,7 @@
             "team_carries": 30.4,
             "injury_status": null,
             "snap_share_recent": 0.839,
-            "availability": {
-              "status": "available",
-              "raw_status": "Active",
-              "source": "espn",
-              "confirmed": false,
-              "report_time": "2026-12-29T05:08:00+00:00",
-              "comment": "Williams brought in all six targets for 94 yards and rushed once for six yards in the Lions' 17-10 win over the Giants on Monday night. Williams set the pace for the Lions in receptions while finishing second in receiving yards behind Amon-Ra St. Brown. Williams is in the midst of a solid run of play where he's recorded 68 or more receiving yards in five of the last six games, and Monday night's production vaulted him over the 1,000-yard mark (1,011) for the third consecutive season. Williams should remain very busy in a Week 17 road matchup against the Bears on Sunday.",
-              "conflict": null,
-              "notes": []
-            },
+            "availability": null,
             "teammates_out_detail": [
               {
                 "name": "Tom Kennedy",
@@ -262254,8 +262218,8 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-27T01:38:00+00:00",
-            "detail": null,
+            "report_time": "2027-01-02T02:54:00+00:00",
+            "detail": "Not Specified Ankle Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -262269,8 +262233,8 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-01T00:33:00+00:00",
-            "detail": null,
+            "report_time": "2027-01-02T02:48:00+00:00",
+            "detail": "Not Specified Neck Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -262284,8 +262248,8 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-27T01:47:00+00:00",
-            "detail": null,
+            "report_time": "2027-01-02T03:02:00+00:00",
+            "detail": "Not Specified Knee Surgery",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
@@ -262329,7 +262293,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T21:45:00+00:00",
+            "report_time": "2027-01-02T02:56:00+00:00",
             "detail": "Not Specified Triceps Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -262529,7 +262493,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 00:53 UTC)"
           },
           {
             "player": "Damone Clark",
@@ -262599,7 +262563,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-30T22:36:00+00:00",
+            "report_time": "2027-01-02T03:00:00+00:00",
             "detail": "Not Specified Ankle Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -288772,7 +288736,7 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-31T01:00:00+00:00",
+            "report_time": "2027-01-02T03:06:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": true,
             "late_scratch": false,
@@ -288802,7 +288766,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-31T01:07:00+00:00",
+            "report_time": "2027-01-02T03:08:00+00:00",
             "detail": "Right Knee - ACL Surgery",
             "long_term": false,
             "late_scratch": false,
@@ -288837,7 +288801,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 31 01:24 UTC)"
           },
           {
             "player": "Michael Deiter",
@@ -302959,7 +302923,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T18:19:00+00:00",
+            "report_time": "2027-01-02T02:21:00+00:00",
             "detail": "Personal",
             "long_term": false,
             "late_scratch": false,
@@ -303034,7 +302998,7 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T04:42:00+00:00",
+            "report_time": "2027-01-02T02:34:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": true,
             "late_scratch": false,
@@ -303251,7 +303215,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 30 00:07 UTC)"
           },
           {
             "player": "Taron Johnson",
@@ -316750,7 +316714,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T18:28:00+00:00",
+            "report_time": "2027-01-02T02:32:00+00:00",
             "detail": "Not Specified Shoulder Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -316855,7 +316819,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T18:28:00+00:00",
+            "report_time": "2027-01-02T02:28:00+00:00",
             "detail": "Ankle",
             "long_term": false,
             "late_scratch": false,
@@ -317052,7 +317016,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T15:39:00+00:00",
+            "report_time": "2027-01-02T02:37:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -331686,7 +331650,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 24 23:08 UTC)"
           },
           {
             "player": "Keleki Latu",
@@ -331913,7 +331877,7 @@
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Out (Dec 26 04:25 UTC)"
           },
           {
             "player": "Kiko Mauigoa",
@@ -343426,7 +343390,7 @@
               "source": "espn",
               "confirmed": false,
               "report_time": "2027-01-01T22:38:00+00:00",
-              "comment": "Cooper (knee) is listed as questionable for Sunday's game at San Francisco. With DeVonta Smith (calf) already ruled out, Makai Lemon and Elijah Moore are left as Philadelphia's top healthy wide receivers. Cooper was a limited practice participant Thursday and Friday, after sitting out the past two games. He should have a top-three role if he ends up playing.",
+              "comment": "Cooper (knee) is listed as questionable for Sunday's game at San Francisco. With DeVonta Smith (calf) already ruled out, Makai Lemon and Elijah Moore are left as Philadelphia's top healthy wide receivers. Cooper was a limited practice participant Thursday and Friday after sitting out the past two games. He should have a top-three role if he ends up playing.",
               "conflict": null,
               "notes": []
             },
@@ -344420,8 +344384,8 @@
               "raw_status": "Out",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2027-01-01T21:19:00+00:00",
-              "comment": "Smith (calf) has been ruled out for Sunday's game at San Francisco. After a third straight absence due to a calf injury during Week 17 prep, Smith will miss his sixth game of the campaign. With fellow WR Darius Cooper (knee) listed as questionable, Makai Lemon, Elijah Moore, Britain Covey and Emmanuel Henderson are the healthy options at the position on the Eagles' active roster.",
+              "report_time": "2027-01-01T17:23:00+00:00",
+              "comment": "Smith (calf) wasn't spotted during the media-access portion of Friday's practice, Martin Frank of The Delaware News Journal reports. A third straight missed practice suggests Smith is unlikely to play Sunday at San Francisco. An absence would leave Makai Lemon and Elijah Moore as Philadelphia's top healthy wide receivers, though Darius Cooper (knee) has a shot to return after missing the past two games.",
               "conflict": null,
               "notes": []
             },
@@ -346582,7 +346546,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:31:00+00:00",
+            "report_time": "2027-01-02T03:18:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -346597,7 +346561,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:30:00+00:00",
+            "report_time": "2027-01-02T03:14:00+00:00",
             "detail": "Not Specified Calf Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -346737,7 +346701,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 02 01:39 UTC)"
           },
           {
             "player": "Roy Robertson-Harris",
@@ -346974,7 +346938,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T21:19:00+00:00",
+            "report_time": "2027-01-01T17:23:00+00:00",
             "detail": "Not Specified Calf Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -346989,7 +346953,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:24:00+00:00",
+            "report_time": "2027-01-02T03:12:00+00:00",
             "detail": "Not Specified Foot Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -360079,7 +360043,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 26 04:33 UTC)"
           },
           {
             "player": "Keeanu Benton",
@@ -373670,8 +373634,8 @@
             "raw_status": "Injured Reserve",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-24T22:54:00+00:00",
-            "detail": null,
+            "report_time": "2027-01-02T03:30:00+00:00",
+            "detail": "Not Specified Hamstring Not Specified",
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
@@ -373730,7 +373694,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:01:00+00:00",
+            "report_time": "2027-01-02T02:15:00+00:00",
             "detail": "Not Specified Shoulder Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -373745,7 +373709,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:01:00+00:00",
+            "report_time": "2027-01-02T02:10:00+00:00",
             "detail": "Not Specified Knee - MCL Sprain",
             "long_term": false,
             "late_scratch": false,
@@ -383473,8 +383437,8 @@
               "raw_status": "Active",
               "source": "espn",
               "confirmed": false,
-              "report_time": "2026-12-31T23:41:00+00:00",
-              "comment": "Black is poised to be the 49ers' No. 1 running back Sunday against the Eagles due to  Christian McCaffrey (kidney) being expected to miss that contest, Ian Rapoport of NFL Network reports. McCaffrey didn't practice Thursday due to a kidney issue, after which Rapoport reported the RB's likely upcoming absence, and that tests are ongoing, with more information coming. Black stands to benefit in the likely scenario that McCaffrey is out this weekend, and the former's efficiency (4.4 YPC on his 112 carries) may mean a fruitful Week 17 with an expanded workload. Jordan James and potentially Isaac Guerendo (pectoral, reserve/PUP) also would be in the mix if the latter is activated.",
+              "report_time": "2027-01-02T02:42:00+00:00",
+              "comment": "Black will be the 49ers' starting running back against the Eagles on Sunday after Christian McCaffrey (kidney) was ruled out, Adam Schefter of ESPN reports. Per Cam Inman of The San Jose Mercury News, McCaffrey is considered \"week-to-week\" due to his kidney injury, so Black could be the 49ers' top running back beyond Week 17. The rookie third-rounder is averaging 4.4 yards per carry and has found the end zone four times across 15 games, and he'll face an Eagles defense that will likely be without star defensive tackle Jalen Carter (neck/hand), who is listed as doubtful for Sunday's game.",
               "conflict": null,
               "notes": []
             },
@@ -387720,7 +387684,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:46:00+00:00",
+            "report_time": "2027-01-02T02:00:00+00:00",
             "detail": "Not Specified Concussion Concussion",
             "long_term": false,
             "late_scratch": false,
@@ -387765,7 +387729,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T22:46:00+00:00",
+            "report_time": "2027-01-02T03:26:00+00:00",
             "detail": "Not Specified Foot Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -387977,7 +387941,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:11:00+00:00",
+            "report_time": "2027-01-02T03:29:00+00:00",
             "detail": "Not Specified Knee Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -387992,12 +387956,12 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T04:19:00+00:00",
+            "report_time": "2027-01-02T02:08:00+00:00",
             "detail": "Not Specified Pectoral Surgery",
             "long_term": false,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Out (Jan 02 02:08 UTC)"
           },
           {
             "player": "Malik Mustapha",
@@ -388042,7 +388006,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Jan 01 22:15 UTC)"
           },
           {
             "player": "Romello Height",
@@ -388097,7 +388061,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:11:00+00:00",
+            "report_time": "2027-01-02T02:33:00+00:00",
             "detail": "Not Specified Concussion Concussion",
             "long_term": false,
             "late_scratch": false,
@@ -388262,7 +388226,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2026-12-31T00:32:00+00:00",
+            "report_time": "2027-01-02T02:19:00+00:00",
             "detail": "Not Specified Groin Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -388277,7 +388241,7 @@
             "raw_status": "Questionable",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T23:12:00+00:00",
+            "report_time": "2027-01-02T02:13:00+00:00",
             "detail": "Not Specified Neck Not Specified",
             "long_term": false,
             "late_scratch": false,
@@ -402095,7 +402059,7 @@
             "raw_status": "Out",
             "source": "espn",
             "confirmed": false,
-            "report_time": "2027-01-01T20:12:00+00:00",
+            "report_time": "2027-01-02T02:43:00+00:00",
             "detail": "Not Specified Concussion Concussion",
             "long_term": false,
             "late_scratch": false,
@@ -414989,7 +414953,7 @@
               "source": "espn",
               "confirmed": false,
               "report_time": "2027-01-01T17:27:00+00:00",
-              "comment": "Tate (ankle) has been ruled out for Sunday's game against the Steelers, Jim Wyatt of the Titans' official site reports. With Tate slated to miss a second straight game, Calvin Ridley figures to continue to see added opportunities in the Titans offense this weekend alongside fellow WRs Elic Ayomanor and Xavier Restrepo. The 2026 first-rounder is currently 68 yards shy of the 1,000-yard receiving mark, and he's already stated that his aim is to be available to reach that milestone, per Turron Davenport of ESPN.com. However, that quest is now on hold, and Tate will look to be cleared to play in Week 18 against the Texans. Davenport adds that the team is hopeful to have Tate back in the lineup next week,\\ so that he can pursue his end-of-season goals.",
+              "comment": "Tate (ankle) has been ruled out for Sunday's game against the Steelers, Jim Wyatt of the Titans' official site reports. With Tate slated to miss a second straight game, Calvin Ridley figures to continue to see added opportunities in the Titans offense this weekend alongside fellow WRs Elic Ayomanor and Xavier Restrepo. The 2026 first-rounder is currently 68 yards shy of the 1,000-yard receiving mark, and he's already stated that his aim is to be available to reach that milestone, per Turron Davenport of ESPN.com. However, that quest is now on hold, and Tate will look to be cleared to play in Week 18 against the Texans. Davenport adds that the team is hopeful to have Tate back in the lineup next week, so that he can pursue his end-of-season goals.",
               "conflict": null,
               "notes": []
             },
@@ -418425,7 +418389,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 27 01:33 UTC)"
           },
           {
             "player": "Tyjae Spears",
@@ -418530,7 +418494,7 @@
             "long_term": true,
             "late_scratch": false,
             "restriction": false,
-            "conflict": null
+            "conflict": "espn: Injured Reserve (Dec 27 01:31 UTC)"
           },
           {
             "player": "Cor'Dale Flott",
